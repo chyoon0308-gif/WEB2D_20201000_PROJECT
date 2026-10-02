@@ -1,14 +1,14 @@
 # 2주차 — 프로젝트 준비 & 웹 빌드
 
 > 컴퓨터그래픽스(2) · 2026학년도 2학기 · 최도현 교수  
-> 작성자: 학번 / 이름 확인 대기  
+> 작성자: 20201000 / 윤치혁  
 > 최종 수정일: 2026-10-02
 
 ## 1. 프로젝트 개요
 
 | 항목 | 내용 |
 |---|---|
-| 프로젝트명 | `WEB2D_학번_PROJECT` — 학번 확인 대기 |
+| 프로젝트명 | `WEB2D_20201000_PROJECT` |
 | 개인 게임 주제 및 아트 | 선정 대기 |
 | 장르 | 2D 탑뷰 서바이벌 액션 |
 | 플랫폼 | Web (WebGL 2) |
@@ -27,7 +27,7 @@ Universal 2D / Universal RP / New Input System / TextMesh Pro를 사용한다.
 - [x] 원본 스크립트 및 `.meta` 복원 — 코드 변경 없음
 - [x] 수업 제공 `.gitignore` 적용
 - [ ] Unity 에디터 및 Web Build Support 설치
-- [ ] `WEB2D_학번_PROJECT` 이름으로 Universal 2D 템플릿 프로젝트 생성
+- [ ] `WEB2D_20201000_PROJECT` 이름으로 Universal 2D 템플릿 프로젝트 생성
 - [ ] Unity에서 Starter 패키지 임포트 및 컴파일 확인
 - [ ] Visible Meta Files / Force Text 확인
 - [ ] `CG2 Starter → Step 1` 태그 등록
