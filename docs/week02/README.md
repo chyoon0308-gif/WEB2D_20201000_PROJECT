@@ -111,8 +111,8 @@ PDF 34쪽의 비교 문제. 아래는 **제공 코드로 계산한 예상 결과
 - [x] `.gitignore`에 Library, Temp, Obj, Logs, UserSettings, 빌드 출력 제외 규칙 적용
 - [x] 제공 스크립트 및 `.meta` 보존
 - [ ] `Assets/`, `Packages/`, `ProjectSettings/` 포함 확인
-- [ ] 개별 파일 100MB 초과 없음 확인
-- [ ] GitHub 업로드 확인
+- [x] 현재 추적 파일의 개별 크기 100MB 초과 없음 확인
+- [x] 준비한 코드와 README GitHub 업로드 확인 (완성된 Unity 프로젝트 업로드는 대기)
 - [ ] 완료된 2주차 프로젝트의 Assets / Packages / ProjectSettings를 ZIP으로 백업
 - [ ] 4주차 재사용을 위한 완료 커밋/태그 기록
 
