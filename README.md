@@ -20,21 +20,21 @@ Unity Universal 2D 프로젝트 하나를 발전시키며 1~15주차 기록을 �
 
 | 항목 | 내용 |
 |---|---|
-| Unity | 6000.6.4f1 Apple Silicon 설치 진행 중 |
-| 템플릿 | Universal 2D — 에디터 설치 후 생성 예정 |
+| Unity | 6000.6.4f1 (Apple Silicon) + Web Build Support |
+| 템플릿 | Universal 2D |
 | 렌더링 | Universal RP / 2D Renderer |
 | 입력 | New Input System |
 | UI | TextMesh Pro |
 | 편집기 | Visual Studio Code |
 
-PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정된 PDF에 맞춰 6000.6.4f1을 사용하며 실제 프로젝트 생성 후 버전을 확정합니다.
+PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정된 PDF에 맞춰 6000.6.4f1을 사용합니다.
 
 ## 주차별 실습 기록
 
 | 주차 | 내용 | 상태 |
 |---|---|---|
 | [1주차](docs/week01/README.md) | 수업 소개 및 진행 방식 | 자료 확인 |
-| [2주차](docs/week02/README.md) | 프로젝트 준비, Starter 연동, 웹 빌드, PPU 비교 | 준비 중 |
+| [2주차](docs/week02/README.md) | 프로젝트 준비, Starter 연동, 웹 빌드, PPU 비교 | 완료 |
 | 3주차 | 렌더링과 최적화 | 예정 |
 | 4주차 | Tile 렌더링 | 예정 |
 | 5주차 | Sprite 적용 | 예정 |
@@ -47,22 +47,24 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 
 ## 저장소 구성
 
-- `Assets/StarterProject/`: 제공 패키지에서 원본 코드와 `.meta`를 복원한 상태
-- `Packages/`, `ProjectSettings/`: Universal 2D 프로젝트 생성 후 추가 예정
+- `Assets/StarterProject/`: Starter Project v8 코드와 Step 1~3으로 생성한 아트·프리팹·씬
+- `Assets/TextMesh Pro/`: TMP Essential Resources
+- `Assets/Editor/`: 배치 모드용 보조 스크립트 (`CourseSetup.cs`, `Week02Tasks.cs`)
+- `Packages/`, `ProjectSettings/`: Universal 2D 프로젝트 설정
 - `docs/weekXX/`: 주차별 README와 실제 실습 캡처
 - `.gitignore`: 수업 제공 파일 적용. 자동 생성 폴더 및 빌드 출력 제외
 - `LocalMaterials/`, `Backups/`: 로컬 전용, Git 추적 제외
 
-현재는 에디터 설치 전 준비 상태입니다. 아직 실행 가능한 Unity 프로젝트나 Web 빌드가 완성된 것은 아닙니다.
+2주차 기준으로 에디터 Play와 Web 빌드가 정상 동작합니다.
 
 ## 실행 방법
 
-프로젝트 생성 후 다음 순서로 실행합니다.
+다음 순서로 실행합니다.
 
 1. 지정된 Unity 버전으로 프로젝트 루트를 엽니다.
-2. `Assets/StarterProject/Scenes/SampleScene.unity`를 엽니다. 최초에는 [2주차 준비 절차](docs/week02/README.md)를 먼저 수행합니다.
+2. `Assets/StarterProject/Scenes/SampleScene.unity`를 엽니다.
 3. Play로 이동, 자동 공격, 적 스폰, HUD, 게임 오버 및 재시작을 확인합니다.
-4. 웹 테스트는 `File → Build Profiles → Web → Build And Run`을 사용합니다.
+4. 웹 테스트는 `File → Build Profiles → Web → Build And Run`을 사용합니다. 이미 빌드했다면 `Builds/Web`을 로컬 HTTP 서버로 엽니다(`python3 -m http.server -d Builds/Web`).
 
 ## 기록 원칙
 
