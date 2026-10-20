@@ -52,6 +52,8 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1로 달라 수정된 PDF의 �
 
 화면 순서: 배경 → 적(1) → 플레이어(2) → 투사체(3) → Overlay UI.
 
+Inspector 직접 확인 결과와 오브젝트별 캡처: [컴포넌트 검토](component-review.md).
+
 ### 에디터 검증
 
 2026-10-18에 동일한 소스 복사본의 실제 Game View / Play Mode에서 확인했다. 자동 검증 도구는 제출 게임 코드에 포함하지 않았다.
@@ -132,6 +134,23 @@ PDF 34쪽 문제를 따라, 플레이어 PNG(64×64px), Orthographic Size 7, 128
 
 캡처는 `Assets/Editor/Week02Tasks.cs`의 `CapturePpuComparison()`으로 생성했다. 수업 빌더의 게임 코드에는 수정이 없다.
 
+### PDF 34쪽 실제 Play 비교 (2026-10-20 추가 완료)
+
+Unity Inspector에서 스프라이트의 PPU를 32로 변경·Apply하고 Play를 실행했다. 7초 시점에 일시 정지해 게임 화면과 PPU 값을 함께 캡처했다. Play를 종료하고 PPU를 64로 복원·Apply한 다음 Player의 Transform Scale X/Y/Z를 2로 바꾸고 다시 Play를 실행했다. 6초 시점의 게임 화면과 Scale 값을 함께 캡처했다. 두 실행에서 같은 Game View 크기와 카메라 설정을 유지했다. 화면 상단의 Game View 확대율 2x는 양쪽에 동일하게 적용되어 있으며 Transform Scale과 별개다.
+
+| PPU 32 / Scale 1 — 실제 Play 7초 | PPU 64 / Scale 2 — 실제 Play 6초 |
+|---|---|
+| ![PPU 32 실제 Play](screenshots/ppu32-play-inspector.jpg) | ![Scale 2 실제 Play](screenshots/scale2-play.jpg) |
+
+두 조건에서 파란 원의 화면 크기는 같게 커졌다. 적의 위치는 매번 무작위로 생성되므로 서로 다르다. 콜라이더 반지름 속성은 0.45로 같지만 Scale 2에서는 월드 반지름이 0.90이 된다. 위의 카메라 렌더 비교는 이 차이를 초록 선으로 설명하는 보조 자료다.
+
+- [x] PPU 32 조건 실제 Play 캡처
+- [x] PPU 64 / Scale 2 조건 실제 Play 캡처
+- [x] 두 결과 비교와 차이 설명
+- [x] PPU 64 / Scale (1,1,1) 복원 및 저장
+
+[복원된 Player](screenshots/restored-player.jpg). 저장 후 Git 비교에서 씬·스프라이트 메타·수업 게임 스크립트 변경이 없음을 확인했다.
+
 ## 6. 실행 방법
 
 1. Unity Hub에서 프로젝트 폴더를 추가하고 Unity 6000.6.4f1로 연다.
@@ -167,13 +186,25 @@ PDF 34쪽 문제를 따라, 플레이어 PNG(64×64px), Orthographic Size 7, 128
 - 2주차 웹게임(2D) - 프로젝트 준비(수정됨).pdf
 - 2주차 실습 파일 (1).zip의 README, `.gitignore`, StarterProject v8
 
-## 10. 원문 대조 및 검증 범위
+## 10. 원문 대조 및 최종 보완
 
-- [x] 에디터 Play와 Web Build And Run의 실제 실행 및 캡처
-- [x] 저장된 씬·프리팹 설정 확인: [컴포넌트 검토](component-review.md)
-- [x] 사용자 제공 PDF 35쪽 전체 대조 및 제공 README 양식 확인: [쪽별 대조표](pdf-audit.md)
-- [x] PDF 31쪽 VS Code Live Server 실제 실행 추가
-- [ ] 18–21쪽 오브젝트별 Inspector 직접 확인: Unity 창 선택 오류가 재실행 후에도 지속
-- [ ] 34쪽 PPU32/Scale2 각각의 실제 Play 실행 화면 캡처
+- [x] PDF 35쪽 전체 대조 및 제공 README 양식 확인: [쪽별 대조표](pdf-audit.md)
+- [x] PDF 18–21쪽 Inspector 직접 확인 및 캡처: [컴포넌트 검토](component-review.md)
+- [x] PDF 31쪽 VS Code Live Server 실제 실행
+- [x] PDF 34쪽 PPU32/Scale2 각각의 실제 Play 실행 화면 캡처와 기본값 복원
 
-기존 PPU 비교는 Unity 카메라 렌더 결과이며 실제 Play 화면 캡처와 구분한다. **PDF 전체 대조는 끝났지만 실습 전체 완료로 판정하지 않는다.** 최초 프로젝트 생성과 Git 커밋의 UI 수행 순서는 소급해서 증명할 수 없다. Unity 재실행 시 패키지 경고가 나타났으며 세부 원인은 추가 확인이 필요하다.
+이전 기록에 남아 있던 두 실습 항목을 완료했다. 과거 최초 생성/커밋의 클릭 순서를 소급해서 증명한다는 의미는 아니다.
+
+### 오류 해결
+
+Unity 메인 창 좌표 선택 실패는 창 메뉴와 Hierarchy 검색을 통해 포커스를 다시 잡은 뒤 해소되었다. 이후 실제 오브젝트 선택, Inspector 편집, Play 실행 및 캡처가 가능했다. 도구 오류의 내부 원인까지 확정한 것은 아니다.
+
+재시작 시 Packages with Errors는 `com.unity.purchasing` 4.15.0의 지원 종료 경고였다. [실제 경고 화면](screenshots/week02-package-warning.jpg). 수업 코드에서 이 패키지를 참조하지 않는 것을 검색으로 확인한 뒤 프로젝트 의존성에서 제거했다. Unity가 잠금 파일을 갱신했고 컴파일 및 두 번의 Play 실행이 성공했다. 수업 게임 스크립트는 수정하지 않았다.
+
+최종 Web Build And Run도 **46.867초, Succeeded**로 성공했다. Chrome 자동 실행 주소는 `http://localhost:65177/`이며 [검증 기록](final-validation-20261020.txt)에 남겼다.
+
+최종 패키지 설정을 포함한 4주차 재사용용 백업: `Backups/WEB2D_20201000_week02_final_20261020.zip` (Assets/Packages/ProjectSettings, ZIP 무결성 검사 통과). [SHA-256](backup-final-20261020.sha256). 이전 백업은 보존했다.
+
+최종 웹 실행: Score 30, Lv.2, 생존 17.0초 후 게임 오버 확인.
+
+![최종 Web 실행](screenshots/week02-final-web.jpg)

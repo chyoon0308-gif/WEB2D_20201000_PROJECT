@@ -1,15 +1,18 @@
-# 저장된 컴포넌트 검토 — 2026-10-20
+# 컴포넌트 Inspector 확인 — 2026-10-20
 
-Inspector에 표시되는 값의 원천인 씬·프리팹 파일과 제공 빌더를 대조했다. 이 기록은 Inspector 화면을 직접 조작한 증거는 아니다.
+PDF 18–21쪽 순서의 Player, Enemy, Projectile, Main Camera, Canvas를 Unity 편집기에서 실제 선택해 Inspector를 확인했다. 아래 캡처는 실제 편집기 화면이다.
 
-| 대상 | 확인 값 | 의미 |
+| 대상 | 확인 결과 | 캡처 |
 |---|---|---|
-| Player | Sprite Order 2, CircleCollider2D 반지름 0.45, Scale 1 | 적보다 앞에 표시하고 원형 충돌 사용 |
-| Enemy.prefab | Order 1, Gravity Scale 0, Constraints 4, 반지름 0.4, Is Trigger 0 | 중력 없이 이동하며 Z 회전 고정 |
-| Projectile.prefab | Order 3, Gravity Scale 0, Constraints 4, 반지름 0.12, Is Trigger 1 | 가장 앞에 표시하며 트리거로 피격 처리 |
-| Main Camera | Orthographic 1, Size 7, CameraFollow | 원근 없이 세로 14 unit 표시, 플레이어 추적 |
-| Canvas | Screen Space Overlay, HP/EXP Slider, TMP, HUD | 월드 오브젝트 위에 상태 표시 |
-| Player sprite | 64×64px, PPU 64 | 기본 표시 폭 1 unit |
-| Editor | Force Text (2), Visible Meta Files | 씬·에셋 변경을 Git으로 추적 |
+| Player | Scale 1, Order 2, Gravity 0, CircleCollider 반지름 0.45, 이동/피격/체력/무기 스크립트 | [상단](screenshots/player-inspector.jpg), [스크립트](screenshots/player-scripts.jpg) |
+| Enemy.prefab | 빨간 원, Order 1, Gravity 0, 반지름 0.4, EnemyAI/HitReceiver/Health | [렌더링·물리](screenshots/enemy-inspector.jpg), [AI·체력](screenshots/enemy-scripts.jpg) |
+| Projectile.prefab | 노란 원, Order 3, Gravity 0, 반지름 0.12, Is Trigger, Projectile | [렌더링](screenshots/projectile-inspector.jpg), [충돌·스크립트](screenshots/projectile-script.jpg) |
+| Main Camera | Orthographic, Size 7, Solid Color 남색 배경, CameraFollow 대상 Player | [카메라](screenshots/camera-final.jpg) |
+| Canvas | Screen Space Overlay, Scale With Screen Size, Graphic Raycaster, HUD 참조 | [Canvas](screenshots/canvas-hierarchy.jpg) |
+| HpBar / ExpBar | Slider, Fill Rect 참조 및 0–1 범위 | [HP](screenshots/hp-inspector.jpg), [EXP](screenshots/exp-inspector.jpg) |
+| ScoreText | TextMeshPro - Text (UI), LiberationSans SDF | [TMP](screenshots/score-inspector.jpg) |
+| GameOverPanel | ResultText / RestartBtn 자식 구조 | [펼친 Hierarchy](screenshots/sprite-import.jpg) |
 
-기존 제공 게임 스크립트에는 이번 검증으로 인한 변경이 없다.
+저장된 카메라에는 대상이 None인 CameraFollow와 Player가 지정된 CameraFollow가 함께 있다. 원본 코드의 `target == null` 검사로 전자는 아무 동작도 하지 않으며 후자가 추적한다. 이번 실습은 기존 씬과 수업 게임 소스를 변경하지 않았다.
+
+Player 스프라이트는 64×64px, 기본 PPU 64다. PDF의 128px 도식은 개념 설명 예시다. Editor 설정은 Force Text (2), Visible Meta Files를 사용한다.
