@@ -100,3 +100,6 @@ Desktop.ini
 # 수업 원본 보관 및 로컬 백업
 /LocalMaterials/
 /Backups/
+
+# Unity 6 IDE solution file
+*.slnx
