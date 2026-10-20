@@ -80,6 +80,7 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1로 달라 수정된 PDF의 �
 - [x] SampleScene을 포함한 Web 빌드 생성
 - [x] Development Build / Compression Disabled 설정
 - [x] 로컬 HTTP 서버에서 브라우저 실행
+- [x] VS Code Live Server에서 기존 빌드 실행(PDF 31쪽), [실행 캡처](screenshots/week02-live-server.png)
 - [x] 자동 공격·점수 증가·게임 오버·Restart 재확인
 
 | 항목 | 결과 |
@@ -137,7 +138,7 @@ PDF 34쪽 문제를 따라, 플레이어 PNG(64×64px), Orthographic Size 7, 128
 2. 패키지 임포트가 끝나면 `Assets/StarterProject/Scenes/SampleScene.unity`를 연다.
 3. Play를 실행한다.
 4. 웹 테스트: `File → Build Profiles → Web - Desktop - Development → Build And Run`.
-5. 기존 빌드가 있으면 `python3 -m http.server 8765 --directory Builds/Web`로 실행한다.
+5. 기존 빌드 실행(PDF 31쪽): VS Code에서 프로젝트 루트를 열고 `BuildWebWeek02/index.html`을 선택한 뒤 **Live Server: Open with Live Server**를 실행한다. 이번 확인 주소는 `http://127.0.0.1:5500/BuildWebWeek02/index.html`이다.
 
 ## 7. GitHub 업로드 및 백업
 
@@ -170,7 +171,9 @@ PDF 34쪽 문제를 따라, 플레이어 PNG(64×64px), Orthographic Size 7, 128
 
 - [x] 에디터 Play와 Web Build And Run의 실제 실행 및 캡처
 - [x] 저장된 씬·프리팹 설정 확인: [컴포넌트 검토](component-review.md)
-- [ ] 오브젝트별 Inspector 화면 직접 확인/캡처: 화면 제어 도구의 좌표 오류로 미완료
-- [ ] PDF 원문 전체와 최종 대조: 기존 Downloads 파일 부재, 수업 사이트 PDF 다운로드 승인 거절로 미완료
+- [x] 사용자 제공 PDF 35쪽 전체 대조 및 제공 README 양식 확인: [쪽별 대조표](pdf-audit.md)
+- [x] PDF 31쪽 VS Code Live Server 실제 실행 추가
+- [ ] 18–21쪽 오브젝트별 Inspector 직접 확인: Unity 창 선택 오류가 재실행 후에도 지속
+- [ ] 34쪽 PPU32/Scale2 각각의 실제 Play 실행 화면 캡처
 
-실행 성공과 PDF 전체 항목 대조는 별개의 검증이다. 위 두 항목이 남아 있어 **PDF 순서대로 누락 없이 완료**로 판정하지 않는다. 기존 PPU 비교는 카메라 렌더 캡처이며 수동 Play 캡처와 구분한다.
+기존 PPU 비교는 Unity 카메라 렌더 결과이며 실제 Play 화면 캡처와 구분한다. **PDF 전체 대조는 끝났지만 실습 전체 완료로 판정하지 않는다.** 최초 프로젝트 생성과 Git 커밋의 UI 수행 순서는 소급해서 증명할 수 없다. Unity 재실행 시 패키지 경고가 나타났으며 세부 원인은 추가 확인이 필요하다.

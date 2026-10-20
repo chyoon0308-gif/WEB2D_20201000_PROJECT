@@ -34,7 +34,7 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 | 주차 | 내용 | 상태 |
 |---|---|---|
 | [1주차](docs/week01/README.md) | 수업 소개 및 진행 방식 | 자료 확인 |
-| [2주차](docs/week02/README.md) | 프로젝트 준비, Starter 연동, 웹 빌드, PPU 비교 | 실행 검증 완료 · PDF 최종 대조 대기 |
+| [2주차](docs/week02/README.md) | 프로젝트 준비, Starter 연동, 웹 빌드, PPU 비교 | PDF 대조 완료 · Inspector/실행 비교 캡처 남음 |
 | 3주차 | 렌더링과 최적화 | 예정 |
 | 4주차 | Tile 렌더링 | 예정 |
 | 5주차 | Sprite 적용 | 예정 |
@@ -84,6 +84,6 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 - Unity 에디터 Play: 이동·전투·레벨 상승·게임 오버 확인 (Score 30, Lv.2, 19.3초).
 - Web - Desktop - Development 프로필 생성 후 Build And Run 성공 (129.741초).
 - Chrome에서 게임 오버와 Restart 확인 (Score 20, 14.7초 → Score 0, HP 복원).
-- [캡처와 세부 기록](docs/week02/README.md). PDF 원문 전체 대조 및 개별 Inspector 캡처는 아직 미완료.
+- [캡처와 세부 기록](docs/week02/README.md). [PDF 35쪽 전체 대조](docs/week02/pdf-audit.md)와 Live Server 실행을 추가했다. Inspector 직접 확인과 PPU/Scale 실제 Play 비교 캡처는 남아 있다.
 
 프로젝트는 바탕화면 `WEB2D_20201000_PROJECT`를 Unity Hub의 Add project from disk로 추가하여 연다.
