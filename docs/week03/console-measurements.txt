@@ -1,0 +1,102 @@
+Unity Editor.log에서 실습 측정/설정 검증 줄만 발췌. 원본 DrawCallLab 프레임121 값과 별도 평균은 구분한다.
+
+[Week03 measured] 2026-10-20T22:22:07,week02-game,True,4,3,26,6.83,6.00,945.59,4728,1920x1080
+[Week03 measured] 2026-10-20T22:23:03,week02-game,False,4,3,26,5.99,6.99,1085.67,5429,1920x1080
+[검증] 파이프라인 설정 적용 결과 — useSRPBatcher = False (요청 False) · supportsDynamicBatching = False (요청 False)
+[검증] 첫 스프라이트 머티리얼 = 'Sprite-Lit-Default' · 셰이더 'Universal Render Pipeline/2D/Sprite-Lit-Default' · 렌더러에 실제로 붙은 머티리얼 1종 (materialVariants OFF)
+[측정] 개체 50 · Single · SRP Batcher OFF · Dynamic Batching OFF · 머티리얼 1개
+        DrawCalls 2 · SetPass 2 · Tris 101
+        스프라이트가 참조하는 텍스처 1종 · 약 1 KB   ← Atlas가 적용되면 1종으로 떨어진다
+
+[Week03 measured] 2026-10-20T22:25:34,count=50;mode=Single;variants=False,False,50,1,1,2.00,2.00,714.11,3571,1920x1080
+[검증] 파이프라인 설정 적용 결과 — useSRPBatcher = False (요청 False) · supportsDynamicBatching = False (요청 False)
+[검증] 첫 스프라이트 머티리얼 = 'Sprite-Lit-Default' · 셰이더 'Universal Render Pipeline/2D/Sprite-Lit-Default' · 렌더러에 실제로 붙은 머티리얼 1종 (materialVariants OFF)
+[측정] 개체 50 · Single · SRP Batcher OFF · Dynamic Batching OFF · 머티리얼 1개
+        DrawCalls 2 · SetPass 2 · Tris 101
+        스프라이트가 참조하는 텍스처 1종 · 약 1 KB   ← Atlas가 적용되면 1종으로 떨어진다
+
+[Week03 measured] 2026-10-20T22:28:32,count=50;mode=Single;variants=False,False,50,1,1,2.00,2.00,892.90,4465,1920x1080
+[검증] 파이프라인 설정 적용 결과 — useSRPBatcher = True (요청 True) · supportsDynamicBatching = False (요청 False)
+[검증] 첫 스프라이트 머티리얼 = 'Sprite-Lit-Default' · 셰이더 'Universal Render Pipeline/2D/Sprite-Lit-Default' · 렌더러에 실제로 붙은 머티리얼 1종 (materialVariants OFF)
+[측정] 개체 50 · Single · SRP Batcher ON · Dynamic Batching OFF · 머티리얼 1개
+        DrawCalls 51 · SetPass 2 · Tris 101
+        스프라이트가 참조하는 텍스처 1종 · 약 1 KB   ← Atlas가 적용되면 1종으로 떨어진다
+
+[Week03 measured] 2026-10-20T22:28:57,count=50;mode=Single;variants=False,True,50,1,1,51.00,2.00,934.53,4673,1920x1080
+[검증] 파이프라인 설정 적용 결과 — useSRPBatcher = False (요청 False) · supportsDynamicBatching = False (요청 False)
+[검증] 첫 스프라이트 머티리얼 = 'Sprite-Lit-Default' · 셰이더 'Universal Render Pipeline/2D/Sprite-Lit-Default' · 렌더러에 실제로 붙은 머티리얼 1종 (materialVariants OFF)
+[측정] 개체 50 · Random · SRP Batcher OFF · Dynamic Batching OFF · 머티리얼 1개
+        DrawCalls 38 · SetPass 38 · Tris 101
+        스프라이트가 참조하는 텍스처 37종 · 약 457 KB   ← Atlas가 적용되면 1종으로 떨어진다
+
+[Week03 measured] 2026-10-20T22:29:51,count=50;mode=Random;variants=False,False,50,37,457,38.00,38.00,879.49,4398,1920x1080
+[검증] 파이프라인 설정 적용 결과 — useSRPBatcher = True (요청 True) · supportsDynamicBatching = False (요청 False)
+[검증] 첫 스프라이트 머티리얼 = 'Sprite-Lit-Default' · 셰이더 'Universal Render Pipeline/2D/Sprite-Lit-Default' · 렌더러에 실제로 붙은 머티리얼 1종 (materialVariants OFF)
+[측정] 개체 50 · Random · SRP Batcher ON · Dynamic Batching OFF · 머티리얼 1개
+        DrawCalls 51 · SetPass 2 · Tris 101
+        스프라이트가 참조하는 텍스처 37종 · 약 457 KB   ← Atlas가 적용되면 1종으로 떨어진다
+
+[Week03 measured] 2026-10-20T22:30:46,count=50;mode=Random;variants=False,True,50,37,457,51.00,2.00,1073.11,5366,1920x1080
+[검증] 파이프라인 설정 적용 결과 — useSRPBatcher = False (요청 False) · supportsDynamicBatching = False (요청 False)
+[검증] 첫 스프라이트 머티리얼 = 'Sprite-Lit-Default' · 셰이더 'Universal Render Pipeline/2D/Sprite-Lit-Default' · 렌더러에 실제로 붙은 머티리얼 1종 (materialVariants OFF)
+[측정] 개체 50 · Random · SRP Batcher OFF · Dynamic Batching OFF · 머티리얼 1개
+        DrawCalls 2 · SetPass 2 · Tris 101
+        스프라이트가 참조하는 텍스처 1종 · 약 2048 KB   ← Atlas가 적용되면 1종으로 떨어진다
+
+[Week03 measured] 2026-10-20T22:36:29,count=50;mode=Random;variants=False,False,50,1,2048,2.00,2.00,1033.86,5174,1920x1080
+[검증] 파이프라인 설정 적용 결과 — useSRPBatcher = True (요청 True) · supportsDynamicBatching = False (요청 False)
+[검증] 첫 스프라이트 머티리얼 = 'Sprite-Lit-Default' · 셰이더 'Universal Render Pipeline/2D/Sprite-Lit-Default' · 렌더러에 실제로 붙은 머티리얼 1종 (materialVariants OFF)
+[측정] 개체 50 · Random · SRP Batcher ON · Dynamic Batching OFF · 머티리얼 1개
+        DrawCalls 51 · SetPass 2 · Tris 101
+        스프라이트가 참조하는 텍스처 1종 · 약 2048 KB   ← Atlas가 적용되면 1종으로 떨어진다
+
+[Week03 measured] 2026-10-20T22:36:53,count=50;mode=Random;variants=False,True,50,1,2048,51.00,2.00,1068.11,5341,1920x1080
+[검증] 파이프라인 설정 적용 결과 — useSRPBatcher = True (요청 True) · supportsDynamicBatching = False (요청 False)
+[검증] 첫 스프라이트 머티리얼 = 'SpriteMat_0000' · 셰이더 'Universal Render Pipeline/2D/Sprite-Lit-Default' · 렌더러에 실제로 붙은 머티리얼 5000종 (materialVariants ON)
+[측정] 개체 5000 · Random · SRP Batcher ON · Dynamic Batching OFF · 머티리얼 5000개
+        DrawCalls 5001 · SetPass 12 · Tris 10001
+        스프라이트가 참조하는 텍스처 1종 · 약 2048 KB   ← Atlas가 적용되면 1종으로 떨어진다
+
+[Week03 measured] 2026-10-20T22:37:12,count=5000;mode=Random;variants=True,True,5000,1,2048,5001.00,12.00,149.37,747,1920x1080
+[검증] 파이프라인 설정 적용 결과 — useSRPBatcher = False (요청 False) · supportsDynamicBatching = False (요청 False)
+[검증] 첫 스프라이트 머티리얼 = 'SpriteMat_0000' · 셰이더 'Universal Render Pipeline/2D/Sprite-Lit-Default' · 렌더러에 실제로 붙은 머티리얼 5000종 (materialVariants ON)
+[측정] 개체 5000 · Random · SRP Batcher OFF · Dynamic Batching OFF · 머티리얼 5000개
+        DrawCalls 5001 · SetPass 5001 · Tris 10001
+        스프라이트가 참조하는 텍스처 1종 · 약 2048 KB   ← Atlas가 적용되면 1종으로 떨어진다
+
+[Week03 measured] 2026-10-20T22:37:31,count=5000;mode=Random;variants=True,False,5000,1,2048,5001.00,5001.00,60.54,303,1920x1080
+[검증] 파이프라인 설정 적용 결과 — useSRPBatcher = False (요청 False) · supportsDynamicBatching = False (요청 False)
+[검증] 첫 스프라이트 머티리얼 = 'SpriteMat_0000' · 셰이더 'Universal Render Pipeline/2D/Sprite-Lit-Default' · 렌더러에 실제로 붙은 머티리얼 5000종 (materialVariants ON)
+[측정] 개체 5000 · Random · SRP Batcher OFF · Dynamic Batching OFF · 머티리얼 5000개
+        DrawCalls 5001 · SetPass 5001 · Tris 10001
+        스프라이트가 참조하는 텍스처 112종 · 약 1432 KB   ← Atlas가 적용되면 1종으로 떨어진다
+
+[Week03 measured] 2026-10-20T22:37:55,count=5000;mode=Random;variants=True,False,5000,112,1432,5001.00,5001.00,71.19,356,1920x1080
+[검증] 파이프라인 설정 적용 결과 — useSRPBatcher = True (요청 True) · supportsDynamicBatching = False (요청 False)
+[검증] 첫 스프라이트 머티리얼 = 'SpriteMat_0000' · 셰이더 'Universal Render Pipeline/2D/Sprite-Lit-Default' · 렌더러에 실제로 붙은 머티리얼 5000종 (materialVariants ON)
+[측정] 개체 5000 · Random · SRP Batcher ON · Dynamic Batching OFF · 머티리얼 5000개
+        DrawCalls 5001 · SetPass 12 · Tris 10001
+        스프라이트가 참조하는 텍스처 112종 · 약 1432 KB   ← Atlas가 적용되면 1종으로 떨어진다
+
+[Week03 measured] 2026-10-20T22:38:17,count=5000;mode=Random;variants=True,True,5000,112,1432,5001.00,12.00,117.35,588,1920x1080
+[검증] 파이프라인 설정 적용 결과 — useSRPBatcher = False (요청 False) · supportsDynamicBatching = False (요청 False)
+[검증] 첫 스프라이트 머티리얼 = 'SpriteMat_0000' · 셰이더 'Universal Render Pipeline/2D/Sprite-Lit-Default' · 렌더러에 실제로 붙은 머티리얼 5000종 (materialVariants ON)
+[측정] 개체 5000 · Random · SRP Batcher OFF · Dynamic Batching OFF · 머티리얼 5000개
+        DrawCalls 5001 · SetPass 5001 · Tris 10001
+        스프라이트가 참조하는 텍스처 112종 · 약 1432 KB   ← Atlas가 적용되면 1종으로 떨어진다
+
+[Week03 measured] 2026-10-20T22:39:00,count=5000;mode=Random;variants=True,False,5000,112,1432,5001.00,5001.00,69.63,349,1920x1080
+[검증] 파이프라인 설정 적용 결과 — useSRPBatcher = True (요청 True) · supportsDynamicBatching = False (요청 False)
+[검증] 첫 스프라이트 머티리얼 = 'Sprite-Lit-Default' · 셰이더 'Universal Render Pipeline/2D/Sprite-Lit-Default' · 렌더러에 실제로 붙은 머티리얼 1종 (materialVariants OFF)
+[측정] 개체 50 · Single · SRP Batcher ON · Dynamic Batching OFF · 머티리얼 1개
+        DrawCalls 51 · SetPass 2 · Tris 101
+        스프라이트가 참조하는 텍스처 1종 · 약 1 KB   ← Atlas가 적용되면 1종으로 떨어진다
+
+[Week03 measured] 2026-10-20T22:39:45,count=50;mode=Single;variants=False,True,50,1,1,51.00,2.00,616.96,3085,1920x1080
+[검증] 파이프라인 설정 적용 결과 — useSRPBatcher = True (요청 True) · supportsDynamicBatching = False (요청 False)
+[검증] 첫 스프라이트 머티리얼 = 'SpriteMat_0000' · 셰이더 'Universal Render Pipeline/2D/Sprite-Lit-Default' · 렌더러에 실제로 붙은 머티리얼 5000종 (materialVariants ON)
+[측정] 개체 5000 · Random · SRP Batcher ON · Dynamic Batching OFF · 머티리얼 5000개
+        DrawCalls 5001 · SetPass 12 · Tris 10001
+        스프라이트가 참조하는 텍스처 1종 · 약 2048 KB   ← Atlas가 적용되면 1종으로 떨어진다
+
+[Week03 measured] 2026-10-20T22:44:08,count=5000;mode=Random;variants=True,True,5000,1,2048,5001.00,12.00,112.49,563,1920x1080

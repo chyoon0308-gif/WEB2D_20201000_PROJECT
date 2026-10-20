@@ -35,7 +35,7 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 |---|---|---|
 | [1주차](docs/week01/README.md) | 수업 소개 및 진행 방식 | 자료 확인 |
 | [2주차](docs/week02/README.md) | 프로젝트 준비, Starter 연동, 웹 빌드, PPU 비교 | 완료 · Inspector/실제 Play 비교 확인 |
-| 3주차 | 렌더링과 최적화 | 예정 |
+| [3주차](docs/week03/README.md) | Batching·Sprite Atlas·5000개 성능 비교 | 완료 · 실측표/Frame Debugger/Atlas 분석 |
 | 4주차 | Tile 렌더링 | 예정 |
 | 5주차 | Sprite 적용 | 예정 |
 | 6~7주차 | 2D 빛과 그림자 | 예정 |
@@ -87,3 +87,9 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 - [캡처와 세부 기록](docs/week02/README.md). [PDF 35쪽 전체 대조](docs/week02/pdf-audit.md)와 Live Server 실행을 추가했다. Inspector 직접 확인과 PPU/Scale 실제 Play 비교 캡처도 완료했으며 기본값으로 복원했다.
 
 프로젝트는 바탕화면 `WEB2D_20201000_PROJECT`를 Unity Hub의 Add project from disk로 추가하여 연다.
+
+## 3주차 제출본
+
+- [성능 측정표·Frame Debugger·실습 기록](docs/week03/README.md)
+- [PDF 33쪽 대조표](docs/week03/pdf-audit.md) · [실측 CSV](docs/week03/measurements.csv)
+- Unity에서 `CG2 Lab → 드로우콜 실습 씬 열기` 후 Play. 최종 저장 조건은 Random 5000 / Material Variants ON / SRP ON / Atlas ON.
