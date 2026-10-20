@@ -36,7 +36,7 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 | [1주차](docs/week01/README.md) | 수업 소개 및 진행 방식 | 자료 확인 |
 | [2주차](docs/week02/README.md) | 프로젝트 준비, Starter 연동, 웹 빌드, PPU 비교 | 완료 · Inspector/실제 Play 비교 확인 |
 | [3주차](docs/week03/README.md) | Batching·Sprite Atlas·5000개 성능 비교 | 완료 · 실측표/Frame Debugger/Atlas 분석 |
-| 4주차 | Tile 렌더링 | 예정 |
+| [4주차](docs/week04/README.md) | Tilemap·컬링·Atlas·게임 맵 적용 | 완료 · 6조건 실측/충돌·카메라 경계 확인 |
 | 5주차 | Sprite 적용 | 예정 |
 | 6~7주차 | 2D 빛과 그림자 | 예정 |
 | 8주차 | 자료 확인 후 기록 | 예정 |
@@ -93,3 +93,41 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 - [성능 측정표·Frame Debugger·실습 기록](docs/week03/README.md)
 - [PDF 33쪽 대조표](docs/week03/pdf-audit.md) · [실측 CSV](docs/week03/measurements.csv)
 - Unity에서 `CG2 Lab → 드로우콜 실습 씬 열기` 후 Play. 최종 저장 조건은 Random 5000 / Material Variants ON / SRP ON / Atlas ON.
+
+
+## 4주차 제출본
+
+학번 **20201000** · 이름 **윤치혁** · 측정 **2026-10-20**. Full HD 1920×1080, Orthographic Size 7, Seed 20260401, Overlay OFF. Unity 6000.6.4f1 / Metal Editor Play에서 측정했다.
+
+| # | 맵 | 렌더 모드 | 텍스처 | 청크컬링 | DrawCalls | SetPass | Tris | FPS |
+|---|---|---|---|---|---:|---:|---:|---:|
+| 1 | 80×80 | Chunk | Single | Auto | 2 | 5 | 8,193 | 939.9 |
+| 2 | 80×80 | Individual | Single | Auto | 1,401 | 10 | 2,801 | 476.1 |
+| 3 | 80×80 | Chunk | Mixed | Auto | 5 | 5 | 8,193 | 1,091.3 |
+| 4 | 80×80 | Chunk | Single | Manual (4,4,4) | 2 | 5 | 10,241 | 841.2 |
+| 5 | 50×50 | SpriteRenderer | Single | — | 1,451 | 7 | 2,901 | 386.1 |
+| 6 | 80×80 | Chunk | Mixed+Atlas | Auto | 2 | 5 | 8,193 | 1,189.3 |
+
+FPS는 제공 코드의 Console 평활값이며 장시간 평균은 아니다. 캡처 시점의 Stats FPS와 다를 수 있다. Mixed의 텍스처 4종을 Atlas 1종으로 묶자 DrawCalls가 **5→2**, Tris와 SetPass는 동일했다. Individual은 삼각형이 적어도 DrawCalls가 크게 늘었다. Manual 컬링은 Auto보다 타일 geometry를 25% 더 처리했다. 최종 출력용 삼각형 1개는 Frame Debugger로 분리 확인했다.
+
+- [준비·6조건·추가 분석·게임 적용 전체 기록](docs/week04/README.md)
+- [PDF 27쪽 대조표](docs/week04/pdf-audit.md) · [실측 원문](docs/week04/measurements.txt)
+- 60×60 게임 맵에서 실제 키 입력으로 벽 충돌 및 카메라 가로 ±2.5556/세로 ±8 제한을 확인했다. 제공 패키지에 빠진 카메라 경계는 별도 컴포넌트로 보완했고 수업 C# 원본 9개는 유지했다.
+- 게임은 **Week04 → Open game scene**, 실습은 **CG2 Lab → 4주차 준비 → 5. 타일맵 실습 씬 열기**에서 연다.
+
+<details>
+<summary>PDF 제출용 Stats 캡처 3장 (#1, #2, #6)</summary>
+
+### #1 Chunk Single
+
+![4주차 조건 1](docs/week04/screenshots/case-01.jpg)
+
+### #2 Individual Single
+
+![4주차 조건 2](docs/week04/screenshots/case-02.jpg)
+
+### #6 Chunk Mixed+Atlas
+
+![4주차 조건 6](docs/week04/screenshots/case-06.jpg)
+
+</details>

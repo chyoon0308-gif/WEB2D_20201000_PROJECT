@@ -1,0 +1,27 @@
+[측정] 80×80 = 6,400타일 · Chunk · 텍스처 Single · 청크컬링 Auto
+        DrawCalls 2 · SetPass 5 · Tris 8,193 · FPS 968.4
+        타일이 참조하는 텍스처 1종
+
+[측정] 80×80 = 6,400타일 · Chunk · 텍스처 Single · 청크컬링 Auto
+        DrawCalls 2 · SetPass 5 · Tris 8,193 · FPS 939.9
+        타일이 참조하는 텍스처 1종
+
+[측정] 80×80 = 6,400타일 · Individual · 텍스처 Single · 청크컬링 Auto
+        DrawCalls 1401 · SetPass 10 · Tris 2,801 · FPS 476.1
+        타일이 참조하는 텍스처 1종
+
+[측정] 80×80 = 6,400타일 · Chunk · 텍스처 Mixed · 청크컬링 Auto
+        DrawCalls 5 · SetPass 5 · Tris 8,193 · FPS 1091.3
+        타일이 참조하는 텍스처 4종   ← Sprite Atlas를 적용하면 1종으로 떨어진다
+
+[측정] 80×80 = 6,400타일 · Chunk · 텍스처 Single · 청크컬링 Manual
+        DrawCalls 2 · SetPass 5 · Tris 10,241 · FPS 841.2
+        타일이 참조하는 텍스처 1종
+
+[측정] 50×50 = 2,500타일 · SpriteRenderer(대조군) · 텍스처 Single · 청크컬링 Auto
+        DrawCalls 1451 · SetPass 7 · Tris 2,901 · FPS 386.1
+        타일이 참조하는 텍스처 1종
+
+[측정] 80×80 = 6,400타일 · Chunk · 텍스처 Mixed · 청크컬링 Auto
+        DrawCalls 2 · SetPass 5 · Tris 8,193 · FPS 1189.3
+        타일이 참조하는 텍스처 1종   ← Sprite Atlas를 적용하면 1종으로 떨어진다

@@ -1,0 +1,53 @@
+[CG2 4주차] 스프라이트 120장 모두 이미 PPU 64입니다. 변경 없음.
+[검증] Sorting Layer 정렬 완료
+        이전 : Default
+        이후 : Ground → Wall → Default → Entity → FX
+        뒤에 있을수록 위에 그려집니다. Ground·Wall이 Default보다 앞이면 정상입니다.
+        (이 순서면 레이어 이동을 깜빡해도 캐릭터가 타일맵에 묻히지 않습니다)
+        Light2D 1개 중 1개에 빠진 레이어를 추가했습니다
+        ※ 다른 씬은 열었을 때 이 메뉴를 다시 실행하세요. 열려 있는 씬만 갱신됩니다.
+[검증] Sorting Layer 이동 — 씬 오브젝트 1개 · 프리팹 2개
+        sortingOrder 값은 변경하지 않았습니다 (Player 2 > Enemy 1 순서 유지).
+[검증] Global Light 2D 복구
+        비추는 Sorting Layer  이전 : Default, Ground, Wall, Entity, FX
+                              이후 : Default, Ground, Wall, Entity, FX
+        URP 2D에서 Lit 스프라이트는 빛이 없으면 검게 그려집니다.
+        어둡게 하려면 이 조명의 intensity나 color를 낮추세요.
+[Light2D] 1개
+    Global Light 2D  type Global  intensity 1  color RGBA(1.000, 1.000, 1.000, 1.000)  enabled True
+        비추는 Sorting Layer : Default, Ground, Wall, Entity, FX
+[검증] 4주차 타일 에셋 생성 완료
+        시트 4장 · 스프라이트 48장
+        Tile 에셋 32개 + RuleTile 1개
+        벽 RuleTile 규칙 16개 (16이어야 정상)
+        PPU 64 · 타일 32px = 0.5유닛
+        → Grid의 Cell Size를 (0.5, 0.5, 0)으로 두어야 틈이 없습니다.
+[검증] 벽 Rule Tile 연결 패턴 생성 완료 — 타일 66개
+        마스크 커버리지 : 16/16 — 모든 이웃 조합이 화면에 나타났습니다.
+        Rule Tile 규칙 수 : 16 (16이어야 정상)
+        ── 눈으로 확인할 것 ──
+        ① 직선 구간에서 벽이 끊기지 않고 하나로 이어지는가
+        ② ㄱ자·T자·십자 교차점에서 테두리가 어색하게 남아 있지 않은가
+        ③ 사각형 방의 안쪽 면에 바깥쪽 테두리가 잘못 그려지지 않았는가
+        ④ 외따로 떨어진 타일 하나는 사방이 테두리로 막혀 있는가
+        Scene 뷰에서 확대해 보세요. Game 뷰가 아니라 Scene 뷰입니다.
+[검증] TilemapRenderer.mode = Chunk (요청 Chunk) · detectChunkCullingBounds = Auto · Grid.cellSize = (0.50, 0.50, 0.00) · 실제 배치된 타일 16종
+[검증] TilemapRenderer.mode = Chunk (요청 Chunk) · detectChunkCullingBounds = Auto · Grid.cellSize = (0.50, 0.50, 0.00) · 실제 배치된 타일 16종
+[검증] TilemapRenderer.mode = Individual (요청 Individual) · detectChunkCullingBounds = Auto · Grid.cellSize = (0.50, 0.50, 0.00) · 실제 배치된 타일 16종
+[검증] TilemapRenderer.mode = Chunk (요청 Chunk) · detectChunkCullingBounds = Auto · Grid.cellSize = (0.50, 0.50, 0.00) · 실제 배치된 타일 33종
+[검증] TilemapRenderer.mode = Chunk (요청 Chunk) · detectChunkCullingBounds = Manual · Grid.cellSize = (0.50, 0.50, 0.00) · 실제 배치된 타일 16종
+[검증] TilemapRenderer.mode = Chunk (요청 Chunk) · detectChunkCullingBounds = Auto · Grid.cellSize = (0.50, 0.50, 0.00) · 실제 배치된 타일 33종
+[검증] 게임 맵 생성 완료 — 60×60 = 3,600타일
+        바닥 3,600칸 · 벽 549칸 · 월드 크기 ±15.0유닛
+        Grid.cellSize = (0.50, 0.50, 0.00) (0.5여야 타일 사이가 안 벌어진다)
+        벽 콜라이더 : CompositeCollider2D 경로 10개로 병합
+        카메라 경계 : Cinemachine 경계 없음 (건너뜀)
+        플레이어 : 'Entity' 레이어 — 타일맵보다 위 ✓
+        ── Play 해서 확인 ──
+        ① 벽에 부딪히면 막히는가
+        ② 맵 끝으로 가면 카메라가 멈추는가
+[Week04 camera] Bound viewport to ground cell bounds: Position: (-30, -30, 0), Size: (60, 60, 1)
+[Week04 gameplay] time=4.93 player=(13.5450, 0.0000, 0.0000) camera=(2.5556, 0.0000, -10.0000) size=7 aspect=1.777778 wallContact=True
+[Week04 gameplay] time=5.03 player=(-7.0450, 0.0000, 0.0000) camera=(-2.5556, 0.0000, -10.0000) size=7 aspect=1.777778 wallContact=True
+[Week04 gameplay] time=4.89 player=(0.0000, 13.5450, 0.0000) camera=(0.0000, 8.0000, -10.0000) size=7 aspect=1.777778 wallContact=True
+[Week04 gameplay] time=4.96 player=(0.0000, -13.5450, 0.0000) camera=(0.0000, -8.0000, -10.0000) size=7 aspect=1.777778 wallContact=True
