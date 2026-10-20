@@ -1,0 +1,10 @@
+Unity 6000.6.4f1 / macOS / 2026-10-20
+UI: File > Build Profiles > Web > Desktop - Development > Build And Run
+Profile: Assets/Settings/Build Profiles/Web - Desktop - Development.asset
+Scene: Assets/StarterProject/Scenes/SampleScene.unity
+Output: BuildWebWeek02
+Build completed with a result of 'Succeeded' in 130 seconds (129741 ms) [10/20/2026 9:31:00 PM -> 10/20/2026 9:33:09 PM, 2m 09s]
+Chrome: http://localhost:64075/
+Web game over: Score 20, Time 14.7s
+Restart: Score 0, Lv.1, HP full; projectile visible.
+Editor Play: D/W movement observed, enemy spawning, Score 30, Lv.2, Time 19.3s.

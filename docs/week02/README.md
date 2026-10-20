@@ -1,139 +1,174 @@
 # 2주차 — 프로젝트 준비 & 웹 빌드
 
-> 컴퓨터그래픽스(2) · 2026학년도 2학기 · 최도현 교수  
-> 작성자: 20201000 / 윤치혁  
-> 최종 수정일: 2026-10-02
+> 컴퓨터그래픽스(2) | 2026학년도 2학기 | 담당교수: 최도현
+>
+> 작성자: 20201000 / 윤치혁 · 최종 확인일: 2026-10-20
 
 ## 1. 프로젝트 개요
 
 | 항목 | 내용 |
 |---|---|
-| 프로젝트명 | `WEB2D_20201000_PROJECT` |
-| 개인 게임 주제 및 아트 | 선정 대기 |
-| 장르 | 2D 탑뷰 서바이벌 액션 (뱀서라이크) |
+| 프로젝트명 | WEB2D_20201000_PROJECT |
+| 장르 | 2D 탑뷰 자동 전투 생존 게임 |
 | 플랫폼 | Web (WebGL 2) |
-| 조작 | WASD / 방향키 이동, 자동 공격 |
-| 기본 샘플 | 원형 플레이어가 적을 피하면서 자동 공격으로 생존하는 게임 |
+| 조작 | WASD / 방향키 이동, 가까운 적 자동 공격 |
+| 개인 기획명 | 네온 아레나 |
+| 개인 주제·아트 선정 | 도형 기반 생존 게임, 파랑·빨강·노랑의 미니멀 아트 |
+
+**구현 기준은 2주차 PDF와 제공 StarterProject v8이다.** 개인 기획명은 PDF의 주제·아트 선정 항목에만 해당한다. 게임 스크립트·씬 빌더·기본 도형과 색상은 수업 샘플을 유지했으며, 임의 기능이나 별도 아트는 추가하지 않았다.
 
 ## 2. 개발 환경
 
-| 항목 | 내용 |
+| 항목 | 값 |
 |---|---|
-| OS | macOS (Apple Silicon) |
-| Unity | 6000.6.4f1 + Web Build Support |
-| 템플릿 | Universal 2D |
-| 렌더링 | URP 17.6.0 / 2D Renderer |
-| 입력 | Input System 1.20.0 |
-| UI | uGUI 2.6.0 + TextMesh Pro (Essential Resources) |
-| 편집기 | Visual Studio Code |
+| Unity | 6000.6.4f1 (Apple Silicon) |
+| 템플릿 / 렌더링 | Universal 2D / URP 17.6.0, 2D Renderer |
+| 입력 | New Input System 1.20.0 |
+| UI | uGUI 2.6.0 / TextMesh Pro Essential Resources |
+| 웹 빌드 | WebGL 2, Development Build, Compression Disabled |
+
+PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1로 달라 수정된 PDF의 버전을 기준으로 사용했다.
 
 ## 3. 프로젝트 초기 세팅
 
-- [x] 제공 ZIP과 Starter Project v8 내용 확인
-- [x] Unity 에디터 및 Web Build Support 설치
-- [x] `WEB2D_20201000_PROJECT` 이름으로 Universal 2D 템플릿 프로젝트 생성
-- [x] Starter 코드 임포트 및 컴파일 확인 (에러 없음)
-- [x] Visible Meta Files / Force Text 확인 (`m_SerializationMode: 2`)
-- [x] `CG2 Starter → Step 1` 태그 등록 (Player / Enemy / Projectile)
-- [x] `CG2 Starter → Step 2` 스프라이트 생성 (PPU 64)
-- [x] TMP Essential Resources 임포트 (`Assets/TextMesh Pro/`)
-- [x] `CG2 Starter → Step 3` 씬 구성 후 `Assets/StarterProject/Scenes/SampleScene.unity`로 저장
-- [x] Play: WASD/방향키 이동, 자동 공격, 적 스폰 확인
-- [x] HP/EXP, 점수, 레벨, 생존 시간 표시 확인
-- [x] 게임 오버와 Restart 확인
+- [x] Universal 2D 프로젝트 준비, StarterProject v8 코드와 `.meta` 임포트
+- [x] Visible Meta Files / Force Text 확인
+- [x] Step 1: Player / Enemy / Projectile 태그 등록
+- [x] Step 2: 스프라이트 생성, PPU 64 적용
+- [x] TMP Essential Resources 임포트
+- [x] Step 3: 프리팹·오브젝트·컴포넌트·UI 생성
+- [x] `Assets/StarterProject/Scenes/SampleScene.unity` 저장 및 빌드 씬 등록
+- [x] Unity Editor Play Mode에서 이동·자동 공격·적 생성·HUD·게임 오버·재시작 확인
 
-### 씬 구성 요약 (제공 빌더 코드 기준)
+### 씬 구성
 
-| 오브젝트 | 구성 / 역할 |
+| 오브젝트 | 주요 구성 |
 |---|---|
 | Player | SpriteRenderer(Order 2), Rigidbody2D, CircleCollider2D(r=0.45), PlayerController, HitReceiver, Health, WeaponController |
 | Enemy | SpriteRenderer(Order 1), Rigidbody2D, CircleCollider2D(r=0.4), EnemyAI, HitReceiver, Health |
-| Projectile | SpriteRenderer(Order 3), Rigidbody2D, CircleCollider2D(Trigger, r=0.12), Projectile |
-| Main Camera | Orthographic Size 7, 어두운 남색 배경, CameraFollow |
+| Projectile | SpriteRenderer(Order 3), Rigidbody2D, CircleCollider2D(Trigger), Projectile |
+| Main Camera | Orthographic Size 7, 남색 배경, CameraFollow |
 | Canvas | Screen Space - Overlay, HP/EXP Slider, TMP 점수·레벨·시간, GameOverPanel, RestartBtn, HUD |
 
-렌더링 순서는 배경 → 적(1) → 플레이어(2) → 투사체(3) → Overlay UI이다.
+화면 순서: 배경 → 적(1) → 플레이어(2) → 투사체(3) → Overlay UI.
+
+### 에디터 검증
+
+2026-10-18에 동일한 소스 복사본의 실제 Game View / Play Mode에서 확인했다. 자동 검증 도구는 제출 게임 코드에 포함하지 않았다.
+
+- D 및 위쪽 방향키 입력에 따른 플레이어 이동
+- 적 생성 및 자동 전투 후 점수 증가
+- 점수 HUD 갱신
+- 체력 0 → 게임 오버 및 시간 정지, 게임 오버 패널 표시
+- Restart 버튼 이벤트 → 씬 재시작, 점수 0 및 HP 100 복원
+
+[검증 로그](editor-validation.txt). 화면 없는 배치 모드는 입력 전달 문제로 실패했으며, 실제 Game View에서 다시 실행한 최종 검증은 모두 통과했다.
+
+### 2026-10-20 에디터 추가 실행
+
+바탕화면 `WEB2D_20201000_PROJECT`의 저장된 Starter 씬을 Unity 에디터에서 열고 Play를 실행했다. D/W 입력 후 Scene View의 플레이어와 카메라 위치 변화를 확인했다. 적 생성, 자동 공격, HP 감소와 EXP/레벨 상승을 확인했으며 **Score 30, Lv.2, 생존 19.3초**에 게임 오버가 표시됐다.
+
+| 에디터 Play | 에디터 게임 오버 |
+|---|---|
+| ![Editor Play](screenshots/week02-editor-play.png) | ![Editor game over](screenshots/week02-editor-gameover.png) |
 
 ## 4. 웹 빌드 확인
 
-- [x] Web 플랫폼으로 전환하고 SampleScene을 빌드 씬에 포함
-- [x] Development Build, Compression Disabled 설정 (로딩바 멈춤 방지)
-- [x] `Builds/Web/`에 빌드
-- [x] 로컬 HTTP 서버로 실행해 이동, 전투, 게임 오버, 재시작 확인
+- [x] File → Build Profiles → Add Build Profile → Web → Desktop - Development 생성 및 Active 확인
+- [x] Scene List에서 StarterProject/Scenes/SampleScene 활성화 확인
+- [x] Build Profiles의 Build And Run 실행 및 Chrome 자동 열림 확인
+- [x] SampleScene을 포함한 Web 빌드 생성
+- [x] Development Build / Compression Disabled 설정
+- [x] 로컬 HTTP 서버에서 브라우저 실행
+- [x] 자동 공격·점수 증가·게임 오버·Restart 재확인
 
-| 측정 항목 | 결과 |
+| 항목 | 결과 |
 |---|---|
-| 빌드 소요 시간 | 236.3초 (Unity BuildReport 기준, 최초 빌드) |
-| 빌드 크기 | 약 107MB (`Web.wasm` 96.5MB, `Web.data` 14.8MB; Development 빌드) |
-| 브라우저 / 버전 | Chromium 152 (Claude 데스크톱 앱 내장 브라우저), `WebGL 2.0 (OpenGL ES 3.0 Chromium)` |
-| 정상 실행 여부 | 정상 실행됨 |
-| 실행 결과 | 첫 판은 이동 없이 16.2초 생존, Score 20으로 게임 오버 |
+| 최초 빌드 시간 | 기존 실습 기록의 BuildReport: 236.3초 |
+| 주요 산출물 | Web.wasm 96,512,977 bytes, Web.data 14,760,217 bytes |
+| 최종 빌드/실행 | 2026-10-20, Build And Run → Chrome `http://localhost:64075/` |
+| 이번 빌드 시간 | 129.741초, Succeeded (Unity 에디터 로그) |
+| 이번 산출물 경로 | `BuildWebWeek02/` (Git 제외) |
+| 게임 오버 결과 | Score 20, 생존 시간 14.7초 |
+| Restart | 점수·시간 초기화 및 HP 복원 확인 |
 
-| 게임 시작 (8초, 자동 공격으로 Score 10) | 게임 오버 |
+[이번 빌드 검증 기록](build-validation-20261020.txt).
+
+| Web 프로필 | 빌드 씬 목록 |
 |---|---|
-| ![web start](screenshots/web_play_start.png) | ![web gameover](screenshots/web_gameover.png) |
+| ![Web profile](screenshots/week02-build-profile.png) | ![Scene List](screenshots/week02-build-scenes.png) |
 
-| Restart 직후 (0s, HP 가득 참) | D키를 1.2초 누른 뒤 (플레이어가 오른쪽으로 이동, 카메라가 뒤따라옴) |
+| 웹 게임 오버 | Restart 후 점수·HP 초기화 |
 |---|---|
-| ![move before](screenshots/web_move_before.png) | ![move hold D](screenshots/web_move_holdD.png) |
+| ![Web game over](screenshots/week02-web-gameover.png) | ![Restart](screenshots/week02-web-restart.png) |
 
-Editor Play는 개발 중 로직을 빠르게 확인하는 데, Web 빌드는 브라우저 환경과 성능을 확인하는 데 사용한다.
-빌드 산출물은 Git 추적에서 제외한다. `index.html`을 직접 열면(`file://`) 동작하지 않으므로 로컬 HTTP 서버로 실행했다.
-캔버스 캡처를 위해 빌드된 `index.html`의 config에만 `webglContextAttributes: { preserveDrawingBuffer: true }`를 추가했다. 게임 동작에는 영향이 없다.
+Editor Play는 로직을 빠르게 확인하고, Web 빌드는 브라우저 실행 환경을 확인한다. 웹 산출물은 `.gitignore`로 제외한다. `index.html`은 `file://`로 직접 여는 대신 HTTP 서버를 사용한다.
 
-## 5. PPU 32 vs Transform Scale 2 (PDF 34쪽 문제)
+## 5. PPU 32와 Transform Scale 2 비교
 
-`spr_player.png`는 64×64px, 기본 PPU는 64, Scale은 1이다. 카메라 Orthographic Size는 7이며 1280×720으로 캡처했다(세로 14 unit = 720px, 1 unit ≈ 51.4px).
-초록 원은 CircleCollider2D의 실제 충돌 범위를 표시한 것이다. 오른쪽의 빨간 원은 크기 비교용 적 프리팹으로, 변경하지 않았다.
+PDF 34쪽 문제를 따라, 플레이어 PNG(64×64px), Orthographic Size 7, 1280×720 기준으로 비교했다. PDF의 128px 도식은 설명 예시이며 제공 빌더의 플레이어는 64px이다.
 
-| 기준 (PPU 64, Scale 1) | A: PPU 32 | B: Scale 2 |
+| 기준: PPU 64 / Scale 1 | A: PPU 32 / Scale 1 | B: PPU 64 / Scale 2 |
 |---|---|---|
-| ![baseline](screenshots/baseline.png) | ![ppu32](screenshots/ppu32.png) | ![scale2](screenshots/scale2.png) |
+| ![기준](screenshots/baseline.png) | ![PPU32](screenshots/ppu32.png) | ![Scale2](screenshots/scale2.png) |
 
-Unity에서 직접 측정한 값:
+초록 원은 콜라이더 범위를 나타내는 비교용 표시다. 오른쪽 빨간 원은 크기를 바꾸지 않은 적이다. 비교용 표시와 적 배치는 저장된 게임 씬에 추가하지 않았다.
 
-| 조건 | PPU | Scale | 스프라이트 폭(월드) | 화면상 폭 | 콜라이더 반지름(월드) |
-|---|---:|---:|---:|---:|---:|
-| 기준 | 64 | 1 | 1.00 unit | 51.4px | 0.45 unit |
-| A | 32 | 1 | 2.00 unit | 102.9px | 0.45 unit |
-| B | 64 | 2 | 2.00 unit | 102.9px | 0.90 unit |
+| 조건 | 스프라이트 폭 | 콜라이더 반지름 | 계산한 화면 폭 |
+|---|---:|---:|---:|
+| 기준 | 1.00 unit | 0.45 unit | 51.4px |
+| PPU 32 | 2.00 unit | 0.45 unit | 102.9px |
+| Scale 2 | 2.00 unit | 0.90 unit | 102.9px |
 
-**차이점**
+스프라이트 폭 = 원본 픽셀 ÷ PPU × Scale. 두 조건 모두 그림은 두 배로 커진다. PPU 변경은 스프라이트 에셋의 크기를 바꾸므로 명시적으로 설정된 콜라이더 반지름은 그대로다. Transform Scale 변경은 오브젝트의 콜라이더와 자식에도 적용된다. PPU 변경은 같은 에셋을 사용하는 다른 오브젝트에도 영향을 준다.
 
-- 스프라이트 월드 크기 = 텍스처 픽셀 ÷ PPU × Scale이므로, 두 조건 모두 화면에 보이는 크기는 똑같이 2배가 된다.
-- **PPU 32**는 스프라이트 에셋 자체(1 unit에 몇 픽셀을 넣을지)를 바꾼다. 그래서 그림만 커지고 콜라이더 반지름은 0.45 그대로다. 겉보기보다 충돌 범위가 훨씬 작아져서, 적이 그림에 겹쳐도 맞지 않는 상태가 된다. 또한 이 스프라이트를 쓰는 모든 오브젝트에 같이 적용된다.
-- **Scale 2**는 오브젝트의 Transform을 바꾼다. 그래서 콜라이더(0.90)와 자식 오브젝트도 함께 커지고, 그림과 충돌 범위가 그대로 맞는다. 이 오브젝트 하나에만 적용된다.
-- 둘 다 64px 텍스처를 약 103px로 늘려 그린다(Point 필터). 그래서 확대 비율이 정수가 아니어서 생기는 픽셀 계단 현상이 기준보다 더 눈에 띈다.
+화면 폭은 월드 폭 × 720 ÷ (7 × 2)로 계산했다. [Unity 측정 로그](ppu-measurements.txt).
 
-- [x] PPU 32 실제 실행 및 캡처
-- [x] Scale 2 실제 실행 및 캡처
-- [x] 실제 화면·충돌 범위 차이 관찰 기록
-- [x] 기본 설정 복원 (PPU 64 / Scale 1, 씬은 저장하지 않음)
+- [x] PPU 32 적용 후 Unity 카메라 렌더 캡처
+- [x] PPU 64로 복원 후 Scale 2 렌더 캡처
+- [x] 화면 크기·충돌 범위 차이 설명
+- [x] 최종 PPU 64 / Scale 1 복원
 
-캡처는 `Assets/Editor/Week02Tasks.cs`의 `CapturePpuComparison()`을 배치 모드로 실행해 만들었다.
+캡처는 `Assets/Editor/Week02Tasks.cs`의 `CapturePpuComparison()`으로 생성했다. 수업 빌더의 게임 코드에는 수정이 없다.
 
-## 6. GitHub 업로드 및 백업
+## 6. 실행 방법
 
-- [x] `.gitignore`에 Library, Temp, Obj, Logs, UserSettings, 빌드 출력 제외 규칙 적용
-- [x] 제공 스크립트 및 `.meta` 보존
-- [x] `Assets/`, `Packages/`, `ProjectSettings/` 포함
-- [x] 추적 파일 중 100MB 초과 파일 없음 (Builds/의 96MB wasm은 제외됨)
-- [ ] 완료된 2주차 프로젝트의 Assets / Packages / ProjectSettings를 ZIP으로 백업 (`Backups/`, 로컬 전용)
-- [ ] 4주차 재사용을 위한 완료 커밋/태그 기록
+1. Unity Hub에서 프로젝트 폴더를 추가하고 Unity 6000.6.4f1로 연다.
+2. 패키지 임포트가 끝나면 `Assets/StarterProject/Scenes/SampleScene.unity`를 연다.
+3. Play를 실행한다.
+4. 웹 테스트: `File → Build Profiles → Web - Desktop - Development → Build And Run`.
+5. 기존 빌드가 있으면 `python3 -m http.server 8765 --directory Builds/Web`로 실행한다.
 
-## 7. 트러블슈팅 기록
+## 7. GitHub 업로드 및 백업
 
-| 문제 | 원인 / 대응 | 상태 |
-|---|---|---|
-| TMP 텍스트 폰트가 비어 있음 (`m_fontAsset: {fileID: 0}`) | TMP Essential Resources가 없는 상태에서 Step 3을 실행함 → 리소스 임포트 후 Step 3 재실행 | 해결 |
-| 배치 모드에서 `ImportPackage`가 반영되지 않음 | 패키지 임포트가 비동기로 동작해 `-quit` 전에 끝나지 않음 → unitypackage(tar.gz)를 풀어 GUID·`.meta`를 그대로 복원 | 해결 |
-| 콘솔에 Bloom 셰이더 stripped 로그 | 2D 씬에서 사용하지 않는 포스트프로세싱 셰이더가 빌드에서 제외된 것으로, 게임 동작에는 영향 없음 | 확인 |
-| HUD 텍스트가 화면 중앙 근처에 표시됨 | Starter 빌더의 TMP RectTransform 앵커가 중앙 기본값임 (PDF 캡처와 동일). 원본 유지 | 확인 |
-| PDF/README 버전 차이 | 수정 PDF의 6000.6.x 기준 사용 | 방침 확정 |
+- [x] `.gitignore`: Library / Temp / Obj / Logs / UserSettings / 빌드 출력 제외
+- [x] Assets / Packages / ProjectSettings 및 `.meta` 포함
+- [x] 제출 파일 중 100MB 초과 없음 확인
+- [x] Assets / Packages / ProjectSettings ZIP 백업 및 무결성 검사
+- [x] 원본 게임 스크립트 보존 확인
 
-## 8. 참고 자료
+10월 18일 제출은 `week02` 태그로 보존한다. 10월 20일 추가 검증은 별도 커밋으로 기록하며 기존 태그를 덮어쓰지 않는다. [백업 ZIP 및 릴리스](https://github.com/chyoon0308-gif/WEB2D_20201000_PROJECT/releases/tag/week02)에서 4주차 재사용용 프로젝트를 받을 수 있다.
+
+## 8. 트러블슈팅
+
+| 문제 | 대응 |
+|---|---|
+| TMP 폰트가 비어 있음 | Essential Resources 복원 후 씬 빌더 재실행 |
+| HUD 텍스트의 중앙 앵커 | 제공 빌더의 설정을 그대로 유지 |
+| iCloud 파일 읽기 지연 | 원본을 보존하고 로컬 복사본에서 검증 및 제출 작업 수행 |
+| 배치 모드 키 입력 미전달 | 실제 Game View / Play Mode에서 재검증 |
+| PDF와 README 버전 차이 | 수정 PDF의 6000.6.x 기준 적용 |
+
+## 9. 참고 자료
 
 - 2주차 웹게임(2D) - 프로젝트 준비(수정됨).pdf
-- 제공 `2주차 README.md`, `2주차 .gitignore`, `2주차_StarterProject_v8.unitypackage`
-- `Assets/StarterProject/README_StarterProject.md`
-- `Assets/StarterProject/Scripts/Editor/StarterSceneBuilder.cs`
+- 2주차 실습 파일 (1).zip의 README, `.gitignore`, StarterProject v8
+
+## 10. 원문 대조 및 검증 범위
+
+- [x] 에디터 Play와 Web Build And Run의 실제 실행 및 캡처
+- [x] 저장된 씬·프리팹 설정 확인: [컴포넌트 검토](component-review.md)
+- [ ] 오브젝트별 Inspector 화면 직접 확인/캡처: 화면 제어 도구의 좌표 오류로 미완료
+- [ ] PDF 원문 전체와 최종 대조: 기존 Downloads 파일 부재, 수업 사이트 PDF 다운로드 승인 거절로 미완료
+
+실행 성공과 PDF 전체 항목 대조는 별개의 검증이다. 위 두 항목이 남아 있어 **PDF 순서대로 누락 없이 완료**로 판정하지 않는다. 기존 PPU 비교는 카메라 렌더 캡처이며 수동 Play 캡처와 구분한다.

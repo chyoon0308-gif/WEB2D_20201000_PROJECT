@@ -1,0 +1,4 @@
+WEEK02_MEASURE baseline ppu=64 scale=1 spriteWorldWidth=1.00 colliderWorldRadius=0.45 spriteScreenPx=51.4 orthoSize=7
+WEEK02_MEASURE ppu32 ppu=32 scale=1 spriteWorldWidth=2.00 colliderWorldRadius=0.45 spriteScreenPx=102.9 orthoSize=7
+WEEK02_MEASURE scale2 ppu=64 scale=2 spriteWorldWidth=2.00 colliderWorldRadius=0.90 spriteScreenPx=102.9 orthoSize=7
+WEEK02_CAPTURE_DONE

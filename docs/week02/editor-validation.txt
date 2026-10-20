@@ -1,0 +1,13 @@
+Unity 6000.6.4f1 / Editor Play Mode / 2026-10-18
+PASS Player and scene loaded
+DEBUG time=1.206333 pos=(4.00, 0.00, 0.00) input=(1.00, 0.00) key=False
+PASS D input moves Player through New Input System
+PASS UpArrow input moves Player
+PASS Enemy spawning
+PASS Automatic attacks award score
+PASS HUD score updates
+PASS HP zero triggers game over
+PASS Game over UI visible
+PASS Restart button resets scene and score
+PASS Restart restores HP
+COMPLETE
