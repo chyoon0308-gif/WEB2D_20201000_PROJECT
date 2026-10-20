@@ -1,0 +1,11 @@
+player_robot: 저장: Assets/CG2Week5/MyArt/Characters/player_robot.png
+원본 1254×1254 · 배경 994,063px 제거 (전역 · 대표색 1개 · 경계 4px 디프린지)
+내용물 764×1086 → 44×62px (×0.057) · 캔버스 64×64 · 외곽선 246px
+월드 크기 1.00유닛 · Size 7·1080p에서 화면 77px
+처리 446ms
+enemy_drone: 저장: Assets/CG2Week5/MyArt/Characters/enemy_drone.png
+원본 1254×1254 · 배경 1,002,480px 제거 (전역 · 대표색 1개 · 경계 4px 디프린지)
+내용물 1086×815 → 46×35px (×0.042) · 캔버스 48×48 · 외곽선 110px
+월드 크기 0.75유닛 · Size 7·1080p에서 화면 58px
+처리 211ms
+Hidden old icon references replaced: 7

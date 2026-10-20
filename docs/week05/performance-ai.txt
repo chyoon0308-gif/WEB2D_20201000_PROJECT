@@ -1,0 +1,207 @@
+Window: "DevTools - 127.0.0.1:5515/ai/?verify=1", App: Google Chrome.
+0 표준 윈도우 DevTools - 127.0.0.1:5515/ai/?verify=1 (시크릿 모드), Secondary Actions: Raise, URL: devtools://devtools/bundled/devtools_app.html?remoteBase=https://chrome-devtools-frontend.appspot.com/serve_file/@43a195105613ac83c21d3f14de279f4a045c7da0/&targetType=tab&can_dock=true
+	1 container DevTools - 127.0.0.1:5515/ai/?verify=1 (시크릿 모드), URL: devtools://devtools/bundled/devtools_app.html?remoteBase=https://chrome-devtools-frontend.appspot.com/serve_file/@43a195105613ac83c21d3f14de279f4a045c7da0/&targetType=tab&can_dock=true
+		2 container
+			3 container
+				4 스크롤 영역
+					5 HTML 콘텐츠 DevTools, URL: devtools://devtools/bundled/devtools_app.html?remoteBase=https://chrome-devtools-frontend.appspot.com/serve_file/@43a195105613ac83c21d3f14de279f4a045c7da0/&targetType=tab&can_dock=true
+						6 container
+							7 container
+								8 container DevTools is now available in Korean
+									9 텍스트 DevTools is now available in Korean
+									10 버튼 Don’t show again
+									11 버튼 Always match Chrome’s language
+									12 버튼 Switch DevTools to Korean
+									13 container Close
+										14 버튼 Close
+								15 container
+									16 container Main toolbar
+										17 툴바
+											18 container Select an element in the page to inspect it, Help: Select an element in the page to inspect it - ⌘ ⇧ C
+												19 전환 버튼 Select an element in the page to inspect it - ⌘ ⇧ C, Value: 0
+											20 container Toggle device toolbar, Help: Toggle device toolbar - ⌘ ⇧ M
+												21 전환 버튼 Toggle device toolbar - ⌘ ⇧ M, Value: 0
+										22 container
+											23 탭 그룹 Panels
+												24 tab (settable, integer) Elements, Value: 0
+												25 tab (settable, integer) Console, Value: 0
+												26 tab (settable, integer) Sources, Value: 0
+												27 tab (selected) Performance, Value: 1
+											28 팝업 버튼 More tabs
+										29 툴바
+											30 container Open Console to view 48 warnings
+												31 버튼 Open Console to view 48 warnings
+											32 버튼 Page: Main
+											33 버튼  AI assistance, Help: Open AI assistance panel
+											34 container Settings, Help: Settings - F1 - ⇧ ?
+												35 버튼 Settings - F1 - ⇧ ?
+											36 팝업 버튼 Customize and control DevTools
+												37 버튼 Customize and control DevTools
+									38 container Performance panel
+										39 container timeline
+											40 툴바
+												41 container Hide sidebar
+													42 버튼 Hide sidebar
+												43 container Record, Help: Record - ⌘ E
+													44 전환 버튼 Record - ⌘ E, Value: 0
+												45 container Record and reload, Help: Record and reload - ⌘ ⇧ E
+													46 버튼 Record and reload - ⌘ ⇧ E
+												47 container Clear
+													48 버튼 Clear
+												49 container Load trace…
+													50 버튼 Load trace…
+												51 버튼 Save trace…
+												52 container Go back to the live metrics page
+													53 버튼 Go back to the live metrics page
+												54 팝업 버튼 Current session: 127.0.0.1 #3. Show recent timeline sessions, Help: Show recent timeline sessions
+												55 container
+													56 체크박스 Screenshots, Value: 1
+													57 텍스트 Screenshots
+												58 container
+													59 체크박스 Memory, Value: 0
+													60 텍스트 Memory
+												61 container Collect garbage
+													62 버튼 Collect garbage
+												63 버튼 Show ignore list setting dialog
+												64 container
+													65 체크박스 Dim 3rd parties, Value: 0
+													66 텍스트 Dim 3rd parties
+												67 container Capture settings
+													68 전환 버튼 Capture settings, Value: 0
+												69 버튼 Show shortcuts
+											70 container
+												71 container
+													72 탭 그룹
+														73 tab (selected) Insights, Value: 1
+														74 tab (settable, integer) Annotations, Value: 0
+													75 container
+														76 container
+															77 text LCP INP CLS
+															78 버튼 LCP: unavailable
+															79 버튼 INP: unavailable
+															80 버튼 CLS: 0 good score
+														81 펼치기/접기 삼각형 Passed insights (19)
+															82 텍스트 Passed insights (19)
+												83 container
+													84 container Overview grid window
+														85 container
+															86 container
+																87 텍스트 0 ms
+																88 텍스트 2,000 ms
+																89 텍스트 4,000 ms
+																90 텍스트 6,000 ms
+																91 텍스트 8,000 ms
+																92 텍스트 10,000 ms
+																93 텍스트 12,000 ms
+														94 슬라이더 Left resizer, Value: 0, Details: 0 ms, Secondary Actions: Increment, Decrement
+														95 슬라이더 Right resizer, Value: 100, Details: 11,550 ms, Secondary Actions: Increment, Decrement
+														96 container
+															97 이미지
+															98 텍스트 CPU
+															99 이미지
+														100 container
+															101 이미지
+															102 텍스트 NET
+													103 container
+														104 container
+															105 container
+																106 윤곽체 Flame chart
+														107 container
+															108 탭 그룹
+																109 tab (settable, integer) Summary, Value: 0
+																110 tab (selected) Bottom-up, Value: 1
+																111 tab (settable, integer) Call tree, Value: 0
+																112 tab (settable, integer) Event log, Value: 0
+															113 container
+																114 툴바
+																	115 container Match case
+																		116 전환 버튼 Match case, Value: 0
+																	117 container Use regular expression
+																		118 전환 버튼 Use regular expression, Value: 0
+																	119 container Match whole word
+																		120 전환 버튼 Match whole word, Value: 0
+																	121 텍스트 엔트리 영역 (settable) Filter
+																		122 텍스트 Filter
+																	123 팝업 버튼 No grouping
+																		124 (selected) No grouping
+																	125 container Show heaviest stack
+																		126 버튼 Show heaviest stack
+																127 container
+																	128 표
+																		129 row
+																			130 열 헤더 Self time - Sortable column. Press enter to sort.
+																				131 텍스트 Self time
+																			132 열 헤더 Total time - Sortable column. Press enter to sort.
+																				133 텍스트 Total time
+																			134 열 헤더 Activity - Sortable column. Press enter to sort.
+																				135 텍스트 Activity
+																		136 row
+																			137 셀 80.4330 ms
+																				138 container
+																					139 text 80.4 ms 27.0 %
+																			140 셀 141.1720 ms
+																				141 container
+																					142 text 141.2 ms 47.4 %
+																			143 셀
+																				144 container Scripting
+																				145 텍스트 Function call
+																				146 링크 ai.framework.js:2949:49, Help: http://127.0.0.1:5515/ai/Build/ai.framework.js:2949:49
+																					147 텍스트 ai.framework.js:2949:49
+																		148 row
+																			149 셀 50.7800 ms
+																				150 container
+																					151 text 50.8 ms 17.1 %
+																			152 셀 50.7800 ms
+																				153 container
+																					154 text 50.8 ms 17.1 %
+																			155 셀
+																				156 container Scripting
+																				157 텍스트 requestAnimationFrame
+																				158 버튼
+																		159 row
+																			160 셀 44.6150 ms
+																				161 container
+																					162 text 44.6 ms 15.0 %
+																			163 셀 73.1680 ms
+																				164 container
+																					165 text 73.2 ms 24.6 %
+																			166 셀
+																				167 container System
+																				168 텍스트 Profiling overhead
+																		169 row
+																			170 셀 37.4960 ms
+																				171 container
+																					172 text 37.5 ms 12.6 %
+																			173 셀 37.5340 ms
+																				174 container
+																					175 text 37.5 ms 12.6 %
+																			176 셀
+																				177 container Painting
+																				178 텍스트 Commit
+																		179 row
+																			180 셀 33.2630 ms
+																				181 container
+																					182 text 33.3 ms 11.2 %
+																			183 셀 175.0240 ms
+																				184 container
+																					185 text 175.0 ms 58.8 %
+																			186 셀
+																				187 container Scripting
+																				188 텍스트 Animation frame fired
+																		189 row
+																			190 셀 28.5860 ms
+																				191 container
+																					192 text 28.6 ms 9.6 %
+																			193 셀 28.5860 ms
+																				194 container
+																					195 text 28.6 ms 9.6 %
+																			196 셀
+																				197 container Scripting
+																				198 텍스트 computeAnimationFrameRate
+																				199 링크 ai.framework.js:111:39, Help: http://127.0.0.1:5515/ai/Build/ai.framework.js:111:39
+																					200 텍스트 ai.framework.js:111:39
+							201 텍스트 Console cleared
+	202 닫기 버튼
+	203 전체 화면 버튼 Help: 이 버튼을 누르면 윈도우를 확대/축소합니다., Secondary Actions: 윈도우 확대/축소
+	204 최소화 버튼
+	205 텍스트 DevTools - 127.0.0.1:5515/ai/?verify=1

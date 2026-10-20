@@ -1,0 +1,152 @@
+[
+  {
+    "fps": 120.1,
+    "avgMs": 8.33,
+    "p95Ms": 9.3,
+    "maxMs": 9.4,
+    "frames": 1201,
+    "longFrames": 0,
+    "variant": "baseline",
+    "run": "1r",
+    "hidden": false,
+    "outer": [
+      1439,
+      992
+    ],
+    "inner": [
+      1439,
+      871
+    ],
+    "dpr": 2,
+    "canvas": [
+      2560,
+      1440
+    ],
+    "jsHeapBytes": 74803420
+  },
+  {
+    "fps": 120.1,
+    "avgMs": 8.33,
+    "p95Ms": 9.3,
+    "maxMs": 9.4,
+    "frames": 1201,
+    "longFrames": 0,
+    "variant": "baseline",
+    "run": "2",
+    "hidden": false,
+    "outer": [
+      1439,
+      992
+    ],
+    "inner": [
+      1439,
+      871
+    ],
+    "dpr": 2,
+    "canvas": [
+      2560,
+      1440
+    ],
+    "jsHeapBytes": 98523237
+  },
+  {
+    "fps": 120.4,
+    "avgMs": 8.31,
+    "p95Ms": 9.2,
+    "maxMs": 9.9,
+    "frames": 1204,
+    "longFrames": 0,
+    "variant": "baseline",
+    "run": "3",
+    "hidden": false,
+    "outer": [
+      1439,
+      992
+    ],
+    "inner": [
+      1439,
+      871
+    ],
+    "dpr": 2,
+    "canvas": [
+      2560,
+      1440
+    ],
+    "jsHeapBytes": 97995774
+  },
+  {
+    "fps": 120,
+    "avgMs": 8.33,
+    "p95Ms": 9.2,
+    "maxMs": 10.5,
+    "frames": 1201,
+    "longFrames": 0,
+    "variant": "ai",
+    "run": "1",
+    "hidden": false,
+    "outer": [
+      1439,
+      992
+    ],
+    "inner": [
+      1439,
+      871
+    ],
+    "dpr": 2,
+    "canvas": [
+      2560,
+      1440
+    ],
+    "jsHeapBytes": 97927239
+  },
+  {
+    "fps": 120,
+    "avgMs": 8.33,
+    "p95Ms": 9.2,
+    "maxMs": 10.3,
+    "frames": 1200,
+    "longFrames": 0,
+    "variant": "ai",
+    "run": "2",
+    "hidden": false,
+    "outer": [
+      1439,
+      992
+    ],
+    "inner": [
+      1439,
+      871
+    ],
+    "dpr": 2,
+    "canvas": [
+      2560,
+      1440
+    ],
+    "jsHeapBytes": 98218574
+  },
+  {
+    "fps": 120,
+    "avgMs": 8.34,
+    "p95Ms": 9.2,
+    "maxMs": 9.9,
+    "frames": 1200,
+    "longFrames": 0,
+    "variant": "ai",
+    "run": "3",
+    "hidden": false,
+    "outer": [
+      1439,
+      992
+    ],
+    "inner": [
+      1439,
+      871
+    ],
+    "dpr": 2,
+    "canvas": [
+      2560,
+      1440
+    ],
+    "jsHeapBytes": 98335125
+  }
+]

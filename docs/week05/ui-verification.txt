@@ -1,0 +1,22 @@
+[GM] Level 2
+[Week05 UI] timeScale=0 score=30 level=2 levelPopup=True pause=True draws=20 passes=21 tris=6554
+[레벨업] Power 선택 — Damage +20%
+[상점] Potion  +30 HP 구매 — 남은 Gold 0
+[Week05 UI] timeScale=0 score=0 level=2 levelPopup=False pause=True draws=21 passes=21 tris=6616
+[Week05 UI] timeScale=1 score=10 level=2 levelPopup=False pause=False draws=15 passes=16 tris=6416
+[Week05 UI TEST] Injecting 90 XP to test two queued level events.
+[GM] Level 3
+[Week05 UI TEST] Injecting 90 XP to test two queued level events.
+[GM] Level 2
+[GM] Level 3
+[레벨업] Rapid 선택 — Fire rate +15%
+[Week05 UI] timeScale=0 score=90 level=3 levelPopup=True pause=True draws=16 passes=21 tris=8764
+[레벨업] Rapid 선택 — Fire rate +15%
+[Week05 UI] timeScale=1 score=90 level=3 levelPopup=False pause=False draws=11 passes=16 tris=8600
+[Week05 UI] timeScale=1 score=0 level=1 levelPopup=False pause=False draws=9 passes=16 tris=8600
+[검증] Canvas 합침 (비교용) — 요소 4개 이동
+[Week05 UI] timeScale=1 score=0 level=1 levelPopup=False pause=False draws=7 passes=14 tris=8592
+[검증] Canvas 분리 (원래 상태) — 요소 4개 이동
+[검증] Canvas Render Mode → ScreenSpaceCamera
+[검증] Canvas Render Mode → WorldSpace
+[검증] Canvas Render Mode → ScreenSpaceOverlay

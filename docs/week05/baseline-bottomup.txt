@@ -1,0 +1,95 @@
+The following is a diff from the previous accessibility tree for Window: "DevTools - 127.0.0.1:5515/baseline/?network=1" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 113-154
+~											30 container Open Console to view 66 warnings
+~												31 버튼 Open Console to view 66 warnings
+~																109 tab (settable, integer) Summary, Value: 0
+~																110 tab (selected) Bottom-up, Value: 1
++															170 container
++																171 툴바
++																	172 container Match case
++																		173 전환 버튼 Match case, Value: 0
++																	174 container Use regular expression
++																		175 전환 버튼 Use regular expression, Value: 0
++																	176 container Match whole word
++																		177 전환 버튼 Match whole word, Value: 0
++																	178 텍스트 엔트리 영역 (settable) Filter
++																		179 텍스트 Filter
++																	180 팝업 버튼 No grouping
++																		181 (selected) No grouping
++																	182 container Show heaviest stack
++																		183 버튼 Show heaviest stack
++																184 container
++																	185 표
++																		186 row
++																			187 열 헤더 Self time - Sortable column. Press enter to sort.
++																				188 텍스트 Self time
++																			189 열 헤더 Total time - Sortable column. Press enter to sort.
++																				190 텍스트 Total time
++																			191 열 헤더 Activity - Sortable column. Press enter to sort.
++																				192 텍스트 Activity
++																		193 row
++																			194 셀 73.6980 ms
++																				195 container
++																					196 text 73.7 ms 23.2 %
++																			197 셀 104.4550 ms
++																				198 container
++																					199 text 104.5 ms 32.9 %
++																			200 셀
++																				201 container System
++																				202 텍스트 Profiling overhead
++																		203 row
++																			204 셀 72.6760 ms
++																				205 container
++																					206 text 72.7 ms 22.9 %
++																			207 셀 231.5760 ms
++																				208 container
++																					209 text 231.6 ms 73.0 %
++																			210 셀
++																				211 container Scripting
++																				212 텍스트 Function call
++																				213 링크 baseline.framework.js:108:31, Help: http://127.0.0.1:5515/baseline/Build/baseline.framework.js:108:31
++																					214 텍스트 baseline.framework.js:108:31
++																		215 row
++																			216 셀 46.2550 ms
++																				217 container
++																					218 text 46.3 ms 14.6 %
++																			219 셀 46.2550 ms
++																				220 container
++																					221 text 46.3 ms 14.6 %
++																			222 셀
++																				223 container Scripting
++																				224 텍스트 requestAnimationFrame
++																				225 버튼
++																		226 row
++																			227 셀 36.7070 ms
++																				228 container
++																					229 text 36.7 ms 11.6 %
++																			230 셀 36.7440 ms
++																				231 container
++																					232 text 36.7 ms 11.6 %
++																			233 셀
++																				234 container Painting
++																				235 텍스트 Commit
++																		236 row
++																			237 셀 35.4180 ms
++																				238 container
++																					239 text 35.4 ms 11.2 %
++																			240 셀 266.3550 ms
++																				241 container
++																					242 text 266.4 ms 84.0 %
++																			243 셀
++																				244 container Scripting
++																				245 텍스트 Animation frame fired
++																		246 row
++																			247 셀 30.8430 ms
++																				248 container
++																					249 text 30.8 ms 9.7 %
++																			250 셀 58.4210 ms
++																				251 container
++																					252 text 58.4 ms 18.4 %
++																			253 셀
++																				254 container Scripting
++																				255 텍스트 (anonymous)
++																				256 링크 baseline.framework.js:108:31, Help: http://127.0.0.1:5515/baseline/Build/baseline.framework.js:108:31
++																					257 텍스트 baseline.framework.js:108:31
++							258 텍스트 Performance rows: 73, use the up and down arrow keys to navigate and interact with the rows of the table; use browse mode to read cell by cell

@@ -1,0 +1,26 @@
+[검증] 5주차 체크포인트 — 경고 0개
+        [카메라]
+        ✓ Cinemachine 설치
+        ✓ Main Camera에 CinemachineBrain
+        ✓ 2주차 CameraFollow 꺼짐 (Brain과 동시에 켜면 화면이 떨린다)
+        ✓ CG2 CameraRig (Follow + Confiner)
+        ✓ 경계 40.0×40.0유닛 ≥ 시야 24.9×14.0유닛 (Size 7)
+        [UI]
+        ✓ Canvas_HUD_Static · ScreenSpaceOverlay · Scaler (1920.00, 1080.00)
+        ✓ Canvas_HUD_Dynamic · ScreenSpaceOverlay · Scaler (1920.00, 1080.00)
+        ✓ Canvas_Popup · ScreenSpaceOverlay · Scaler (1920.00, 1080.00)
+        ✓ 클릭 대상이 아닌 Graphic의 Raycast Target 0개
+        [에셋]
+        ✓ Player = player_robot · PPU 64 · Point · Uncompressed
+        ✓ Player가 고유 아트(MyArt)로 교체됨
+        ✓ Enemy = enemy_drone · PPU 64 · Point · Uncompressed
+        ✓ Enemy가 고유 아트(MyArt)로 교체됨
+        ✓ Sprite Atlas 2종 (World · UI)
+        ✓ Sprite Packer Mode = SpriteAtlasV2
+        [웹 빌드]
+        ✓ 현재 씬이 빌드 목록에 포함 (Assets/StarterProject/Scenes/SampleScene.unity)
+        ✓ Web 빌드 모듈 설치
+        ✓ 압축 Disabled · Decompression Fallback 끔
+        ── 브라우저에서 직접 확인 ──
+        ① 맵 끝에서 카메라가 멈추는가  ② 창 크기를 바꿔도 HUD가 모서리에 붙어 있는가
+        ③ 캐릭터 픽셀이 에디터와 같은 선명도인가 (브라우저 확대 100% · Windows 배율 확인)

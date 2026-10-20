@@ -131,3 +131,40 @@ FPS는 제공 코드의 Console 평활값이며 장시간 평균은 아니다. �
 ![4주차 조건 6](docs/week04/screenshots/case-06.jpg)
 
 </details>
+
+## 5주차 — 카메라·UI 구성과 에셋
+
+학번 **20201000** · **윤치혁** · 측정2026-10-20~21. Cinemachine Follow/Confiner, 80×80 게임 맵, Size 5단계, 3 Canvas HUD·레벨업·상점, Canvas/Render Mode 비교, 제공 AI 에셋11종과 직접 생성한 로봇·드론 적용, Sprite Atlas 재구성, Web 실행을 진행했다.
+
+Game view **1920×1080** · Atlas ON · 전투0~11초, 각22표본. 아래 DrawCalls/SetPass/Tris는 구간 평균이다.
+
+| 에디터 | DrawCalls | SetPass | Tris | FPS |
+|---|---:|---:|---:|---:|
+| 기존 에셋1회 | 10.73 | 16 | 8607.68 | 299.20 |
+| 기존 에셋2회 | 10.82 | 16 | 8608.14 | 299.27 |
+| AI 에셋1회 | 10.73 | 16 | 8607.64 | 233.52 |
+| AI 에셋2회 | 10.45 | 16 | 8604.91 | 537.06 |
+
+Chrome 시크릿 창 **1439×992**, 확대100%, DPR2, canvas2560×1440. 개발용 무압축 빌드. rAF는 초기3초 제외 후10초씩3회 측정한 중앙값이다.
+
+| 브라우저 | 기존 | AI |
+|---|---:|---:|
+| Network Load(s) | 0.191 | 0.249 |
+| 전송량(MB) | 83.992324 | 84.012773 |
+| FPS | 120.1 | 120.0 |
+| p95(ms) | 9.3 | 9.2 |
+
+Load는 HTML load 이벤트로 Unity 준비 완료 시간과 다르다. 에디터 FPS는 반복 간 변동이 커 AI 적용에 따른 향상으로 해석하지 않는다. 브라우저 FPS는 동기화 상한 근처이며 전후 차이는 작다. Canvas 분리→합침은 UI Draw Mesh5→3으로 줄지만 CPU 재구성 범위와의 선택이다. 크기·PPU·Atlas 규격을 유지하면 그림 교체에 따른 배칭 비용 변화가 작다.
+
+- [5주차 전체 결과·분석·실행 방법](docs/week05/README.md)
+- [PDF35쪽 대조표](docs/week05/pdf-audit.md) · [에디터 원본](docs/week05/editor-samples.csv) · [브라우저6회 원본](docs/week05/browser-results.json)
+- [수정한 생성 요구사항](docs/week05/asset-prompts.md) · [체크포인트](docs/week05/checkpoint.txt)
+- Unity에서 `Assets/StarterProject/Scenes/SampleScene.unity`를 열어 Play하면 최종5주차 게임을 볼 수 있다.
+
+### 생성 이미지 — 제공5종 및 직접 생성 로봇·드론
+
+![5주차 생성 원본](docs/week05/screenshots/generated-sources.png)
+
+### Unity 적용 결과
+
+![5주차 AI 에셋 적용](docs/week05/screenshots/ai-applied.jpg)

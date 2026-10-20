@@ -1,0 +1,4 @@
+Week 5: 80x80 map, real upper-right movement. Log prefix reuses Week04 probe.
+Confiner ON then OFF:
+[Week04 gameplay] time=11.57 player=(18.5450, 18.5450, 0.0000) camera=(7.5556, 13.0000, -10.0000) size=7 aspect=1.777778 wallContact=True
+[Week04 gameplay] time=14.57 player=(18.5450, 18.5450, 0.0000) camera=(18.5450, 18.5450, -10.0000) size=7 aspect=1.777778 wallContact=True

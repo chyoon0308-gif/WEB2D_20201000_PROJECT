@@ -1,0 +1,9 @@
+54 체크박스 Disable cache, Value: 1
+55 텍스트 Disable cache
+311 container 83992324 B transferred over network
+315 container Finish: 7.70 s
+316 텍스트 Finish: 7.70 s
+317 container DOMContentLoaded: 145 ms
+318 텍스트 DOMContentLoaded: 145 ms
+319 container Load: 191 ms
+320 텍스트 Load: 191 ms

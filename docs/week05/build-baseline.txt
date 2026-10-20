@@ -1,0 +1,5 @@
+result=Succeeded
+time=00:01:59.3671340
+errors=0
+warnings=6
+bytes=83992501

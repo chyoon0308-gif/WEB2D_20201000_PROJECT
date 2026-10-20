@@ -1,0 +1,160 @@
+Window: "DevTools - 127.0.0.1:5515/ai/?verify=1", App: Google Chrome.
+0 표준 윈도우 DevTools - 127.0.0.1:5515/ai/?verify=1 (시크릿 모드), Secondary Actions: Raise, URL: devtools://devtools/bundled/devtools_app.html?remoteBase=https://chrome-devtools-frontend.appspot.com/serve_file/@43a195105613ac83c21d3f14de279f4a045c7da0/&targetType=tab&can_dock=true
+	1 container DevTools - 127.0.0.1:5515/ai/?verify=1 (시크릿 모드), URL: devtools://devtools/bundled/devtools_app.html?remoteBase=https://chrome-devtools-frontend.appspot.com/serve_file/@43a195105613ac83c21d3f14de279f4a045c7da0/&targetType=tab&can_dock=true
+		2 container
+			3 container
+				4 스크롤 영역
+					5 HTML 콘텐츠 DevTools, URL: devtools://devtools/bundled/devtools_app.html?remoteBase=https://chrome-devtools-frontend.appspot.com/serve_file/@43a195105613ac83c21d3f14de279f4a045c7da0/&targetType=tab&can_dock=true
+						6 container
+							7 container
+								8 container DevTools is now available in Korean
+									9 텍스트 DevTools is now available in Korean
+									10 버튼 Don’t show again
+									11 버튼 Always match Chrome’s language
+									12 버튼 Switch DevTools to Korean
+									13 container Close
+										14 버튼 Close
+								15 container
+									16 container Main toolbar
+										17 툴바
+											18 container Select an element in the page to inspect it, Help: Select an element in the page to inspect it - ⌘ ⇧ C
+												19 전환 버튼 Select an element in the page to inspect it - ⌘ ⇧ C, Value: 0
+											20 container Toggle device toolbar, Help: Toggle device toolbar - ⌘ ⇧ M
+												21 전환 버튼 Toggle device toolbar - ⌘ ⇧ M, Value: 0
+										22 container
+											23 탭 그룹 Panels
+												24 tab (settable, integer) Elements, Value: 0
+												25 tab (settable, integer) Console, Value: 0
+												26 tab (settable, integer) Sources, Value: 0
+												27 tab (selected) Performance, Value: 1
+											28 팝업 버튼 More tabs
+										29 툴바
+											30 container Open Console to view 79 warnings
+												31 버튼 Open Console to view 79 warnings
+											32 버튼 Page: Main
+											33 버튼  AI assistance, Help: Open AI assistance panel
+											34 container Settings, Help: Settings - F1 - ⇧ ?
+												35 버튼 Settings - F1 - ⇧ ?
+											36 팝업 버튼 Customize and control DevTools
+												37 버튼 Customize and control DevTools
+									38 container Performance panel
+										39 container timeline
+											40 툴바
+												41 container Hide sidebar
+													42 버튼 Hide sidebar
+												43 container Record, Help: Record - ⌘ E
+													44 전환 버튼 Record - ⌘ E, Value: 0
+												45 container Record and reload, Help: Record and reload - ⌘ ⇧ E
+													46 버튼 Record and reload - ⌘ ⇧ E
+												47 container Clear
+													48 버튼 Clear
+												49 container Load trace…
+													50 버튼 Load trace…
+												51 버튼 Save trace…
+												52 container Go back to the live metrics page
+													53 버튼 Go back to the live metrics page
+												54 팝업 버튼 Current session: 127.0.0.1 #3. Show recent timeline sessions, Help: Show recent timeline sessions
+												55 container
+													56 체크박스 Screenshots, Value: 1
+													57 텍스트 Screenshots
+												58 container
+													59 체크박스 Memory, Value: 0
+													60 텍스트 Memory
+												61 container Collect garbage
+													62 버튼 Collect garbage
+												63 버튼 Show ignore list setting dialog
+												64 container
+													65 체크박스 Dim 3rd parties, Value: 0
+													66 텍스트 Dim 3rd parties
+												67 container Capture settings
+													68 전환 버튼 Capture settings, Value: 0
+												69 버튼 Show shortcuts
+											70 container
+												71 container
+													72 탭 그룹
+														73 tab (selected) Insights, Value: 1
+														74 tab (settable, integer) Annotations, Value: 0
+													75 container
+														76 container
+															77 text LCP INP CLS
+															78 버튼 LCP: unavailable
+															79 버튼 INP: unavailable
+															80 버튼 CLS: 0 good score
+														81 펼치기/접기 삼각형 Passed insights (19)
+															82 텍스트 Passed insights (19)
+												83 container
+													84 container Overview grid window
+														85 container
+															86 container
+																87 텍스트 0 ms
+																88 텍스트 2,000 ms
+																89 텍스트 4,000 ms
+																90 텍스트 6,000 ms
+																91 텍스트 8,000 ms
+																92 텍스트 10,000 ms
+																93 텍스트 12,000 ms
+														94 슬라이더 Left resizer, Value: 0, Details: 0 ms, Secondary Actions: Increment, Decrement
+														95 슬라이더 Right resizer, Value: 100, Details: 11,550 ms, Secondary Actions: Increment, Decrement
+														96 container
+															97 이미지
+															98 텍스트 CPU
+															99 이미지
+														100 container
+															101 이미지
+															102 텍스트 NET
+													103 container
+														104 container
+															105 container
+																106 윤곽체 Flame chart
+														107 container
+															108 탭 그룹
+																109 tab (selected) Summary, Value: 1
+																110 tab (settable, integer) Bottom-up, Value: 0
+																111 tab (settable, integer) Call tree, Value: 0
+																112 tab (settable, integer) Event log, Value: 0
+															113 container
+																114 container
+																	115 container
+																		116 텍스트 Range: 0 ms – 11.55 s
+																		117 텍스트 Scripting
+																		118 텍스트 210 ms
+																		119 텍스트 System
+																		120 텍스트 114 ms
+																		121 텍스트 Painting
+																		122 텍스트 37 ms
+																		123 텍스트 Rendering
+																		124 텍스트 6 ms
+																		125 텍스트 Total
+																		126 텍스트 11,550 ms
+																	127 container
+																		128 container
+																			129 표
+																				130 row
+																					131 열 헤더 1st / 3rd party - Sortable column. Press enter to sort.
+																						132 텍스트 1st / 3rd party
+																					133 열 헤더 Transfer size - Sortable column. Press enter to sort.
+																						134 텍스트 Transfer size
+																					135 열 헤더 Main thread time - Sortable column. Press enter to sort.
+																						136 텍스트 Main thread time
+																				137 row
+																					138 셀
+																						139 텍스트 [unattributed]
+																					140 셀
+																						141 텍스트 0.0 kB
+																					142 셀 250.3830 ms
+																						143 텍스트 250.4 ms
+																				144 row
+																					145 셀
+																						146 container
+																							147 텍스트 127.0.0.1
+																							148 container 1st party
+																								149 텍스트 1st party
+																					150 셀
+																						151 텍스트 0.0 kB
+																					152 셀 116.5270 ms
+																						153 텍스트 116.5 ms
+							154 텍스트 Console cleared
+	155 닫기 버튼
+	156 전체 화면 버튼 Help: 이 버튼을 누르면 윈도우를 확대/축소합니다., Secondary Actions: 윈도우 확대/축소
+	157 최소화 버튼
+	158 텍스트 DevTools - 127.0.0.1:5515/ai/?verify=1

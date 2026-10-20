@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "fps": 120.1,
+    "avgMs": 8.33,
+    "p95Ms": 9.3,
+    "maxMs": 9.4,
+    "jsHeapBytes": 97995774
+  },
+  "ai": {
+    "fps": 120,
+    "avgMs": 8.33,
+    "p95Ms": 9.2,
+    "maxMs": 10.3,
+    "jsHeapBytes": 98218574
+  }
+}
