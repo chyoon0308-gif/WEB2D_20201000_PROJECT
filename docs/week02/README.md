@@ -149,6 +149,8 @@ PDF 34쪽 문제를 따라, 플레이어 PNG(64×64px), Orthographic Size 7, 128
 
 10월 18일 제출은 `week02` 태그로 보존한다. 10월 20일 추가 검증은 별도 커밋으로 기록하며 기존 태그를 덮어쓰지 않는다. [백업 ZIP 및 릴리스](https://github.com/chyoon0308-gif/WEB2D_20201000_PROJECT/releases/tag/week02)에서 4주차 재사용용 프로젝트를 받을 수 있다.
 
+추가 백업: `Backups/WEB2D_20201000_week02_20261020.zip` (Assets / Packages / ProjectSettings 전체, ZIP 무결성 통과). [SHA-256](backup-20261020.sha256).
+
 ## 8. 트러블슈팅
 
 | 문제 | 대응 |

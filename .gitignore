@@ -103,3 +103,6 @@ Desktop.ini
 
 # Unity 6 IDE solution file
 *.slnx
+
+# Web 빌드 과정의 Burst 임시 산출물
+/Data/Plugins/lib_burst_generated.*
