@@ -1,3 +1,5 @@
+[← 전체 주차 목차](../README.md)
+
 # 5주차 — 카메라·UI 구성과 에셋
 
 20201000 윤치혁 · 2026-10-20~21 KST · Unity 6000.6.4f1 / macOS M2 Pro / Metal.
@@ -114,3 +116,9 @@ Unity 적용 결과:
 ![AI 적용](screenshots/ai-applied.jpg)
 
 [PDF 항목 대조표](pdf-audit.md)
+
+## 이 주차 완료 시점의 프로젝트
+
+[주차 완료 코드 보기](https://github.com/chyoon0308-gif/WEB2D_20201000_PROJECT/tree/847a18b) · [변경 기록](https://github.com/chyoon0308-gif/WEB2D_20201000_PROJECT/commit/847a18b)
+
+이 폴더에는 해당 주차의 실습 기록·측정값·스크린샷을 보관한다. 최신 누적 Unity 프로젝트는 저장소 루트에서 실행한다.

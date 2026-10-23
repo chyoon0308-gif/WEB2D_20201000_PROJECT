@@ -1,3 +1,5 @@
+[← 전체 주차 목차](../README.md)
+
 # 3주차 — Batching과 Sprite Atlas
 
 학번 **20201000** · 이름 **윤치혁** · 측정일 **2026-10-20 (KST)**  
@@ -172,3 +174,9 @@ CSV에는 준비 단계의 반복 측정과 Frame Debugger 캡처를 위한 추�
 8. 기존 게임은 `Assets/StarterProject/Scenes/SampleScene.unity`에서 연다. 2주차 소스와 결과 기록은 그대로 보존했다.
 
 3주차는 에디터의 배칭/Atlas 분석 과제이다. 제출 결과는 이 README·소스·실측 CSV·캡처이며, 웹 FPS 측정을 했다고 주장하지 않는다.
+
+## 이 주차 완료 시점의 프로젝트
+
+[주차 완료 코드 보기](https://github.com/chyoon0308-gif/WEB2D_20201000_PROJECT/tree/47155c1) · [변경 기록](https://github.com/chyoon0308-gif/WEB2D_20201000_PROJECT/commit/47155c1)
+
+이 폴더에는 해당 주차의 실습 기록·측정값·스크린샷을 보관한다. 최신 누적 Unity 프로젝트는 저장소 루트에서 실행한다.

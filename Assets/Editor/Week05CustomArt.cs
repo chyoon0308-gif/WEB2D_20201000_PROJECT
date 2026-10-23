@@ -40,7 +40,7 @@ public static class Week05CustomArt
         Week5AtlasAndReview.BuildAtlases();
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
         EditorSceneManager.SaveOpenScenes();AssetDatabase.SaveAssets();
-        Directory.CreateDirectory("docs/week05");File.WriteAllLines("docs/week05/custom-art-processing.txt",reports);
+        Directory.CreateDirectory("week05");File.WriteAllLines("week05/custom-art-processing.txt",reports);
         Debug.Log("[Week05 custom] "+string.Join("\n",reports));
     }
 }

@@ -1,3 +1,5 @@
+[← 전체 주차 목차](../README.md)
+
 # 4주차 — Tilemap 렌더링 최적화
 
 학번 **20201000** · 이름 **윤치혁** · 측정일 **2026-10-20 (KST)**
@@ -111,3 +113,9 @@ SRP Batcher는 호환 렌더러의 CPU 상태 처리, Atlas는 텍스처 전환,
 5. `Week04/Log game state`는 현재 플레이어·카메라 좌표와 실제 Collider 접촉 여부만 기록한다.
 
 4주차 PDF에는 새 Web 빌드 제출 단계가 없으므로 이번 성능표는 Editor 결과이다. 이전 주차 결과는 Git 이력 및 해당 주차 문서에 보존했다.
+
+## 이 주차 완료 시점의 프로젝트
+
+[주차 완료 코드 보기](https://github.com/chyoon0308-gif/WEB2D_20201000_PROJECT/tree/0cb932d) · [변경 기록](https://github.com/chyoon0308-gif/WEB2D_20201000_PROJECT/commit/0cb932d)
+
+이 폴더에는 해당 주차의 실습 기록·측정값·스크린샷을 보관한다. 최신 누적 Unity 프로젝트는 저장소 루트에서 실행한다.

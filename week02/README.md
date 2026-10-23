@@ -1,3 +1,5 @@
+[← 전체 주차 목차](../README.md)
+
 # 2주차 — 프로젝트 준비 & 웹 빌드
 
 > 컴퓨터그래픽스(2) | 2026학년도 2학기 | 담당교수: 최도현
@@ -208,3 +210,9 @@ Unity 메인 창 좌표 선택 실패는 창 메뉴와 Hierarchy 검색을 통�
 최종 웹 실행: Score 30, Lv.2, 생존 17.0초 후 게임 오버 확인.
 
 ![최종 Web 실행](screenshots/week02-final-web.jpg)
+
+## 이 주차 완료 시점의 프로젝트
+
+[주차 완료 코드 보기](https://github.com/chyoon0308-gif/WEB2D_20201000_PROJECT/tree/7c4002c) · [변경 기록](https://github.com/chyoon0308-gif/WEB2D_20201000_PROJECT/commit/7c4002c)
+
+이 폴더에는 해당 주차의 실습 기록·측정값·스크린샷을 보관한다. 최신 누적 Unity 프로젝트는 저장소 루트에서 실행한다.

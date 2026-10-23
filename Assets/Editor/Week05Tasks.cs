@@ -53,8 +53,8 @@ public static class Week05Tasks
         if(Time.timeSinceLevelLoad<next) return;
         var level=UnityEngine.Object.FindAnyObjectByType<LevelUpPanel>();
         if(level && level.IsOpen) { Debug.LogWarning("[Week05] Popup opened; end combat samples.");label=null;return; }
-        Directory.CreateDirectory("docs/week05");
-        string path="docs/week05/editor-samples.csv";
+        Directory.CreateDirectory("week05");
+        string path="week05/editor-samples.csv";
         if(!File.Exists(path)) File.WriteAllText(path,"run,game_seconds,drawcalls,setpass,tris,verts,fps,frames,frame_seconds,resolution\n");
         var c=CultureInfo.InvariantCulture;
         File.AppendAllText(path,string.Join(",",label,Time.timeSinceLevelLoad.ToString("F3",c),
@@ -86,8 +86,8 @@ public static class Week05Tasks
             locationPathName="Builds/week05/"+variant,
             target=BuildTarget.WebGL,options=BuildOptions.Development
         });
-        Directory.CreateDirectory("docs/week05");
-        File.WriteAllText("docs/week05/build-"+variant+".txt",
+        Directory.CreateDirectory("week05");
+        File.WriteAllText("week05/build-"+variant+".txt",
             $"result={report.summary.result}\ntime={report.summary.totalTime}\nerrors={report.summary.totalErrors}\nwarnings={report.summary.totalWarnings}\nbytes={report.summary.totalSize}\n");
         Debug.Log("[Week05 Web] "+variant+" "+report.summary.result);
     }

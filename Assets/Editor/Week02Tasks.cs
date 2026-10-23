@@ -8,7 +8,7 @@ public static class Week02Tasks
 {
     const string Scene = "Assets/StarterProject/Scenes/SampleScene.unity";
     const string PlayerSprite = "Assets/StarterProject/Art/spr_player.png";
-    const string ShotDir = "docs/week02/screenshots";
+    const string ShotDir = "week02/screenshots";
 
     // TMP Essential Resources 임포트 (폰트가 비어 분홍 사각형/빈 글자가 되는 문제 해결)
     public static void ImportTMP()

@@ -60,8 +60,8 @@ public static class Week03Recorder
             (passes / samples).ToString("F2", CultureInfo.InvariantCulture),
             (samples / seconds).ToString("F2", CultureInfo.InvariantCulture),
             samples, $"{cam.pixelWidth}x{cam.pixelHeight}");
-        Directory.CreateDirectory("docs/week03");
-        const string path = "docs/week03/measurements.csv";
+        Directory.CreateDirectory("week03");
+        const string path = "week03/measurements.csv";
         if (!File.Exists(path))
             File.WriteAllText(path, "timestamp,condition,srp,renderers,textures,estimated_rgba_kib,mean_draw_calls,mean_setpass,fps,sampled_frames,resolution\n");
         File.AppendAllText(path, line + "\n");
