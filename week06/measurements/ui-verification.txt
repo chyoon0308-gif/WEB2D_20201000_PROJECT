@@ -1,0 +1,5 @@
+Unity Play Mode integration verification (EventSystem callbacks)
+Normal, Hover, Pressed, Selected, Disabled screenshots captured.
+85 test gold - 30 potion = 55. 60-gold items disabled.
+Selected focus ring enabled. Down navigation skipped disabled item to boots.
+UI-only test credit; performance runs used normal gameplay.

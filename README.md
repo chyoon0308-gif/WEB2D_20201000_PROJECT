@@ -1,7 +1,7 @@
 # 컴퓨터그래픽스(2) — 주차별 실습
 
 **20201000 윤치혁** · 2026학년도 2학기 · 담당교수 최도현
-**5주차까지 완료 · 다음 실습: 6주차**
+**6주차까지 완료 · 다음 실습: 7주차**
 최종 정리: 2026-10-23
 
 주차 폴더를 클릭하면 실습 내용, 측정표, 스크린샷, PDF 대조표를 볼 수 있습니다.
@@ -13,7 +13,7 @@
 | [week03](week03/) | Batching·Sprite Atlas | ✅ 완료 | [실측·분석](week03/README.md) · [PDF 대조](week03/pdf-audit.md) |
 | [week04](week04/) | Tilemap 렌더링 최적화 | ✅ 완료 | [6조건 측정](week04/README.md) · [PDF 대조](week04/pdf-audit.md) |
 | [week05](week05/) | 카메라·UI·AI 에셋·브라우저 성능 | ✅ 완료 | [실측·분석](week05/README.md) · [PDF 대조](week05/pdf-audit.md) |
-| 6주차 | 자료 수령 후 진행 | 미진행 | — |
+| [week06](week06/) | 색 공간·팔레트·한글 UI·아트 가이드 | ✅ 완료 | [실측·화면](week06/README.md) · [PDF 대조](week06/pdf-audit.md) |
 
 ## 폴더 안내
 
@@ -24,6 +24,7 @@ WEB2D_20201000_PROJECT/
 ├── week03/           Batching·Sprite Atlas 결과
 ├── week04/           Tilemap 최적화 결과
 ├── week05/           카메라·UI·AI 에셋 결과
+├── week06/           색 공간·팔레트·아트 가이드 결과
 ├── Assets/           최신 누적 Unity 프로젝트
 ├── Packages/         Unity 패키지
 ├── ProjectSettings/  Unity 프로젝트 설정
@@ -36,7 +37,7 @@ WEB2D_20201000_PROJECT/
 
 1. Unity Hub에서 **이 저장소의 루트 폴더**를 엽니다. Unity **6000.6.4f1**을 사용합니다.
 2. `Assets/StarterProject/Scenes/SampleScene.unity`를 열고 **▶ Play**를 누릅니다.
-3. WASD/방향키로 이동합니다. 5주차 최종 버전은 로봇·드론, 레벨업 카드와 상점 UI를 포함합니다.
+3. WASD/방향키로 이동합니다. 최신 버전은 한글 레벨업·상점 UI와 팔레트 테마를 포함합니다. Tab으로 상점, T로 테마를 전환합니다.
 
 주차 폴더는 실습 결과를 정리한 폴더이고, Unity 프로젝트는 하나를 누적해서 발전시킵니다.
 
@@ -66,5 +67,48 @@ Load는 HTML load 이벤트다. 에디터FPS 변동이 커 AI 성능 향상으�
 ![제공 원본 및 직접 생성 로봇·드론](week05/screenshots/generated-sources.png)
 
 ![Unity 적용 화면](week05/screenshots/ai-applied.jpg)
+
+</details>
+
+## 6주차 제출 자료
+
+Linear/Gamma 비교와 1·2·1 팔레트를 적용했습니다.  
+버튼 5상태·갈무리11 한글 UI·배경/캐릭터 조명을 통일했습니다.  
+틴트 비용과 게임 전후 2회를 측정하고 접근성·아트 가이드를 정리했습니다.
+
+[측정 #1·#2·#3 원문 및 제출 기록표](week06/README.md) · [ArtGuide](Assets/CG2Week6/ArtGuide/ArtGuide.md)
+
+![6주차 스와치](Assets/CG2Week6/ArtGuide/palette_swatch.png)
+
+<details>
+<summary>6주차 PDF 제출 기록표 펼치기</summary>
+
+## PDF 제출 기록표
+
+측정 일시: 2026-10-23 12:14~12:29 KST. 픽셀은 RGB 0~255 실제 출력 값이다. PDF 예시와 1 정도 차이 나는 값도 수정하지 않았다.
+
+| 측정 #1 | Linear | Gamma |
+|---|---|---|
+| B 라이트 1개 중심 | 186, 186, 186 | 127, 127, 126 |
+| B 라이트 2개 겹침 | 128, 128, 128 | 128, 128, 128 |
+| D sRGB OFF | 241, 184, 120 | 224, 122, 48 |
+
+| 측정 #2 SetPass | ON | OFF |
+|---|---:|---:|
+| SpriteRenderer.color | 15 | 15 |
+| material.color | 15 | 115 |
+| MaterialPropertyBlock | 115 | 20 |
+
+| 측정 #3 상점 DC / SetPass | 5주차 | 색 + 영문 폰트 | 6주차 |
+|---|---:|---:|---:|
+| 1회 | 16 / 23 | 17 / 24 | 13 / 18 |
+| 2회 | 17 / 23 | 18 / 24 | 14 / 18 |
+
+| Player와 바닥 명도 대비 | 값 |
+|---|---:|
+| 5주차 | 3.12:1 |
+| 전역 조명 하나 | 2.80:1 (기준 미달) |
+| 조명 분리 | 3.57:1 (기준 통과) |
+
 
 </details>

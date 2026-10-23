@@ -1,0 +1,14 @@
+[측정] 색 감사 — 서로 다른 색 10개 중 하드코딩 0개 (흰색 제외) · CG2 Theme 'My Palette'
+| 색 | 출처 | 쓰인 곳 수 | 어디 |
+|---|---|---|---|
+| #405080 | 팔레트 · Sub2 | 10 | Card0(Normal), Item3(Normal), Card1(Normal), Item1(Normal) … |
+| #20232B | 팔레트 · Main | 5 | LevelUpPanel, ShopPanel, GameOverPanel, TopBar … |
+| #343845 | 팔레트 · Sub1 | 2 | Window |
+| #16181F | 팔레트 · 바 배경 | 2 | BG |
+| #E5484D | 팔레트 · Danger | 1 | F |
+| #FACD4B | 팔레트 · Accent | 1 | F |
+| #D1DDFF | 팔레트 · Wall 틴트 | 1 | Tilemap_Wall |
+| #A6BDFF | 팔레트 · Ground 틴트 | 1 | Tilemap_Ground |
+| #BFD0FF | 팔레트 · 환경광 | 1 | Global Light 2D |
+| #EFF3FF | 팔레트 · 캐릭터 조명 | 1 | CG2 Entity Light |
+        모든 색이 팔레트 에셋 하나에서 나온다 → 팔레트를 바꾸면 전부 따라 바뀐다(4-2 테마 바꾸기).

@@ -23,11 +23,11 @@ public class LevelUpPanel : MonoBehaviour
 
     static readonly Option[] All =
     {
-        new(Kind.Damage,   CG2IconSet.DAMAGE,    "Power",  "Damage +20%"),
-        new(Kind.FireRate, CG2IconSet.FIRE_RATE, "Rapid",  "Fire rate +15%"),
-        new(Kind.Range,    CG2IconSet.RANGE,     "Reach",  "Range +1"),
-        new(Kind.Heal,     CG2IconSet.HEAL,      "Heal",   "Restore 40 HP"),
-        new(Kind.Speed,    CG2IconSet.SPEED,     "Swift",  "Move speed +10%"),
+        new(Kind.Damage,   CG2IconSet.DAMAGE,    "공격 강화",  "공격력 +20%"),
+        new(Kind.FireRate, CG2IconSet.FIRE_RATE, "연속 사격",  "발사 속도 +15%"),
+        new(Kind.Range,    CG2IconSet.RANGE,     "사거리 강화",  "사거리 +1"),
+        new(Kind.Heal,     CG2IconSet.HEAL,      "체력 회복",   "체력 40 회복"),
+        new(Kind.Speed,    CG2IconSet.SPEED,     "빠른 발걸음",  "이동 속도 +10%"),
     };
 
     [SerializeField] CG2IconSet iconSet;
@@ -75,7 +75,7 @@ public class LevelUpPanel : MonoBehaviour
             if (cardTitles[i]) cardTitles[i].text = _current[i].title;
             if (cardDescs[i]) cardDescs[i].text = _current[i].desc;
         }
-        if (titleText) titleText.text = $"LEVEL UP!  Lv.{(GameManager.Instance ? GameManager.Instance.Level : level)}";
+        if (titleText) titleText.text = $"레벨 업!  레벨 {(GameManager.Instance ? GameManager.Instance.Level : level)}";
 
         _open = true;
         if (root) root.SetActive(true);

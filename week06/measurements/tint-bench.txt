@@ -1,0 +1,11 @@
+[측정] 틴트 방법별 렌더링 비용 — 적 스프라이트 100개 · Game 뷰 1920×1080
+| 방법 | ON DrawCalls | ON SetPass | ON SRP Batch 경유 | OFF DrawCalls | OFF SetPass |
+|---|---|---|---|---|---|
+| 기준 (벤치 없음) | 8 | 15 | 0 | 8 | 15 |
+| ① 틴트 없음 (흰색 100개) | 108 | 15 | 0 | 8 | 15 |
+| ② SpriteRenderer.color | 108 | 15 | 0 | 8 | 15 |
+| ③ material.color (복제 100개) | 108 | 15 | 0 | 108 | 115 |
+| ④ MaterialPropertyBlock | 108 | 115 | 0 | 13 | 20 |
+        ON : ③은 ②와 같고 ④에서 SetPass가 튄다 — SRP Batcher는 '같은 셰이더'면 머티리얼이 달라도 묶는다. MPB는 그 호환을 깬다.
+        OFF: ②는 배칭되고 ③은 머티리얼 수만큼 늘어난다. → 결론: 개체 틴트는 SpriteRenderer.color(정점 색)가 어느 쪽에서도 안전하다.
+        SRP Batcher 설정 복구 → ON

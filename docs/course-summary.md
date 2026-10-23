@@ -170,3 +170,10 @@ Load는 HTML load 이벤트로 Unity 준비 완료 시간과 다르다. 에디�
 ### Unity 적용 결과
 
 ![5주차 AI 에셋 적용](../week05/screenshots/ai-applied.jpg)
+
+
+## 6주차 — 색 공간과 아트 가이드 (2026-10-23)
+
+[6주차 전체 실습·측정표·캡처](../week06/README.md) · [PDF 대조](../week06/pdf-audit.md) · [아트 가이드](../Assets/CG2Week6/ArtGuide/ArtGuide.md)
+
+Linear/Gamma 실측, 1·2·1 팔레트, 버튼 5상태와 한글 UI, 조명 분리, 배칭 비용, 게임 전후 2회 및 접근성 검증을 기록했다. 최종 체크포인트 경고 0개.

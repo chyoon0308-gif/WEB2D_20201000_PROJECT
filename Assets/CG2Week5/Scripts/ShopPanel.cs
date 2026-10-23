@@ -21,10 +21,10 @@ public class ShopPanel : MonoBehaviour
 
     static readonly Item[] Items =
     {
-        new(Kind.Heal,     CG2IconSet.HEAL,      "Potion  +30 HP",   30),
-        new(Kind.Damage,   CG2IconSet.DAMAGE,    "Sharpen  +10% DMG", 60),
-        new(Kind.Speed,    CG2IconSet.SPEED,     "Boots  +5% SPD",   40),
-        new(Kind.FireRate, CG2IconSet.FIRE_RATE, "Trigger  +10% ROF", 60),
+        new(Kind.Heal,     CG2IconSet.HEAL,      "회복약  체력 +30",   30),
+        new(Kind.Damage,   CG2IconSet.DAMAGE,    "무기 강화  공격력 +10%", 60),
+        new(Kind.Speed,    CG2IconSet.SPEED,     "신발  이동 속도 +5%",   40),
+        new(Kind.FireRate, CG2IconSet.FIRE_RATE, "방아쇠  발사 속도 +10%", 60),
     };
 
     [SerializeField] CG2IconSet iconSet;
@@ -47,7 +47,7 @@ public class ShopPanel : MonoBehaviour
             int idx = i;
             if (itemButtons[i]) itemButtons[i].onClick.AddListener(() => Buy(idx));
             if (itemIcons[i] && iconSet) itemIcons[i].sprite = iconSet.Get(Items[i].key);
-            if (itemLabels[i]) itemLabels[i].text = $"{Items[i].name}\n<size=80%>{Items[i].price} G</size>";
+            if (itemLabels[i]) itemLabels[i].text = $"{Items[i].name}\n<size=80%>{Items[i].price} 골드</size>";
         }
         if (openButton) openButton.onClick.AddListener(Toggle);
         if (closeButton) closeButton.onClick.AddListener(Toggle);
@@ -91,14 +91,14 @@ public class ShopPanel : MonoBehaviour
                     break;
             }
         }
-        Debug.Log($"[상점] {Items[i].name} 구매 — 남은 Gold {gm.Score}");
+        Debug.Log($"[상점] {Items[i].name} 구매 — 남은 골드 {gm.Score}");
         Refresh();
     }
 
     void Refresh()
     {
         int gold = GameManager.Instance ? GameManager.Instance.Score : 0;
-        if (goldText) goldText.text = $"Gold  {gold}";
+        if (goldText) goldText.text = $"골드  {gold}";
         for (int i = 0; i < itemButtons.Length && i < Items.Length; i++)
             if (itemButtons[i]) itemButtons[i].interactable = gold >= Items[i].price;
     }
