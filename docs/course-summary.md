@@ -4,7 +4,7 @@
 
 > 2026학년도 2학기 · 담당교수 최도현
 > 최종 수정일: 2026-11-27  
-> 진행 상태: **6주차까지 완료 · 다음 실습 7주차**
+> 진행 상태: **7주차까지 완료 · 다음 실습 8주차**
 
 Unity Universal 2D 프로젝트 하나를 발전시키며 1~15주차 기록을 누적하는 수업 저장소입니다.
 수업에서 제공한 Starter Project v8을 기준으로 실습합니다.
@@ -42,8 +42,8 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 | [4주차](../week04/README.md) | Tilemap·컬링·Atlas·게임 맵 적용 | 완료 · 6조건 실측/충돌·카메라 경계 확인 |
 | [5주차](../week05/README.md) | 카메라·UI·AI 에셋·Web 측정 | 완료 |
 | [6주차](../week06/README.md) | 색 공간·팔레트·한글 UI·아트 가이드 | 완료 · Linear/Gamma 실측/팔레트·접근성 검증 |
-| 7주차 | 2D 빛과 그림자 (1주차 수업 계획 기준) | 예정 · 다음 실습 |
-| 8주차 | 자료 확인 후 기록 | 예정 |
+| [7주차](../week07/README.md) | Normal Map·2D 입체감 | 완료 · 측정 #1·#2·#3/Sprite Editor 연결/체크포인트 경고 0 |
+| 8주차 | 2D 라이트와 그림자 (7주차 자료 예고) | 예정 · 다음 실습 |
 | 9~10주차 | Shader 효과 | 예정 |
 | 11~12주차 | 다수 오브젝트와 효과 | 예정 |
 | 13~14주차 | 통합 및 최적화 | 예정 |
@@ -82,6 +82,7 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 - 4주차 Tilemap 렌더링 최적화(수정됨).pdf
 - 5주차 수업 PDF 및 제공 AI 에셋
 - 6주차 색공간과아트가이드(수정됨).pdf
+- 7주차 Normal Map과 2D 입체감(수정됨).pdf 및 7주차_CG2Week7.unitypackage
 
 ## 2주차 제출본
 
@@ -184,3 +185,9 @@ Load는 HTML load 이벤트로 Unity 준비 완료 시간과 다르다. 에디�
 [6주차 전체 실습·측정표·캡처](../week06/README.md) · [PDF 대조](../week06/pdf-audit.md) · [아트 가이드](../Assets/CG2Week6/ArtGuide/ArtGuide.md)
 
 Linear/Gamma 실측, 1·2·1 팔레트, 버튼 5상태와 한글 UI, 조명 분리, 배칭 비용, 게임 전후 2회 및 접근성 검증을 기록했다. 최종 체크포인트 경고 0개.
+
+## 7주차 — Normal Map과 2D 입체감 (2026-11-27)
+
+[7주차 전체 실습·측정표·캡처](../week07/README.md) · [PDF 대조](../week07/pdf-audit.md)
+
+실험 씬 입체감 점수 기사 A 4.3 → B 24.7(sRGB ON 기사 C는 빛 → 평균 106 → 64). 캐릭터는 혼합·타일은 밝기로 노멀 맵 5장을 만들고 Sprite Editor에서 `_NormalMap`으로 5/5 연결했다. 새 Spot Light 2D의 Normal Maps 기본값 Disabled를 Accurate · Distance 1로 바꿔 우리 게임 플레이어 점수 0.0 → 19.7, 비용 DrawCalls +5 · SetPass +2 · +3.9 MB · 그림 메모리 +148.4 KB. 체크포인트 경고 0개.

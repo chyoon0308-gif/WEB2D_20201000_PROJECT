@@ -1,0 +1,2 @@
+[테스트 조명] 조명 높이(Normal Map Distance) → 1.25
+[테스트 조명] 조명 높이(Normal Map Distance) → 1.00

@@ -1,0 +1,3 @@
+[실습] 2-2 노멀 맵 저장 — Assets/CG2Week5/MyArt/Characters/player_robot_n.png (64×64)
+        설정 혼합 · 세기 6 · 경사 12px · 디테일 0.2 · 평균 기울기 30° · 울퉁불퉁 23%
+        ── 다음 ── 2-3. 나머지 한 번에 만들기 → 3단계 Sprite Editor 연결

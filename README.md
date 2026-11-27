@@ -1,8 +1,8 @@
 # 컴퓨터그래픽스(2) — 주차별 실습
 
 **20201000 윤치혁** · 2026학년도 2학기 · 담당교수 최도현
-**6주차까지 완료 · 다음 실습: 7주차**
-최종 정리: 2026-10-23
+**7주차까지 완료 · 다음 실습: 8주차**
+최종 정리: 2026-11-27
 
 주차 폴더를 클릭하면 실습 내용, 측정표, 스크린샷, PDF 대조표를 볼 수 있습니다.
 
@@ -14,6 +14,7 @@
 | [week04](week04/) | Tilemap 렌더링 최적화 | ✅ 완료 | [6조건 측정](week04/README.md) · [PDF 대조](week04/pdf-audit.md) |
 | [week05](week05/) | 카메라·UI·AI 에셋·브라우저 성능 | ✅ 완료 | [실측·분석](week05/README.md) · [PDF 대조](week05/pdf-audit.md) |
 | [week06](week06/) | 색 공간·팔레트·한글 UI·아트 가이드 | ✅ 완료 | [실측·화면](week06/README.md) · [PDF 대조](week06/pdf-audit.md) |
+| [week07](week07/) | Normal Map·2D 입체감 | ✅ 완료 | [실측·화면](week07/README.md) · [PDF 대조](week07/pdf-audit.md) |
 
 ## 폴더 안내
 
@@ -25,6 +26,7 @@ WEB2D_20201000_PROJECT/
 ├── week04/           Tilemap 최적화 결과
 ├── week05/           카메라·UI·AI 에셋 결과
 ├── week06/           색 공간·팔레트·아트 가이드 결과
+├── week07/           Normal Map·2D 입체감 결과
 ├── Assets/           최신 누적 Unity 프로젝트
 ├── Packages/         Unity 패키지
 ├── ProjectSettings/  Unity 프로젝트 설정
@@ -110,5 +112,33 @@ Linear/Gamma 비교와 1·2·1 팔레트를 적용했습니다.
 | 전역 조명 하나 | 2.80:1 (기준 미달) |
 | 조명 분리 | 3.57:1 (기준 통과) |
 
+
+</details>
+
+## 7주차 제출 자료
+
+노멀 맵을 밝기·외곽·혼합으로 만들어 비교하고, 캐릭터는 혼합·타일은 밝기로 5장을 만들었습니다.  
+Sprite Editor → Secondary Textures에 `_NormalMap`으로 연결하고(5/5), 테스트 조명의 Normal Maps를 Disabled → Accurate로 바꿨습니다.  
+우리 게임 플레이어 입체감 점수 **0.0 → 19.7**, 비용은 DrawCalls +5 · SetPass +2 · +3.9 MB · 그림 메모리 +148.4 KB. 체크포인트 경고 0개.
+
+[측정 #1·#2·#3 원문 및 제출 기록표](week07/README.md) · [PDF 대조](week07/pdf-audit.md)
+
+![7주차 노멀 맵 끄기·켜기](Assets/CG2Week7/Captures/week7_normalmap_before_after.png)
+
+<details>
+<summary>7주차 PDF 제출 기록표 펼치기</summary>
+
+학번 20201000 · 이름 윤치혁 · 측정 2026-11-27 16:29~16:41 KST · Game 뷰 1920×1080
+
+| 측정 | 적을 값 | 결과 |
+|---|---|---|
+| #1 실험 씬 | 기사 A · B · C 점수 | 4.3 · 24.7 · 19.8 |
+| #1 실험 씬 | 전체 평균 (빛 ← / →) | A 106 / 105 · B 96 / 99 · C 106 / 64 |
+| #3-1 플레이어 | Disabled · Accurate | 0.0 → 19.7 |
+| #3-2 비용 | ⓑ DrawCalls · SetPass · 메모리 | 14 · 18 · 181.2 MB |
+| #3-2 비용 | ⓓ DrawCalls · SetPass · 메모리 | 19 · 20 · 185.1 MB |
+| #3-2 비용 | 차이 (ⓓ − ⓑ) | +5 · +2 · +3.9 MB |
+
+![조명 이동 GIF — 왼쪽 Accurate · 오른쪽 Disabled](week07/screenshots/week7_light_move.gif)
 
 </details>

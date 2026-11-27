@@ -1,0 +1,25 @@
+[실습] 1-1 노멀 맵 실험 씬
+        ① 공(정답) ② 기사 A 노멀 없음 ③ 기사 B 노멀 있음 ④ 기사 C sRGB ON ⑤ 벽돌
+        Test Light가 선택되어 있다 → 씬 뷰에서 이동 도구(W)로 끌어 좌우로 움직여 본다.
+        볼 것: 빛이 왼쪽 → 오른쪽으로 갈 때, ②는 밝기만 변하고 ③은 밝은 면이 따라 움직인다.
+[분석] 1-2 스프라이트 해부 — 한 스프라이트가 셰이더에 넘기는 텍스처
+| 대상 | 메인 텍스처 (_MainTex) | 보조 텍스처 (Secondary) | 머티리얼 |
+|---|---|---|---|
+| ① 공 (정답 노멀) | lab_sphere.png (64×64) | _NormalMap = lab_sphere_n | Universal Render Pipeline/2D/Sprite-Lit-Default |
+| ② 기사 A 노멀 없음 | lab_knight_flat.png (64×64) | 없음 | Universal Render Pipeline/2D/Sprite-Lit-Default |
+| ③ 기사 B 노멀 있음 | lab_knight.png (64×64) | _NormalMap = lab_knight_n | Universal Render Pipeline/2D/Sprite-Lit-Default |
+| ④ 기사 C sRGB ON | lab_knight_srgb.png (64×64) | _NormalMap = lab_knight_srgb_n | Universal Render Pipeline/2D/Sprite-Lit-Default |
+| ⑤ 벽돌 (밝기 방법) | lab_bricks.png (128×128) | _NormalMap = lab_bricks_n | Universal Render Pipeline/2D/Sprite-Lit-Default |
+        읽는 법: 같은 Sprite-Lit 셰이더가 '_NormalMap' 이름의 보조 텍스처가 있으면 그것으로 빛 방향을 계산한다.
+                 없으면 셰이더 기본값(평평한 보라)을 쓴다 → 빛이 어디서 오든 같은 명암 = 평면.
+[분석] 1-3 노멀 맵 색 읽기 — lab_sphere_n.png (64×64)
+| 지점 | 색 R, G, B | 방향 X, Y, Z | 뜻 |
+|---|---|---|---|
+| 가운데 | 128, 128, 255 | +0.00, +0.00, +1.00 | 화면 쪽(정면)을 본다 |
+| 왼쪽 끝 | 8, 128, 173 | -0.94, +0.00, +0.36 | 왼쪽을 본다 |
+| 오른쪽 끝 | 246, 128, 173 | +0.93, +0.00, +0.36 | 오른쪽을 본다 |
+| 위쪽 끝 | 128, 246, 173 | +0.00, +0.93, +0.36 | 위를 본다 |
+| 아래쪽 끝 | 128, 8, 173 | +0.00, -0.94, +0.36 | 아래를 본다 |
+| 바깥 (투명) | 128, 128, 255 | +0.00, +0.00, +1.00 | 그림 없음 → 평평한 값 |
+        읽는 법: 방향 = 색 ÷ 255 × 2 − 1.  R ↔ 좌우(X) · G ↔ 위아래(Y) · B ↔ 화면 쪽(Z)
+                 128은 0(기울지 않음), 255는 +1, 0은 −1. 그래서 평평한 곳은 (128, 128, 255) 보라색이다.
