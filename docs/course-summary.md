@@ -3,7 +3,8 @@
 # 컴퓨터그래픽스(2) — 웹 2D 게임 실습
 
 > 2026학년도 2학기 · 담당교수 최도현
-> 최종 수정일: 2026-10-23
+> 최종 수정일: 2026-11-27  
+> 진행 상태: **6주차까지 완료 · 다음 실습 7주차**
 
 Unity Universal 2D 프로젝트 하나를 발전시키며 1~15주차 기록을 누적하는 수업 저장소입니다.
 수업에서 제공한 Starter Project v8을 기준으로 실습합니다.
@@ -40,7 +41,8 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 | [3주차](../week03/README.md) | Batching·Sprite Atlas·5000개 성능 비교 | 완료 · 실측표/Frame Debugger/Atlas 분석 |
 | [4주차](../week04/README.md) | Tilemap·컬링·Atlas·게임 맵 적용 | 완료 · 6조건 실측/충돌·카메라 경계 확인 |
 | [5주차](../week05/README.md) | 카메라·UI·AI 에셋·Web 측정 | 완료 |
-| 6~7주차 | 2D 빛과 그림자 | 예정 |
+| [6주차](../week06/README.md) | 색 공간·팔레트·한글 UI·아트 가이드 | 완료 · Linear/Gamma 실측/팔레트·접근성 검증 |
+| 7주차 | 2D 빛과 그림자 (1주차 수업 계획 기준) | 예정 · 다음 실습 |
 | 8주차 | 자료 확인 후 기록 | 예정 |
 | 9~10주차 | Shader 효과 | 예정 |
 | 11~12주차 | 다수 오브젝트와 효과 | 예정 |
@@ -51,7 +53,8 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 
 - `Assets/StarterProject/`: 제공 v8 원본 코드와 `.meta`, 생성된 아트·프리팹·씬
 - `Packages/`, `ProjectSettings/`: Universal 2D 프로젝트 설정
-- `weekXX/`: 주차별 README와 실제 실습 캡처
+- `weekXX/`: 주차별 README, PDF 대조표(`pdf-audit.md`), 측정 원문, 실제 실습 캡처
+- `docs/course-summary.md`: 전체 주차 요약 (이 문서)
 - `.gitignore`: 수업 제공 파일 적용. 자동 생성 폴더 및 빌드 출력 제외
 - `LocalMaterials/`, `Backups/`: 로컬 전용, Git 추적 제외
 
@@ -75,6 +78,10 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 - 1주차 그래픽스(2) 수업 소개(수정됨).pdf
 - 2주차 웹게임(2D) - 프로젝트 준비(수정됨).pdf
 - 2주차 실습 파일 (1).zip: `.gitignore`, README 양식, Starter Project v8
+- 3주차 Batching과 Sprite Atlas(수정됨).pdf 및 실습 ZIP
+- 4주차 Tilemap 렌더링 최적화(수정됨).pdf
+- 5주차 수업 PDF 및 제공 AI 에셋
+- 6주차 색공간과아트가이드(수정됨).pdf
 
 ## 2주차 제출본
 
