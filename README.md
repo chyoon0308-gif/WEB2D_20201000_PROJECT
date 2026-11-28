@@ -1,7 +1,7 @@
 # 컴퓨터그래픽스(2) — 주차별 실습
 
 **20201000 윤치혁** · 2026학년도 2학기 · 담당교수 최도현
-**8주차까지 완료 · 다음 실습: 9주차**
+**10주차까지 완료 (9주차는 실습 없음) · 다음 실습: 11주차**
 최종 정리: 2026-11-28
 
 주차 폴더를 클릭하면 실습 내용, 측정표, 스크린샷, PDF 대조표를 볼 수 있습니다.
@@ -16,6 +16,8 @@
 | [week06](week06/) | 색 공간·팔레트·한글 UI·아트 가이드 | ✅ 완료 | [실측·화면](week06/README.md) · [PDF 대조](week06/pdf-audit.md) |
 | [week07](week07/) | Normal Map·2D 입체감 | ✅ 완료 | [실측·화면](week07/README.md) · [PDF 대조](week07/pdf-audit.md) |
 | [week08](week08/) | 2D 라이트와 그림자 | ✅ 완료 | [실측·화면](week08/README.md) · [PDF 대조](week08/pdf-audit.md) |
+| 9주차 | — | 실습 없음 | — |
+| [week10](week10/) | Shader Graph 기초·피격 효과 | ✅ 완료 | [실측·화면](week10/README.md) · [PDF 대조](week10/pdf-audit.md) |
 
 ## 폴더 안내
 
@@ -29,6 +31,7 @@ WEB2D_20201000_PROJECT/
 ├── week06/           색 공간·팔레트·아트 가이드 결과
 ├── week07/           Normal Map·2D 입체감 결과
 ├── week08/           2D 라이트·그림자 결과
+├── week10/           Shader Graph·피격 플래시 결과
 ├── Assets/           최신 누적 Unity 프로젝트
 ├── Packages/         Unity 패키지
 ├── ProjectSettings/  Unity 프로젝트 설정
@@ -159,5 +162,24 @@ Tilemap_Wall에 Shadow Caster 2D를 붙이고 Casting Source를 CompositeCollide
 <summary>8주차 기둥 사이를 걷는 GIF 펼치기</summary>
 
 ![기둥 사이를 걷는 GIF](week08/screenshots/week8_walk_pillars.gif)
+
+</details>
+
+## 10주차 제출 자료
+
+`SpriteRenderer.color` 흰색 플래시는 곱하는 색이라 화면을 **0.0%** 바꿨습니다. Sprite Lit Shader Graph `SG_HitFlash`(Lerp(그림, FlashColor, FlashAmount))로 바꾸자 같은 `OnHit()` 신호로 **100.0%**.  
+Lerp 계산 차이 0.000 ~ 0.001(Linear), 조명 밖 흰색 플래시 96 → HDR Intensity 2로 255, 노멀 맵 입체감 20.6 유지.  
+URP 권장대로 `.material` 복사본 + `OnDestroy`에서 `Destroy` — 적 20마리 복제 비용이 공유와 같다(34 · 22, 머티리얼 +20). 체크포인트 경고 0개.
+
+[측정 #1·#3·#5·#6 원문 및 제출 기록표](week10/README.md) · [PDF 대조](week10/pdf-audit.md)
+
+![10주차 맞기 전 · 맞은 직후](week10/screenshots/week10_hit_before_after.png)
+
+<details>
+<summary>10주차 Shader Graph 창 · 피격 플래시 GIF 펼치기</summary>
+
+![SG_HitFlash](week10/screenshots/3-0-shader-graph-step3-final.jpg)
+
+![피격 플래시 GIF](week10/screenshots/week10_hit_flash.gif)
 
 </details>

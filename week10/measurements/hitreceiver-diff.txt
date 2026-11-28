@@ -1,0 +1,53 @@
+diff --git a/Assets/StarterProject/Scripts/HitReceiver.cs b/Assets/StarterProject/Scripts/HitReceiver.cs
+index c006d15..1d855bf 100644
+--- a/Assets/StarterProject/Scripts/HitReceiver.cs
++++ b/Assets/StarterProject/Scripts/HitReceiver.cs
+@@ -11,14 +11,17 @@ using UnityEngine;
+ public class HitReceiver : MonoBehaviour
+ {
+     [SerializeField] float flashDuration = 0.12f;
+-    [SerializeField] Color flashColor = Color.white;
+     SpriteRenderer _sr; Coroutine _co;
+ 
+     // Shader Graph 연동용 (9주차)
+     static readonly int AID = Shader.PropertyToID("_FlashAmount");
+-    static readonly int CID = Shader.PropertyToID("_FlashColor");
++    Material _mat;
+ 
+-    void Awake() { _sr = GetComponent<SpriteRenderer>(); }
++    void Awake()
++    {
++        _sr = GetComponent<SpriteRenderer>();
++        _mat = _sr.material;
++    }
+ 
+     public void OnHit()
+     {
+@@ -28,10 +31,9 @@ public class HitReceiver : MonoBehaviour
+ 
+     IEnumerator Co()
+     {
+-        var original = _sr.color;
+-        _sr.color = flashColor;
+-        yield return new WaitForSeconds(flashDuration);
+-        _sr.color = original;
++        for (float t = 0; t < flashDuration; t += Time.unscaledDeltaTime)
++        { SetFlashAmount(1f - t / flashDuration); yield return null; }
++        SetFlashAmount(0f);
+     }
+ 
+     /// <summary>
+@@ -40,9 +42,9 @@ public class HitReceiver : MonoBehaviour
+     /// </summary>
+     public void SetFlashAmount(float v)
+     {
+-        // SRP Batcher 우회: 인스턴스 머티리얼로 변경
+-        var mat = _sr.material; // 자동 인스턴스화
+-        mat.SetFloat(AID, Mathf.Clamp01(v));
+-        mat.SetColor(CID, flashColor);
++        if (_mat != null) _mat.SetFloat(AID, Mathf.Clamp01(v));
+     }
++
++    void OnDestroy() { if (_mat != null) Destroy(_mat); }
++    void OnDisable() => SetFlashAmount(0f);
+ }

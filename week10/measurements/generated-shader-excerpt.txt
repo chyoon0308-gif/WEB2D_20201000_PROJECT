@@ -1,0 +1,47 @@
+# View Generated Shader → Temp/GeneratedFromGraph-SG_HitFlash.shader 발췌 (첫 Pass)
+
+            CBUFFER_START(UnityPerMaterial)
+                float4 _MainTex_TexelSize;
+                float4 _FlashColor;
+                float _FlashAmount;
+                float4 _NormalMap_TexelSize;
+                UNITY_TEXTURE_STREAMING_DEBUG_VARS;
+                CBUFFER_END
+                
+...
+                void Unity_Lerp_float4(float4 A, float4 B, float4 T, out float4 Out)
+                {
+                    Out = lerp(A, B, T);
+                }
+...
+                SurfaceDescription SurfaceDescriptionFunction(SurfaceDescriptionInputs IN)
+                {
+                    SurfaceDescription surface = (SurfaceDescription)0;
+                    UnityTexture2D _Property_6a64ff9741ba443da747e4b599c2de36_Out_0_Texture2D = UnityBuildTexture2DStructInternal(_MainTex, sampler_MainTex, _MainTex_TexelSize, float4(1, 1, 0, 0), float4(0, 0, 0, 0));
+                    float4 _SampleTexture2D_438e786bab2e43bb97e58ff8e9cb409c_RGBA_0_Vector4 = SAMPLE_TEXTURE2D(_Property_6a64ff9741ba443da747e4b599c2de36_Out_0_Texture2D.tex, _Property_6a64ff9741ba443da747e4b599c2de36_Out_0_Texture2D.samplerstate, _Property_6a64ff9741ba443da747e4b599c2de36_Out_0_Texture2D.GetTransformedUV(IN.uv0.xy) );
+                    if (_Property_6a64ff9741ba443da747e4b599c2de36_Out_0_Texture2D.hdrDecode.x > 0)
+                        _SampleTexture2D_438e786bab2e43bb97e58ff8e9cb409c_RGBA_0_Vector4 = DecodeHDRSample(_SampleTexture2D_438e786bab2e43bb97e58ff8e9cb409c_RGBA_0_Vector4, _Property_6a64ff9741ba443da747e4b599c2de36_Out_0_Texture2D.hdrDecode);
+                    float _SampleTexture2D_438e786bab2e43bb97e58ff8e9cb409c_R_4_Float = _SampleTexture2D_438e786bab2e43bb97e58ff8e9cb409c_RGBA_0_Vector4.r;
+                    float _SampleTexture2D_438e786bab2e43bb97e58ff8e9cb409c_G_5_Float = _SampleTexture2D_438e786bab2e43bb97e58ff8e9cb409c_RGBA_0_Vector4.g;
+                    float _SampleTexture2D_438e786bab2e43bb97e58ff8e9cb409c_B_6_Float = _SampleTexture2D_438e786bab2e43bb97e58ff8e9cb409c_RGBA_0_Vector4.b;
+                    float _SampleTexture2D_438e786bab2e43bb97e58ff8e9cb409c_A_7_Float = _SampleTexture2D_438e786bab2e43bb97e58ff8e9cb409c_RGBA_0_Vector4.a;
+                    float4 _Property_80516787cced4edb8f397c13d3ba34cd_Out_0_Vector4 = IsGammaSpace() ? LinearToSRGB(_FlashColor) : _FlashColor;
+                    float _Property_0a8e99facde4476288a32a9ca7ad3d76_Out_0_Float = _FlashAmount;
+                    float4 _Lerp_032ef53c203e4dffaf42d955d0e3dd5f_Out_3_Vector4;
+                    Unity_Lerp_float4(_SampleTexture2D_438e786bab2e43bb97e58ff8e9cb409c_RGBA_0_Vector4, _Property_80516787cced4edb8f397c13d3ba34cd_Out_0_Vector4, (_Property_0a8e99facde4476288a32a9ca7ad3d76_Out_0_Float.xxxx), _Lerp_032ef53c203e4dffaf42d955d0e3dd5f_Out_3_Vector4);
+                    UnityTexture2D _Property_9729cccc176348aba05c895f187efd23_Out_0_Texture2D = UnityBuildTexture2DStructInternal(_NormalMap, sampler_NormalMap, _NormalMap_TexelSize, float4(1, 1, 0, 0), float4(0, 0, 0, 0));
+                    float4 _SampleTexture2D_4c2e982559b347638ccca95b0c4d295e_RGBA_0_Vector4 = SAMPLE_TEXTURE2D(_Property_9729cccc176348aba05c895f187efd23_Out_0_Texture2D.tex, _Property_9729cccc176348aba05c895f187efd23_Out_0_Texture2D.samplerstate, _Property_9729cccc176348aba05c895f187efd23_Out_0_Texture2D.GetTransformedUV(IN.uv0.xy) );
+                    if (_Property_9729cccc176348aba05c895f187efd23_Out_0_Texture2D.hdrDecode.x > 0)
+                        _SampleTexture2D_4c2e982559b347638ccca95b0c4d295e_RGBA_0_Vector4 = DecodeHDRSample(_SampleTexture2D_4c2e982559b347638ccca95b0c4d295e_RGBA_0_Vector4, _Property_9729cccc176348aba05c895f187efd23_Out_0_Texture2D.hdrDecode);
+                    _SampleTexture2D_4c2e982559b347638ccca95b0c4d295e_RGBA_0_Vector4.rgb = UnpackNormal(_SampleTexture2D_4c2e982559b347638ccca95b0c4d295e_RGBA_0_Vector4);
+                    float _SampleTexture2D_4c2e982559b347638ccca95b0c4d295e_R_4_Float = _SampleTexture2D_4c2e982559b347638ccca95b0c4d295e_RGBA_0_Vector4.r;
+                    float _SampleTexture2D_4c2e982559b347638ccca95b0c4d295e_G_5_Float = _SampleTexture2D_4c2e982559b347638ccca95b0c4d295e_RGBA_0_Vector4.g;
+                    float _SampleTexture2D_4c2e982559b347638ccca95b0c4d295e_B_6_Float = _SampleTexture2D_4c2e982559b347638ccca95b0c4d295e_RGBA_0_Vector4.b;
+                    float _SampleTexture2D_4c2e982559b347638ccca95b0c4d295e_A_7_Float = _SampleTexture2D_4c2e982559b347638ccca95b0c4d295e_RGBA_0_Vector4.a;
+                    surface.BaseColor = (_Lerp_032ef53c203e4dffaf42d955d0e3dd5f_Out_3_Vector4.xyz);
+                    surface.SpriteMask = IsGammaSpace() ? float4(1, 1, 1, 1) : float4 (SRGBToLinear(float3(1, 1, 1)), 1);
+                    surface.NormalTS = (_SampleTexture2D_4c2e982559b347638ccca95b0c4d295e_RGBA_0_Vector4.xyz);
+                    surface.Alpha = _SampleTexture2D_438e786bab2e43bb97e58ff8e9cb409c_A_7_Float;
+                    return surface;
+                }
+            

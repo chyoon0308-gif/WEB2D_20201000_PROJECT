@@ -1,0 +1,11 @@
+[측정] #4 머티리얼 바꾸기 전후 — 같은 프레임 · 게임 정지 · Player와 Enemy 전부
+| 머티리얼 | DrawCalls | SetPass |
+|---|---|---|
+| Sprite-Lit-Default (전) | 55 | 107 |
+| M_HitFlash (후) | 55 | 107 |
+| 노멀 맵 반응 (7주차 입체감 점수 · 측정 조명 좌우) | 점수 |
+|---|---|
+| Sprite-Lit-Default | 20.6 |
+| M_HitFlash | **20.6** |
+        ✓ 7주차 노멀 맵 반응이 그대로다
+        ── 다음 ── Stop → 5단계 (직접) HitReceiver 고치기

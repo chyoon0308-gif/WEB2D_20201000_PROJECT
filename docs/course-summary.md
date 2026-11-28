@@ -4,7 +4,7 @@
 
 > 2026학년도 2학기 · 담당교수 최도현
 > 최종 수정일: 2026-11-28  
-> 진행 상태: **8주차까지 완료 · 다음 실습 9주차**
+> 진행 상태: **10주차까지 완료 (9주차 실습 없음) · 다음 실습 11주차**
 
 Unity Universal 2D 프로젝트 하나를 발전시키며 1~15주차 기록을 누적하는 수업 저장소입니다.
 수업에서 제공한 Starter Project v8을 기준으로 실습합니다.
@@ -44,7 +44,8 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 | [6주차](../week06/README.md) | 색 공간·팔레트·한글 UI·아트 가이드 | 완료 · Linear/Gamma 실측/팔레트·접근성 검증 |
 | [7주차](../week07/README.md) | Normal Map·2D 입체감 | 완료 · 측정 #1·#2·#3/Sprite Editor 연결/체크포인트 경고 0 |
 | [8주차](../week08/README.md) | 2D 라이트와 그림자 | 완료 · 측정 #1~#6/Shadow Caster 2D/체크포인트 경고 0 |
-| 9~10주차 | Shader 효과 | 예정 |
+| 9주차 | — | 실습 없음 |
+| [10주차](../week10/README.md) | Shader Graph 기초·피격 효과 | 완료 · 측정 #1~#6/SG_HitFlash · M_HitFlash · HitReceiver/체크포인트 경고 0 |
 | 11~12주차 | 다수 오브젝트와 효과 | 예정 |
 | 13~14주차 | 통합 및 최적화 | 예정 |
 | 15주차 | Web 2D 게임 검증 | 예정 |
@@ -84,6 +85,7 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 - 6주차 색공간과아트가이드(수정됨).pdf
 - 7주차 Normal Map과 2D 입체감(수정됨).pdf 및 7주차_CG2Week7.unitypackage
 - 8주차 2D 라이트와 그림자(수정됨).pdf 및 8주차_CG2Week8.unitypackage
+- 10주차 Shader Graph 기초 - 피격 효과(수정됨).pdf 및 10주차_CG2Week10.unitypackage · 10주차_shader_graph.html · 10주차_HitReceiver.cs
 
 ## 2주차 제출본
 
@@ -198,3 +200,9 @@ Linear/Gamma 실측, 1·2·1 팔레트, 버튼 5상태와 한글 UI, 조명 분�
 [8주차 전체 실습·측정표·캡처](../week08/README.md) · [PDF 대조](../week08/pdf-audit.md)
 
 7주차 화면 명암 폭 8(바닥 반사율 2.8%) → 그림 다시 칠하기(48.1%) · 환경광 0.06 · 횃불 · 가로등 · 랜턴으로 128. Shadow Caster 2D의 Casting Source를 TilemapCollider2D(도형 0개)에서 CompositeCollider2D(28개)로 고쳐 그늘 면적 0.0% → 6.6% · 깊이 58%, 그림자 방향은 빛의 반대 178~180°. 그림자 조명 하나 DrawCalls +8 · SetPass +20 · +3.95 MB. 체크포인트 경고 0개.
+
+## 10주차 — Shader Graph 기초 · 피격 효과 (2026-11-28)
+
+[10주차 전체 실습·측정표·캡처](../week10/README.md) · [PDF 대조](../week10/pdf-audit.md)
+
+기존 color 플래시는 바뀐 픽셀 0.0%(곱하는 색). Sprite Lit Shader Graph SG_HitFlash — Blackboard MainTex · FlashColor(HDR) · FlashAmount(Slider 0~1) · NormalMap, Lerp → Base Color · A → Alpha · Normal 맵 → Normal (Tangent Space). 측정 #2 Lerp 차이 0.000~0.001(Linear), #3 조명 밖 96 → Intensity 2로 255, #4 DrawCalls · 입체감 20.6 그대로. HitReceiver를 `.material` 복사본 + unscaledDeltaTime + OnDestroy Destroy로 고쳐 #5 0.0% → 100.0% · 게임 정지 중 약 125 ms에 복귀, #6 복제(ⓔ) = 공유(ⓑ) 34 · 22 · 머티리얼 +20. 체크포인트 경고 0개.

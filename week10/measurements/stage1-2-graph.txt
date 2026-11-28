@@ -1,0 +1,8 @@
+[검증] 1-2 그래프 파일
+| 항목 | 값 | 판정 |
+|---|---|---|
+| 파일 | Assets/CG2Week10/Shaders/SG_HitFlash.shadergraph | ✓ |
+| Graph Settings → Material | Sprite Lit | ✓ |
+| 컴파일 | 정상 | ✓ |
+        셰이더 이름: Shader Graphs/SG_HitFlash — 머티리얼의 Shader 목록에서 이 이름으로 찾는다
+        ── 다음 ── (직접) Blackboard 속성 3개 · 노드 연결 → Save Asset → 2-1

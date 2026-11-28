@@ -1,0 +1,8 @@
+[검증] 4-1 머티리얼
+| 항목 | 값 | 판정 |
+|---|---|---|
+| 파일 | Assets/CG2Week10/Materials/M_HitFlash.mat | ✓ |
+| Shader | Shader Graphs/SG_HitFlash | ✓ |
+| Flash Color | (4, 4, 4) · Intensity 2 | ✓ |
+| Flash Amount | 0 | ✓ |
+        ── 다음 ── 4-2

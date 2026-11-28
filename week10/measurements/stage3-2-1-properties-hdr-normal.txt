@@ -1,0 +1,10 @@
+[검증] 2-1 그래프 속성 — 셰이더가 실제로 가진 이름
+| 항목 | 값 | 판정 |
+|---|---|---|
+| 스프라이트 그림 _MainTex | 있음 | ✓ |
+| 플래시 양 _FlashAmount | Range 0~1 · 기본 0 | ✓ |
+| 플래시 색 _FlashColor | Color | ✓ |
+| 플래시 색 Mode | HDR | ✓ |
+| 노멀 맵 _NormalMap | 있음 | ✓ |
+        셰이더 속성 전체: _MainTex, _FlashColor, _FlashAmount, _NormalMap
+        ── 다음 ── Play → 2-2

@@ -1,0 +1,10 @@
+[측정] #6 적 20마리 — 값 넣는 방법별 비용 · 방향 있는 조명 끔 · 게임 정지
+| 방법 | DrawCalls | SetPass | SRP Batcher 호출 | 새로 생긴 머티리얼 |
+|---|---|---|---|---|
+| ⓐ Sprite-Lit-Default 공유 | 34 | 23 | 0 | 0 |
+| ⓑ M_HitFlash 공유 | 34 | 22 | 0 | 0 |
+| ⓒ 한 마리만 피격 중 (MaterialPropertyBlock) | 34 | 24 | 0 | 0 |
+| ⓓ 20마리 모두 MaterialPropertyBlock | 15 | 23 | 0 | 0 |
+| ⓔ 20마리 모두 .material 복제 | 34 | 22 | 0 | 20 |
+        읽는 법: .material은 렌더러마다 머티리얼을 복사한다. MaterialPropertyBlock은 복사 없이 값만 얹는다
+        ── 다음 ── 5-3
