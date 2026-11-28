@@ -3,8 +3,8 @@
 # 컴퓨터그래픽스(2) — 웹 2D 게임 실습
 
 > 2026학년도 2학기 · 담당교수 최도현
-> 최종 수정일: 2026-11-27  
-> 진행 상태: **7주차까지 완료 · 다음 실습 8주차**
+> 최종 수정일: 2026-11-28  
+> 진행 상태: **8주차까지 완료 · 다음 실습 9주차**
 
 Unity Universal 2D 프로젝트 하나를 발전시키며 1~15주차 기록을 누적하는 수업 저장소입니다.
 수업에서 제공한 Starter Project v8을 기준으로 실습합니다.
@@ -43,7 +43,7 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 | [5주차](../week05/README.md) | 카메라·UI·AI 에셋·Web 측정 | 완료 |
 | [6주차](../week06/README.md) | 색 공간·팔레트·한글 UI·아트 가이드 | 완료 · Linear/Gamma 실측/팔레트·접근성 검증 |
 | [7주차](../week07/README.md) | Normal Map·2D 입체감 | 완료 · 측정 #1·#2·#3/Sprite Editor 연결/체크포인트 경고 0 |
-| 8주차 | 2D 라이트와 그림자 (7주차 자료 예고) | 예정 · 다음 실습 |
+| [8주차](../week08/README.md) | 2D 라이트와 그림자 | 완료 · 측정 #1~#6/Shadow Caster 2D/체크포인트 경고 0 |
 | 9~10주차 | Shader 효과 | 예정 |
 | 11~12주차 | 다수 오브젝트와 효과 | 예정 |
 | 13~14주차 | 통합 및 최적화 | 예정 |
@@ -83,6 +83,7 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 - 5주차 수업 PDF 및 제공 AI 에셋
 - 6주차 색공간과아트가이드(수정됨).pdf
 - 7주차 Normal Map과 2D 입체감(수정됨).pdf 및 7주차_CG2Week7.unitypackage
+- 8주차 2D 라이트와 그림자(수정됨).pdf 및 8주차_CG2Week8.unitypackage
 
 ## 2주차 제출본
 
@@ -191,3 +192,9 @@ Linear/Gamma 실측, 1·2·1 팔레트, 버튼 5상태와 한글 UI, 조명 분�
 [7주차 전체 실습·측정표·캡처](../week07/README.md) · [PDF 대조](../week07/pdf-audit.md)
 
 실험 씬 입체감 점수 기사 A 4.3 → B 24.7(sRGB ON 기사 C는 빛 → 평균 106 → 64). 캐릭터는 혼합·타일은 밝기로 노멀 맵 5장을 만들고 Sprite Editor에서 `_NormalMap`으로 5/5 연결했다. 새 Spot Light 2D의 Normal Maps 기본값 Disabled를 Accurate · Distance 1로 바꿔 우리 게임 플레이어 점수 0.0 → 19.7, 비용 DrawCalls +5 · SetPass +2 · +3.9 MB · 그림 메모리 +148.4 KB. 체크포인트 경고 0개.
+
+## 8주차 — 2D 라이트와 그림자 (2026-11-28)
+
+[8주차 전체 실습·측정표·캡처](../week08/README.md) · [PDF 대조](../week08/pdf-audit.md)
+
+7주차 화면 명암 폭 8(바닥 반사율 2.8%) → 그림 다시 칠하기(48.1%) · 환경광 0.06 · 횃불 · 가로등 · 랜턴으로 128. Shadow Caster 2D의 Casting Source를 TilemapCollider2D(도형 0개)에서 CompositeCollider2D(28개)로 고쳐 그늘 면적 0.0% → 6.6% · 깊이 58%, 그림자 방향은 빛의 반대 178~180°. 그림자 조명 하나 DrawCalls +8 · SetPass +20 · +3.95 MB. 체크포인트 경고 0개.

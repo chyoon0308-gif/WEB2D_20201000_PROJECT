@@ -1,0 +1,3 @@
+[실습] 4-1 플레이어 랜턴 — Radius 7 · Intensity 1.8 · Falloff Strength 0.15 · Shadows 켬 · Strength 1 · Softness 0.3
+        Play 중 WASD로 움직이면 기둥 그림자가 빛 반대쪽으로 돌아간다. K 키 = 그림자 끄기/켜기
+        ── 다음 ── Play → 4-2

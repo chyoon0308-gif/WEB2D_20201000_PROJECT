@@ -1,8 +1,8 @@
 # 컴퓨터그래픽스(2) — 주차별 실습
 
 **20201000 윤치혁** · 2026학년도 2학기 · 담당교수 최도현
-**7주차까지 완료 · 다음 실습: 8주차**
-최종 정리: 2026-11-27
+**8주차까지 완료 · 다음 실습: 9주차**
+최종 정리: 2026-11-28
 
 주차 폴더를 클릭하면 실습 내용, 측정표, 스크린샷, PDF 대조표를 볼 수 있습니다.
 
@@ -15,6 +15,7 @@
 | [week05](week05/) | 카메라·UI·AI 에셋·브라우저 성능 | ✅ 완료 | [실측·분석](week05/README.md) · [PDF 대조](week05/pdf-audit.md) |
 | [week06](week06/) | 색 공간·팔레트·한글 UI·아트 가이드 | ✅ 완료 | [실측·화면](week06/README.md) · [PDF 대조](week06/pdf-audit.md) |
 | [week07](week07/) | Normal Map·2D 입체감 | ✅ 완료 | [실측·화면](week07/README.md) · [PDF 대조](week07/pdf-audit.md) |
+| [week08](week08/) | 2D 라이트와 그림자 | ✅ 완료 | [실측·화면](week08/README.md) · [PDF 대조](week08/pdf-audit.md) |
 
 ## 폴더 안내
 
@@ -27,6 +28,7 @@ WEB2D_20201000_PROJECT/
 ├── week05/           카메라·UI·AI 에셋 결과
 ├── week06/           색 공간·팔레트·아트 가이드 결과
 ├── week07/           Normal Map·2D 입체감 결과
+├── week08/           2D 라이트·그림자 결과
 ├── Assets/           최신 누적 Unity 프로젝트
 ├── Packages/         Unity 패키지
 ├── ProjectSettings/  Unity 프로젝트 설정
@@ -140,5 +142,22 @@ Sprite Editor → Secondary Textures에 `_NormalMap`으로 연결하고(5/5), �
 | #3-2 비용 | 차이 (ⓓ − ⓑ) | +5 · +2 · +3.9 MB |
 
 ![조명 이동 GIF — 왼쪽 Accurate · 오른쪽 Disabled](week07/screenshots/week7_light_move.gif)
+
+</details>
+
+## 8주차 제출 자료
+
+바닥 · 벽 그림을 밝게 다시 칠하고(반사율 2.8% → 48.1%) 환경광을 0.06으로 낮춰 횃불 · 가로등 · 랜턴으로 명암 폭 **8 → 128**을 만들었습니다.  
+Tilemap_Wall에 Shadow Caster 2D를 붙이고 Casting Source를 CompositeCollider2D(도형 28개)로 고쳐 그늘 면적 **0.0% → 6.6%** · 깊이 58%.  
+그림자 조명 하나 = DrawCalls +8 · SetPass +20 · +3.95 MB (일반 조명 +2 · +2 · 0). 체크포인트 경고 0개.
+
+[측정 #1·#3·#4·#6 원문 및 제출 기록표](week08/README.md) · [PDF 대조](week08/pdf-audit.md)
+
+![8주차 7주차 · 조명 · 그림자](Assets/CG2Week8/Captures/week8_before_after.png)
+
+<details>
+<summary>8주차 기둥 사이를 걷는 GIF 펼치기</summary>
+
+![기둥 사이를 걷는 GIF](week08/screenshots/week8_walk_pillars.gif)
 
 </details>

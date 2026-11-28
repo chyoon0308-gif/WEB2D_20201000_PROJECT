@@ -1,0 +1,31 @@
+[실습] 3-1 기둥 6개 — 벽 타일 70칸 추가 (Tilemap_Wall · 충돌도 함께 생긴다)
+        아직 그림자는 없다. 벽이 빛을 가린다는 정보를 Unity에 알려 주지 않았다
+        ── 다음 ── (직접) Tilemap_Wall 선택 → Add Component → Shadow Caster 2D → 3-2
+[검증] 3-2 그림자 — 벽 쪽
+| 항목 | 값 | 판정 |
+|---|---|---|
+| Shadow Caster 2D | 있음 | ✓ |
+| Casting Source | TilemapCollider2D | ⚠ Casting Source → CompositeCollider2D로 바꾼다 |
+| 그림자 도형 수 | 0 | ⚠ 0개면 오류 없이 그림자가 안 생긴다 |
+| Casting Option | CastShadow | ✓ |
+[검증] 3-2 그림자 — 조명 쪽
+| 조명 | Shadows | Strength | Softness | 판정 |
+|---|---|---|---|---|
+| Torch | 켬 | 0.75 | 0.30 | ⚠ Shadows 켜고 Strength 1로 |
+| Street Lamp 1 | 끔 | 0.75 | 0.30 | ⚠ Shadows 켜고 Strength 1로 |
+| Street Lamp 2 | 끔 | 0.75 | 0.30 | ⚠ Shadows 켜고 Strength 1로 |
+        ── 다음 ── 모두 ✓이면 Play → 3-3
+[검증] 3-2 그림자 — 벽 쪽
+| 항목 | 값 | 판정 |
+|---|---|---|
+| Shadow Caster 2D | 있음 | ✓ |
+| Casting Source | CompositeCollider2D | ✓ |
+| 그림자 도형 수 | 28 | ✓ |
+| Casting Option | CastShadow | ✓ |
+[검증] 3-2 그림자 — 조명 쪽
+| 조명 | Shadows | Strength | Softness | 판정 |
+|---|---|---|---|---|
+| Torch | 켬 | 1.00 | 0.30 | ✓ |
+| Street Lamp 1 | 켬 | 1.00 | 0.30 | ✓ |
+| Street Lamp 2 | 켬 | 1.00 | 0.30 | ✓ |
+        ── 다음 ── 모두 ✓이면 Play → 3-3

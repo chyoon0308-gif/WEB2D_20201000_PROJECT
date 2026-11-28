@@ -1,0 +1,33 @@
+[검증] 2-1 횃불 'Test Light'
+| 항목 | 값 | 판정 |
+|---|---|---|
+| 이름 | Test Light | ⚠ Torch로 바꾼다 |
+| Color | R 1.00 · G 1.00 · B 1.00 | ⚠ 주황으로 (1.0, 0.67, 0.35) — 푸른 어둠과 대비된다 |
+| Intensity | 1.5 | ⚠ 2.5로 올린다 |
+| Radius Outer | 4.0 | ⚠ 9로 넓힌다 (화면 절반쯤) |
+| Falloff Strength | 0.50 | ⚠ 0.15로 낮춘다 — 값이 크면 빛이 금방 약해져 그림자가 묻힌다 |
+| 위치 | (-1.5, 0.0) | ⚠ (-5, 0) — 플레이어 왼쪽. 랜턴과 겹치면 그림자가 서로 지워진다 |
+| Normal Maps | Accurate · Distance 1.0 | ✓ |
+        깜빡임(CG2Torch)과 비교 키(L · K)를 붙였다. 마우스 따라가기는 뗐다
+        ── 다음 ── 2-2
+[검증] 2-1 횃불 'Torch'
+| 항목 | 값 | 판정 |
+|---|---|---|
+| 이름 | Torch | ✓ |
+| Color | R 1.00 · G 0.67 · B 0.35 | ✓ |
+| Intensity | 2.5 | ✓ |
+| Radius Outer | 9.0 | ✓ |
+| Falloff Strength | 0.15 | ✓ |
+| 위치 | (-5.0, 0.0) | ✓ |
+| Normal Maps | Accurate · Distance 1.0 | ✓ |
+        깜빡임(CG2Torch)과 비교 키(L · K)를 붙였다. 마우스 따라가기는 뗐다
+        ── 다음 ── 2-2
+[실습] 2-2 가로등 — 부채꼴 빛 두 개
+| 이름 | 위치 | 각도 Inner / Outer | Radius | Intensity |
+|---|---|---|---|---|
+| Street Lamp 1 | (-9.0, 4.5) | 20° / 100° | 9 | 1.8 |
+| Street Lamp 2 | (9.0, -4.5) | 20° / 100° | 9 | 1.8 |
+        ── 다음 ── 2-3
+[실습] 2-3 투사체 불빛 — Assets/StarterProject/Prefabs/Projectile.prefab 안 'Projectile Glow' 만듦
+        Radius 2.5 · Intensity 1.5 · Normal Maps Disabled · Shadows 끔 — 많이 생기는 빛이라 가장 싼 설정으로 둔다
+        ── 다음 ── Play → 2-4
