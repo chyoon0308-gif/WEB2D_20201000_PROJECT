@@ -1,0 +1,11 @@
+[비교] 1-2 같은 진행도 0.5에서 세 가지 '사라지기' — 측정용 스프라이트 · NoiseScale 40
+| 방식 | 그림 안에 남은 픽셀 | 남은 픽셀 중 원래 색 그대로 |
+|---|---|---|
+| ⓐ 일반 Alpha (그림 Alpha × (1 − 진행도)) | 99.9% | 0.0% |
+| ⓑ Alpha Clipping만 (Alpha = 그림 × 무늬 · 기준 = 진행도) | 41.8% | 0.2% |
+| ⓒ 디졸브 (무늬와 진행도를 Step으로 비교 + Alpha Clipping) | 41.8% | 100.0% |
+| ⓓ ⓒ에서 Alpha Clipping만 끔 | 41.8% | 100.0% |
+| ⓒ와 ⓓ의 화면 차이 (픽셀) | 0개 | |
+        읽는 법: ⓐ는 다 남았지만 반투명 · ⓑ는 일부가 잘렸지만 남은 것도 반투명 · ⓒ는 남은 픽셀이 원래 색 그대로다
+        그림: Assets/CG2Week11/Captures/week11_compare_alpha_clip_dissolve.png (왼쪽부터 ⓐ ⓑ ⓒ)
+        ── 다음 ── (직접) SG_HitFlash 복제 → SG_Dissolve

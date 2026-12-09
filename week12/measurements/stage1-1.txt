@@ -1,0 +1,7 @@
+[실습] 1-1 SG_MagicCircle (Sprite Unlit) · M_MagicCircle · 플레이어 발밑에 'CG2 Magic Circle'
+| 만든 것 | 내용 |
+|---|---|
+| 속성 6개 | Color (HDR) · RingRadius 0.8 · RingWidth 0.08 · Spokes 8 · Speed 0.785 (라디안/초) · PulseSpeed 3 |
+| 노드 | Time → Multiply(× Speed) → Rotate의 Rotation — 그림이 돌아갈 UV. Rotate의 Out은 아직 아무 데도 안 이었다 |
+| 출력 | Base Color ← Color · Alpha는 비어 있다(1) → 지금은 네모 전체가 칠해진다 |
+        ── 다음 ── (직접) Polar Coordinates · Split · 링 노드 4개 → Alpha → Save Asset → 1-2

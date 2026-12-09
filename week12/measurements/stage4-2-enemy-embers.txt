@@ -1,0 +1,7 @@
+[실습] 4-2 Enemy 프리팹
+| 붙인 것 | 값 |
+|---|---|
+| Embers (자식 Particle System) | Shape = Sprite Renderer(몸 그림) · Rate 40 · 위로 0.8 · 주황 → 붉게 · 처음엔 꺼짐(Play On Awake 끔) |
+| EnemyAI.deathFx | FX_Explosion ✓ |
+| 씬에 미리 놓인 적 | 0마리 — 프리팹과 연결이 끊겨 있어 같은 Embers · deathFx를 직접 붙였다 → 씬 저장(Ctrl+S) |
+        ── 다음 ── Play → 4-3 측정 #5

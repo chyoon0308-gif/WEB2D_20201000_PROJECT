@@ -3,8 +3,8 @@
 # 컴퓨터그래픽스(2) — 웹 2D 게임 실습
 
 > 2026학년도 2학기 · 담당교수 최도현
-> 최종 수정일: 2026-11-28  
-> 진행 상태: **10주차까지 완료 (9주차 실습 없음) · 다음 실습 11주차**
+> 최종 수정일: 2026-12-09  
+> 진행 상태: **12주차까지 완료 (9주차 실습 없음) · 다음 실습 13주차**
 
 Unity Universal 2D 프로젝트 하나를 발전시키며 1~15주차 기록을 누적하는 수업 저장소입니다.
 수업에서 제공한 Starter Project v8을 기준으로 실습합니다.
@@ -46,7 +46,8 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 | [8주차](../week08/README.md) | 2D 라이트와 그림자 | 완료 · 측정 #1~#6/Shadow Caster 2D/체크포인트 경고 0 |
 | 9주차 | — | 실습 없음 |
 | [10주차](../week10/README.md) | Shader Graph 기초·피격 효과 | 완료 · 측정 #1~#6/SG_HitFlash · M_HitFlash · HitReceiver/체크포인트 경고 0 |
-| 11~12주차 | 다수 오브젝트와 효과 | 예정 |
+| [11주차](../week11/README.md) | Shader Graph 응용·소멸 연출 | 완료 · 측정 #1~#6/SG_Dissolve · M_Dissolve · EnemyAI · Health/체크포인트 경고 0 |
+| [12주차](../week12/README.md) | 절차적 이펙트와 파티클 | 완료 · 측정 #1~#6/SG_MagicCircle · FX_Explosion · Trail · EnemyAI/체크포인트 경고 0 |
 | 13~14주차 | 통합 및 최적화 | 예정 |
 | 15주차 | Web 2D 게임 검증 | 예정 |
 
@@ -86,6 +87,8 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 - 7주차 Normal Map과 2D 입체감(수정됨).pdf 및 7주차_CG2Week7.unitypackage
 - 8주차 2D 라이트와 그림자(수정됨).pdf 및 8주차_CG2Week8.unitypackage
 - 10주차 Shader Graph 기초 - 피격 효과(수정됨).pdf 및 10주차_CG2Week10.unitypackage · 10주차_shader_graph.html · 10주차_HitReceiver.cs
+- 11주차 Shader Graph 응용 - 소멸 연출(수정됨).pdf 및 11주차_CG2Week11.unitypackage · 11주차_dissolve.html
+- 12주차 절차적 이펙트와 파티클(수정됨).pdf 및 12주차_CG2Week12.unitypackage · 12주차_fx.html
 
 ## 2주차 제출본
 
@@ -206,3 +209,15 @@ Linear/Gamma 실측, 1·2·1 팔레트, 버튼 5상태와 한글 UI, 조명 분�
 [10주차 전체 실습·측정표·캡처](../week10/README.md) · [PDF 대조](../week10/pdf-audit.md)
 
 기존 color 플래시는 바뀐 픽셀 0.0%(곱하는 색). Sprite Lit Shader Graph SG_HitFlash — Blackboard MainTex · FlashColor(HDR) · FlashAmount(Slider 0~1) · NormalMap, Lerp → Base Color · A → Alpha · Normal 맵 → Normal (Tangent Space). 측정 #2 Lerp 차이 0.000~0.001(Linear), #3 조명 밖 96 → Intensity 2로 255, #4 DrawCalls · 입체감 20.6 그대로. HitReceiver를 `.material` 복사본 + unscaledDeltaTime + OnDestroy Destroy로 고쳐 #5 0.0% → 100.0% · 게임 정지 중 약 125 ms에 복귀, #6 복제(ⓔ) = 공유(ⓑ) 34 · 22 · 머티리얼 +20. 체크포인트 경고 0개.
+
+## 11주차 — Shader Graph 응용 · 소멸 연출 (2026-11-30)
+
+[11주차 전체 실습·측정표·캡처](../week11/README.md) · [PDF 대조](../week11/pdf-audit.md)
+
+기존 적은 죽은 다음 프레임(24 ms)에 100% → 0%(SetActive). SG_HitFlash를 복제한 SG_Dissolve — Alpha Clipping ✓, UV → Simple Noise(NoiseScale 40) · DissolveAmount → Remap (0, 1)→(0.10, 0.70) → Step → × 그림 Alpha → Alpha, 경계는 Subtract → Smoothstep(0, EdgeWidth 0.08) → One Minus → Lerp(10주차 색, EdgeColor HDR 주황) → Base Color. 1-2 진행도 0.5에서 디졸브만 남은 픽셀 원래 색 100.0%(Clipping 차이 0픽셀), #2 0.5 → 42% → Remap 후 71%(이 PC에서 1.0에 4% 남음 — PDF 값 유지), #3 빛나던 픽셀 0.6에서 100.0% 지워짐 · 조명 밖 71 → Intensity 3에서 177. EnemyAI를 물리 끄기 → 0.8초 코루틴 → pool.Return으로, Health에 OnEnable 초기화 — #4 807 ms에 풀로, #5 진행도 0.76/0.37/0.00/0.37 · 공유 5/5 → 복사본 1/5, #6 죽은 채 나온 적 36 → 0 · 66마리 처치에 오브젝트 25개. 체크포인트 경고 0개.
+
+## 12주차 — 절차적 이펙트와 파티클 (2026-12-09)
+
+[12주차 전체 실습·측정표·캡처](../week12/README.md) · [PDF 대조](../week12/pdf-audit.md)
+
+Sprite Unlit 그래프 SG_MagicCircle — Rotate(Time × Speed) → Polar Coordinates → 링(|R − 0.8| → Smoothstep → One Minus) × 마디(G × 6.28 → Sine → Step Edge 0) × 맥동(Sine → Remap 0.4 ~ 1) → Alpha. 1-2 넓이 9.0% · 마디 8 · 텍스처 0장, #1 45.0°/초 · 2.12초. #2 Rate × Lifetime 20 · 40 · Max 1000에서 막힘(PDF와 같음). FX_Explosion 섬광 · 파편 · 연기 — #3 섬광 0.1초 · 파편 0.5초에 2.8유닛 · 연기 1초에 가장 넓다. Projectile Trail(0.12 → 0 · 0.15초) — #4 긴 선 11발 · 5.22 → Init Clear · Retire emitting false로 0발 · 152 ms. EnemyAI 불씨 · deathFx — #5 불씨 최대 25 · 802 ms 폭발 · 최대 39. #6 Profiler CG2 Spawn FX Ⓐ 400 B · 1.83 ms, Ⓑ 2640 B(두 번 같음). 체크포인트 경고 0개.

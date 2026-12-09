@@ -1,0 +1,9 @@
+[검증] 5-2 체크포인트 — 12주차
+        [셰이더]  ✓ SG_MagicCircle 컴파일  ✓ Polar · Time · Sine  ✓ 링 · 마디 · 텍스처 0장 (1-2)  ✓ 회전 · 맥동 (#1)
+        [파티클]  ℹ #2 함  ✓ FX_Explosion 층 3개  ✓ 층마다 Burst  ✓ 층마다 다른 시간 (#3)
+        [꼬리]    ✓ Trail Renderer (Time 0.15)  ✓ Init에서 Clear()  ✓ 긴 선 0 · 꼬리가 줄어든다 (#4)
+        [사망]    ✓ Embers  ✓ deathFx = FX_Explosion  ✓ 불씨 → 0.8초에 폭발 (#5)
+        [성능]    ✓ 폭발 비용을 Profiler 이름으로 읽음 · 흔한 실수의 GC Alloc · 동시 100개 이상 (#6)
+        [13주차]  ✓ 섬광 HDR (가장 밝은 채널 4.0)
+        경고 0개
+        ── Web 확인 ── File → Build Profiles → Web → Build And Run → 브라우저에서 마법진 · 총알 꼬리 · 폭발이 보이는지

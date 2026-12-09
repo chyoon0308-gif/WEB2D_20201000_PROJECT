@@ -1,0 +1,11 @@
+[검증] 1-2 마법진 — 측정 무대 · 크기 4유닛 = 200픽셀 · 가장자리 = 1 (Polar의 R과 같은 눈금)
+| 항목 | 지금 | 기대 | 판정 |
+|---|---|---|---|
+| 칠해진 넓이 | 9.0% | 링만 (약 10%) | ✓ |
+| 링 반지름 | 0.80 | RingRadius 0.80 | ✓ |
+| 링 두께 (밝은 픽셀 5~95%) | 0.129 | RingWidth × 2 = 0.160 안쪽 | ℹ Smoothstep이 가장자리를 부드럽게 줄인다 |
+| 마디 수 | 8 | Spokes 8 | ✓ |
+| 노드 | Polar ✓ · Split ✓ · Smoothstep ✓ · Time ✓ · Sine ✓ | | |
+| 머티리얼의 텍스처 | 0장 | 0장 | ✓ 무늬는 전부 계산 |
+        그림: Assets/CG2Week12/Captures/week12_circle_check.png · 씬: Player 아래 'CG2 Magic Circle'
+        ── 다음 ── Play → 1-3 측정 #1

@@ -1,0 +1,20 @@
+[검증] 2-1 디졸브 그래프
+| 항목 | 값 | 판정 |
+|---|---|---|
+| 파일 | Assets/CG2Week11/Shaders/SG_Dissolve.shadergraph | ✓ |
+| 컴파일 | 정상 | ✓ |
+| 셰이더 이름 | Shader Graphs/SG_Dissolve | ✓ |
+| 10주차 속성 _MainTex | 있음 | ✓ |
+| 10주차 속성 _NormalMap | 있음 | ✓ |
+| 10주차 속성 _FlashAmount | 있음 | ✓ |
+| 10주차 속성 _FlashColor | 있음 | ✓ |
+| _DissolveAmount (진행도) | Slider 0~1 | ✓ |
+| _NoiseScale (무늬 크기) | 40 | ✓ |
+| Graph Settings → Alpha Clipping | 켜짐 | ✓ |
+| _EdgeWidth (경계 두께) | 있음 | ✓ |
+| _EdgeColor (경계 색 · HDR) | HDR | ✓ |
+| 진행도 0 → 그림 안에 남은 픽셀 | 100.0% | ✓ |
+| 진행도 0.5 | 70.7% | ✓ |
+| 진행도 1 → 남은 픽셀 | 4.3% | ⚠ 1이면 다 지워져야 한다 — Multiply 결과 → Alpha 블록 연결 확인 |
+        ⚠ 1개 — 위 표의 오른쪽 칸대로 고친 뒤 Save Asset → 2-1 다시
+        ── 다음 ── Play → 3-1

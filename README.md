@@ -1,8 +1,8 @@
 # 컴퓨터그래픽스(2) — 주차별 실습
 
 **20201000 윤치혁** · 2026학년도 2학기 · 담당교수 최도현
-**10주차까지 완료 (9주차는 실습 없음) · 다음 실습: 11주차**
-최종 정리: 2026-11-28
+**12주차까지 완료 (9주차는 실습 없음) · 다음 실습: 13주차**
+최종 정리: 2026-12-09
 
 주차 폴더를 클릭하면 실습 내용, 측정표, 스크린샷, PDF 대조표를 볼 수 있습니다.
 
@@ -18,6 +18,8 @@
 | [week08](week08/) | 2D 라이트와 그림자 | ✅ 완료 | [실측·화면](week08/README.md) · [PDF 대조](week08/pdf-audit.md) |
 | 9주차 | — | 실습 없음 | — |
 | [week10](week10/) | Shader Graph 기초·피격 효과 | ✅ 완료 | [실측·화면](week10/README.md) · [PDF 대조](week10/pdf-audit.md) |
+| [week11](week11/) | Shader Graph 응용·소멸 연출(Dissolve) | ✅ 완료 | [실측·화면](week11/README.md) · [PDF 대조](week11/pdf-audit.md) |
+| [week12](week12/) | 절차적 이펙트와 파티클(마법진·폭발·Profiler) | ✅ 완료 | [실측·화면](week12/README.md) · [PDF 대조](week12/pdf-audit.md) |
 
 ## 폴더 안내
 
@@ -32,6 +34,8 @@ WEB2D_20201000_PROJECT/
 ├── week07/           Normal Map·2D 입체감 결과
 ├── week08/           2D 라이트·그림자 결과
 ├── week10/           Shader Graph·피격 플래시 결과
+├── week11/           Shader Graph 디졸브·소멸 연출 결과
+├── week12/           절차적 마법진·파티클 폭발·Profiler 결과
 ├── Assets/           최신 누적 Unity 프로젝트
 ├── Packages/         Unity 패키지
 ├── ProjectSettings/  Unity 프로젝트 설정
@@ -181,5 +185,43 @@ URP 권장대로 `.material` 복사본 + `OnDestroy`에서 `Destroy` — 적 20�
 ![SG_HitFlash](week10/screenshots/3-0-shader-graph-step3-final.jpg)
 
 ![피격 플래시 GIF](week10/screenshots/week10_hit_flash.gif)
+
+</details>
+
+## 11주차 제출 자료
+
+지금 적은 죽은 다음 프레임(24 ms)에 **100% → 0%**로 꺼졌습니다. 10주차 그래프를 복제한 `SG_Dissolve`(Simple Noise · Remap · Step → Alpha, Alpha Clipping)에 빛나는 경계(Smoothstep · HDR 주황 Intensity 3)를 더하고,  
+`EnemyAI.OnDeath`를 물리 끄기 → 0.8초 동안 `_DissolveAmount` 0 → 1 → 풀 반환으로 바꿨습니다. 적마다 `.material` 복사본이라 동시에 죽어도 섞이지 않고(공유 5/5 → 복사본 1/5),  
+`Health.OnEnable` 초기화로 죽은 채 나오던 적 36마리 → 0마리. 체크포인트 경고 0개.
+
+[측정 #1~#6 원문 및 제출 기록](week11/README.md) · [PDF 대조](week11/pdf-audit.md)
+
+![11주차 소멸 전 · 중 · 후](week11/screenshots/week11_death_frames.png)
+
+<details>
+<summary>11주차 Shader Graph 창 · 스타일 비교 펼치기</summary>
+
+![SG_Dissolve](week11/screenshots/3-0-shader-graph-step3-final.jpg)
+
+![화염 · 마법 · 재](week11/screenshots/week11_styles.png)
+
+</details>
+
+## 12주차 제출 자료
+
+텍스처 없이 Polar Coordinates · Sine · Time으로 마법진(`SG_MagicCircle`)을 그렸습니다 — 넓이 9.0% · 마디 8 · 텍스처 0장 · 45.0°/초 · 2.12초 맥동.  
+Particle System 실험대로 동시 파티클 = Rate × Lifetime(20 · 40)을 확인하고, 섬광 · 파편 · 연기 세 층의 `FX_Explosion`을 만들었습니다(31 · 39 · 38 · 22 · 8 · 1개).  
+총알 Trail Renderer의 긴 선 11발 → `Clear()`로 0발 · 꼬리 152 ms, 적은 타는 동안 불씨 최대 25 → 802 ms에 폭발. Profiler `CG2 Spawn FX` 폭발 10개 400 B · 1.83 ms, 흔한 실수 2640 B. 체크포인트 경고 0개.
+
+[측정 #1~#6 원문 및 제출 기록](week12/README.md) · [PDF 대조](week12/pdf-audit.md)
+
+![12주차 폭발 세 층](week12/screenshots/week12_explosion_layers.png)
+
+<details>
+<summary>12주차 마법진 · Profiler 펼치기</summary>
+
+![SG_MagicCircle](week12/screenshots/1-2-magic-circle-graph-final.jpg)
+
+![Profiler CG2 Spawn FX](week12/screenshots/5-1-profiler-cg2-spawn-fx-hierarchy.jpg)
 
 </details>

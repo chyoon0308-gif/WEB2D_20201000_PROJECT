@@ -1,0 +1,8 @@
+[실습] 2-1 'CG2 Particle Lab' — 플레이어 오른쪽 3유닛 · Hierarchy에서 선택하면 Scene 창에서 재생된다
+| 모듈 | 지금 값 (Unity 기본값) |
+|---|---|
+| Main | Duration 5 · Looping True · Start Lifetime 5 · Start Speed 5 · Start Size 1 · Max Particles 1000 |
+| Emission | Rate over Time 10 · Bursts 0개 |
+| Shape | Circle · Radius 0.2 (기본 Cone은 Z축 = 화면 안쪽으로 쏜다 — 2D에서는 제자리처럼 보인다) |
+| Renderer | M_FX_Spark (텍스처 없이 동그란 점) · Sorting Layer FX |
+        ── 다음 ── (직접) 표의 값으로 바꿔 가며 Scene 창에서 보기 → 2-2 측정 #2

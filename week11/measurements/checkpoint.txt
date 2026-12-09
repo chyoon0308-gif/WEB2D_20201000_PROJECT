@@ -1,0 +1,9 @@
+[검증] 6-2 체크포인트 — 몬스터 사망에 맞춰 디졸브가 0 → 1로 바뀌고, 여러 마리가 서로 섞이지 않는가?
+        [그래프]   ✓ SG_Dissolve 컴파일  ✓ Alpha Clipping  ✓ 경계 속성
+        [머티리얼] ✓ M_Dissolve → SG_Dissolve  ✓ FlashColor Intensity 2  ✓ EdgeColor Intensity 3
+        [적용]     ✓ Enemy 프리팹 = M_Dissolve
+        [코드]     ✓ 사망 → 코루틴으로 _DissolveAmount  ✓ 죽으면 물리 끄기  ✓ 풀 반환  ✓ Health 초기화
+        [측정]     ✓ #4 사망 → 0 → 1 → 풀  ✓ #5 중복 사망 1번  ✓ #5 복사본은 한 마리만 바뀐다  ✓ #6 풀 장부 = 실제
+        [Web]      ℹ Web 빌드 모듈 설치됨  ✓ 셰이더는 프리팹이 참조하므로 빌드에 들어간다
+        ✓ 경고 0개 — README에 소멸 전 · 중 · 후 그림(Captures/week11_death_frames.png)과 그래프 · 값을 적고 커밋
+        ── Web 확인 ── File → Build Profiles → Web → Build And Run → 브라우저에서 적을 잡아 경계가 빛나며 사라지는지 본다

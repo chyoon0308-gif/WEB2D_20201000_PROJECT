@@ -1,0 +1,8 @@
+[실습] 3-1 FX_Explosion — 부모 1 + 층 3 (프리팹 편집 화면이 열렸다)
+| 오브젝트 | 머티리얼 | 정렬 (FX) | 지금 |
+|---|---|---|---|
+| FX_Explosion (부모) | 그리지 않음 | | Duration 1.6 · Looping 끔 · Stop Action **Destroy** (끝나면 스스로 지운다) |
+| Flash 섬광 | M_FX_Flash (HDR Intensity 2) | 2 (맨 앞) | 비어 있다 — Rate 0 · Burst 없음 |
+| Debris 파편 | M_FX_Spark (더하기) | 1 | 비어 있다 |
+| Smoke 연기 | M_FX_Smoke (알파) | 0 (맨 뒤) | 비어 있다 |
+        ── 다음 ── (직접) 층마다 표의 값 → 저장 → 3-2 측정 #3
