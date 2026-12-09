@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -7,6 +8,9 @@ public class Projectile : MonoBehaviour
 {
     Rigidbody2D _rb; ObjectPool _pool; Vector2 _start; float _dmg, _range;
     SpriteRenderer _sr; Collider2D _col; Light2D _light; TrailRenderer _trail; bool _retired;
+    // 12주차 과제 — 맞은 자리에서 튀는 불꽃 (FX_HitSpark) · Profiler에서 'CG2 Hit FX'로 찾는다
+    [SerializeField] GameObject hitFx; Vector2 _dir;
+    static readonly ProfilerMarker k_HitFx = new ProfilerMarker("CG2 Hit FX");
 
     void Awake()
     {
@@ -20,7 +24,7 @@ public class Projectile : MonoBehaviour
 
     public void Init(Vector2 dir, float spd, float dmg, float rng, ObjectPool pool = null)
     {
-        _dmg = dmg; _range = rng; _pool = pool; _start = transform.position;
+        _dmg = dmg; _range = rng; _pool = pool; _start = transform.position; _dir = dir;
         // Unity 6000.5 대응: linearVelocity 유지
         _rb.linearVelocity = dir * spd;
         transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg);
@@ -41,7 +45,19 @@ public class Projectile : MonoBehaviour
     {
         if (!c.CompareTag("Enemy")) return;
         c.GetComponent<Health>()?.TakeDamage(_dmg);
+        if (!_retired) SpawnHitFx();
         Retire();
+    }
+
+    void SpawnHitFx()
+    {
+        if (hitFx == null) return;
+        using (k_HitFx.Auto())
+        {
+            // 불꽃은 날아온 반대쪽으로 튄다 — 프리팹의 +X가 튀는 방향
+            float a = Mathf.Atan2(-_dir.y, -_dir.x) * Mathf.Rad2Deg;
+            Instantiate(hitFx, transform.position, Quaternion.Euler(0f, 0f, a));
+        }
     }
 
     void Retire()

@@ -1,0 +1,8 @@
+[과제] 피격 불꽃 FX_HitSpark — 같은 시드 · Simulate · 측정 무대(검은 배경) · 화면 2 × 2유닛 · 총알이 → 방향으로 맞았을 때
+| 시간 | 0.02초 | 0.06초 | 0.12초 | 0.2초 | 0.3초 | 0.4초 |
+|---|---|---|---|---|---|---|
+| Flash 섬광 파티클 | 1 | 1 | 0 | 0 | 0 | 0 |
+| Debris 불똥 파티클 | 10 | 10 | 10 | 7 | 0 | 0 |
+| 불똥 x 평균 (유닛, − = 총알이 온 쪽) | -0.10 | -0.24 | -0.39 | -0.54 | — | — |
+| 0.1초 파티클 수 (같은 7 × 7유닛 화면) | FX_Explosion 39 · FX_HitSpark 10 |
+        그림: week12/assignment/screenshots/a-1-hitspark-time.png (0.02초 · 0.06초 · 0.12초 · 0.2초 · 0.3초 · 0.4초) · week12/assignment/screenshots/a-2-explosion-vs-hitspark.png (왼쪽 수업 폭발 · 오른쪽 피격 불꽃)

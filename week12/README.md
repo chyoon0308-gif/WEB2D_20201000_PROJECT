@@ -9,7 +9,7 @@ Game 뷰 **Full HD (1920×1080) · Play Focused**, Color Space **Linear**. 11주
 
 1. **그린다** — Sprite Unlit 그래프 `SG_MagicCircle`에 Polar Coordinates(R · G)로 링(|R − 0.8| → Smoothstep → One Minus) · 마디(G × 6.28 → Sine → Step Edge 0) · 맥동(Time × PulseSpeed → Sine → Remap 0.4 ~ 1)을 곱해 Alpha로 — 텍스처 **0장**, 넓이 18.3% → **9.0%** · 마디 **8**, 측정 #1 회전 **45.0°/초** · 맥동 **2.12초**.
 2. **쌓는다** — 측정 #2 동시 파티클 = Rate × Lifetime(Ⓐ 20 · Ⓑ 40 · Ⓔ 1000에서 막힘, PDF와 같은 값). `FX_Explosion` = 섬광(0.12초 · HDR) · 파편(30개 · Stretched Billboard · World) · 연기(8개 · 알파 · Noise) 세 층 — 측정 #3 섬광 0.1초에 끝, 파편 0.5초에 2.8유닛, 연기 1초에 가장 넓다(합친 파티클 31 · 39 · 38 · 22 · 8 · 1).
-3. **꼬리 · 사망 · 잰다** — 총알에 Trail Renderer를 달자 풀에서 다시 나온 총알에 긴 선 **11발 · 5.22유닛**, `Projectile`에 `Clear()` · `emitting = false` → **0발 · 0.18 · 152 ms**. `EnemyAI` 다섯 곳으로 타는 동안 불씨 최대 **25** → **802 ms**에 폭발(최대 39). Profiler `CG2 Spawn FX` — 폭발 10개 **400 B · 1.83 ms**, 흔한 실수(GetComponentsInChildren) **2640 B**. 체크포인트 경고 **0개**.
+3. **꼬리 · 사망 · 잰다** — 총알에 Trail Renderer를 달자 풀에서 다시 나온 총알에 긴 선 **11발 · 5.22유닛**, `Projectile`에 `Clear()` · `emitting = false` → **0발 · 0.18 · 152 ms**. `EnemyAI` 다섯 곳으로 타는 동안 불씨 최대 **25** → **802 ms**에 폭발(최대 39). Profiler `CG2 Spawn FX` — 폭발 10개 **400 B · 1.83 ms**, 흔한 실수(GetComponentsInChildren) **2640 B**. 체크포인트 경고 **0개**. 과제: 피격 불꽃 `FX_HitSpark`(섬광 · 불똥 10개, 날아온 쪽으로 튐) — 20초 명중 **20번** · 1번 **40 B · 0.394 ms** · 0.40초 뒤 남은 불꽃 **0개**.
 
 ## PDF 제출 기록 — 측정 #1 ~ #6
 
@@ -198,7 +198,7 @@ StartCoroutine(ReturnLater(_trail.time));   // time초 뒤 풀에 반환
 ### 5단계 — 성능 측정 · Web
 
 - **5-1** Stop → Play → 5-1 → Profiler 창(`Window → Analysis → Profiler`가 열림) → **CPU Usage** → 아래 보기 **Hierarchy** → 검색 **CG2 Spawn FX** → GC Alloc 칸 2.6 KB · Time 1.93 ms(폭발 프레임 3502, 마지막 Ⓑ 프레임). PDF #6 ②대로 Stop → Play → 5-1 다시 한 번 더(2.6 KB · 1.86 ms).
-- **5-2** 체크포인트 경고 0개 → `File → Build Profiles` → Web 프로필이 이미 **Active**(Switch Platform 필요 없음, [화면](screenshots/5-2-build-profiles-web.jpg)) → **Build And Run** → 저장 이름 `BuildWebWeek12`(`.gitignore`로 저장소에는 올리지 않음). 저장 창의 Save는 직접 눌러야 해서, 빌드와 브라우저 확인은 PDF 33쪽 안내(「빌드가 늦게 끝나면 브라우저 확인은 과제」)대로 이어서 한다.
+- **5-2** 체크포인트 경고 0개 → `File → Build Profiles` → Web 프로필이 이미 **Active**(Switch Platform 필요 없음, [화면](screenshots/5-2-build-profiles-web.jpg)) → **Build And Run** → 저장 이름 `BuildWebWeek12`(`.gitignore`로 저장소에는 올리지 않음). 빌드 **성공**(20:22 ~ 20:24 · 82초) → 브라우저에서 실행 확인: 마법진 · 파티클 실험대 · 총알 꼬리가 에디터와 같이 보이고 콘솔 오류 0개(PDF 33쪽 「빌드가 늦게 끝나면 브라우저 확인은 과제」). [브라우저 화면](screenshots/5-2-web-build-browser.jpg)
 
 ## 오늘의 질문에 답하기
 
@@ -210,6 +210,120 @@ StartCoroutine(ReturnLater(_trail.time));   // time초 뒤 풀에 반환
 | ④ 다시 꺼낸 총알은? | 꼬리 `Clear()` (안 하면 **5.22유닛** 선 11발) · `emitting = false` 후 time초 뒤 반환(**152 ms**) · 적은 OnEnable에서 불씨를 지운다 |
 | ⑤ 폭발 비용은 어디서? | Profiler 이름 `CG2 Spawn FX` · 10개 **1.83 ms (11%)** · 흔한 실수 GC **400 → 2640 B** |
 
-## 과제 기록 — 전투 이펙트 1종
+## 과제 기록 — 전투 이펙트 1종: 피격 불꽃 `FX_HitSpark`
 
-PDF 34쪽 과제(절차적 셰이더 또는 Particle System 하나 이상 · README에 설정값 · Profiler 측정)에 맞춰, 수업에서 직접 만든 **FX_Explosion**(Particle System 세 층)과 **SG_MagicCircle**(절차적 셰이더)의 설정값을 위 1단계 · 3단계에, Profiler 측정을 측정 #6에 적었다.
+PDF 34쪽 과제 「전투 이펙트 1종 — 절차적 셰이더 또는 Particle System 하나 이상 · README에 설정값 · Profiler 측정(#6처럼)」.
+
+수업에서 만든 `FX_Explosion`은 적이 **죽을 때** 한 번 나온다. 총알이 **맞을 때**는 10주차 히트 플래시(몸이 하얗게)뿐이라, 맞은 자리를 알려 주는 **피격 불꽃**을 새로 만들었다 — Particle System 두 층(섬광 · 불똥), 총알이 날아온 쪽으로 튄다.
+
+![게임 속 명중 — 적이 하얗게 번쩍이고(10주차) 아래로 주황 불똥이 튄다](assignment/screenshots/a-5b-ingame-hit-closeup.jpg)
+
+### 만든 순서 — 수업 3단계 · 4단계와 같은 방법
+
+1. Project 창에서 `FX_Explosion` 선택 → **Edit → Duplicate** → 이름 `FX_HitSpark` (`Assets/CG2Week12/Prefabs`).
+2. 더블클릭(프리팹 편집) → **Smoke 삭제**(피격은 0.3초 안에 끝나야 해서 연기 층이 필요 없다) → Inspector에서 아래 표의 값만 바꿨다.
+3. **`Projectile.cs` (직접)** — 명중할 때 불꽃을 낸다(아래 코드). Profiler에서 찾을 이름표 `CG2 Hit FX`를 붙였다(수업 #6의 `CG2 Spawn FX`와 같은 방법).
+4. Projectile 프리팹 → Projectile (Script) → **Hit Fx = FX_HitSpark** → 저장. [화면](assignment/screenshots/a-3-projectile-hitfx-field.jpg)
+
+### 설정값 — 수업 폭발(3-1)과 나란히
+
+| 층 · 항목 | FX_Explosion (수업) | **FX_HitSpark (과제)** | 바꾼 이유 |
+|---|---|---|---|
+| 부모 Duration · Looping · Stop Action | 1.6 · 끔 · Destroy | **0.4** · 끔 · Destroy | 0.3초면 끝나므로 빨리 지운다 |
+| Flash Duration · Start Lifetime · Start Size | 1.6 · 0.12 · 2.4 | **0.4 · 0.08 · 0.7** | 폭발보다 작고 짧은 번쩍임 |
+| Debris Duration · Start Lifetime | 1.6 · 0.35 ~ 0.6 | **0.4 · 0.15 ~ 0.3** | 짧게 |
+| Debris Start Speed | 6 ~ 10 | **3 ~ 6** | 멀리 가지 않는다(0.2초에 0.54유닛) |
+| Debris Start Size | 0.12 ~ 0.22 | **0.05 ~ 0.1** | 파편이 아니라 불똥 |
+| Debris Emission Burst | 0초 30개 | **0초 10개** | 총알 1발마다 나오므로 적게 |
+| Debris Shape | Circle · Radius 0.1 · Arc 360 | **Circle · Radius 0.05 · Arc 120 · Rotation Z −60** | +X 쪽 120°(−60° ~ +60°)로만 튄다 → 코드가 날아온 쪽으로 돌린다 |
+| Smoke | Burst 8개 · 1 ~ 1.5초 | **삭제** | 피격에 연기는 길다 |
+| 그대로 둔 값 | | Flash: Speed 0 · FFF2CC · Size over Lifetime 0.6 → 1.3 · 알파 255 → 0 · M_FX_Flash / Debris: World · Speed Modifier 1 → 0.15 · Size 1 → 0.3 · 색 FFE666 → FF731A → 660D00 · Stretched Billboard · M_FX_Spark(SG_FX_Add) · Sorting Layer FX | 수업에서 맞춘 색 · 모양을 그대로 쓴다 |
+
+[Debris Shape 화면](assignment/screenshots/a-2-debris-shape-arc120.jpg)
+
+### 코드 — `Projectile.cs` (직접)
+
+```csharp
+using Unity.Profiling;
+...
+// 12주차 과제 — 맞은 자리에서 튀는 불꽃 (FX_HitSpark) · Profiler에서 'CG2 Hit FX'로 찾는다
+[SerializeField] GameObject hitFx; Vector2 _dir;
+static readonly ProfilerMarker k_HitFx = new ProfilerMarker("CG2 Hit FX");
+
+// Init — 날아가는 방향을 기억한다
+_dir = dir;
+
+void OnTriggerEnter2D(Collider2D c)
+{
+    if (!c.CompareTag("Enemy")) return;
+    c.GetComponent<Health>()?.TakeDamage(_dmg);
+    if (!_retired) SpawnHitFx();   // 한 발에 불꽃은 한 번
+    Retire();
+}
+
+void SpawnHitFx()
+{
+    if (hitFx == null) return;
+    using (k_HitFx.Auto())
+    {
+        // 불꽃은 날아온 반대쪽으로 튄다 — 프리팹의 +X가 튀는 방향
+        float a = Mathf.Atan2(-_dir.y, -_dir.x) * Mathf.Rad2Deg;
+        Instantiate(hitFx, transform.position, Quaternion.Euler(0f, 0f, a));
+    }
+}
+```
+
+지우기는 프리팹의 **Stop Action Destroy**가 한다(수업 폭발과 같다) — 0.4초 뒤 스스로 사라진다.
+
+### 모습 — 같은 시드 · Simulate (측정 #3과 같은 방식)
+
+검은 측정 무대 · 화면 2 × 2유닛 · 총알이 → 방향으로 맞았을 때(불꽃 회전 180°).
+
+| 시간 | 0.02초 | 0.06초 | 0.12초 | 0.2초 | 0.3초 | 0.4초 |
+|---|---|---|---|---|---|---|
+| Flash 섬광 파티클 | 1 | 1 | 0 | 0 | 0 | 0 |
+| Debris 불똥 파티클 | 10 | 10 | 10 | 7 | 0 | 0 |
+| 불똥 x 평균 (유닛, − = 총알이 온 쪽) | −0.10 | −0.24 | −0.39 | −0.54 | — | — |
+
+![FX_HitSpark 0.02 · 0.06 · 0.12 · 0.2 · 0.3 · 0.4초](assignment/screenshots/a-1-hitspark-time.png)
+
+같은 7 × 7유닛 화면, 0.1초 — 왼쪽 수업 폭발(파티클 39) · 오른쪽 피격 불꽃(10). 죽을 때는 크게, 맞을 때는 작게.
+
+![FX_Explosion과 FX_HitSpark 크기 비교](assignment/screenshots/a-2-explosion-vs-hitspark.png)
+
+[원문](assignment/measurements/a-hitspark-simulate.txt)
+
+### Profiler 측정 — #6처럼 (`CG2 Hit FX`)
+
+Stop → Play → 메뉴 `CG2 Lab → 12주차 과제 → B. 측정` → 20초 동안 그대로(무기는 그대로 쏴서 **실제 명중**, 플레이어 무적 · 레벨업 창은 측정 #4 · #6과 같이 시간을 흐르게 둔다) → 끝나면 Profiler 기록을 멈추고 마지막 명중 프레임을 골라 둔다 → **CPU Usage → Hierarchy → 검색 `CG2 Hit FX`**. 측정 2026-12-09 20:48 KST · 에디터 Play · Game 뷰 1920×1080.
+
+① 불꽃을 내는 구간 `CG2 Hit FX`
+
+| 항목 | 값 |
+|---|---|
+| 명중 = 불꽃을 낸 횟수 | **20번** (20프레임 · 한 프레임 최대 1번) |
+| 불꽃 1번의 GC Alloc | **40 B** (합계 0.8 KB) |
+| 불꽃 1번의 시간 평균 · 가장 긴 프레임 | **0.394 ms** · 1.741 ms (60 fps 한 프레임 16.67 ms의 10.4%) |
+| 동시에 있던 불꽃 · 파티클 최대 | 1개 · 11개 |
+| 불꽃 1개가 생겨서 사라지기까지 | 평균 **0.40초** (21개) · 측정 끝 1초 뒤 남은 불꽃 **0개** |
+
+② 게임 전체 (PlayerLoop · 한 프레임 평균, 4040프레임)
+
+| 항목 | 피격 불꽃 있음 (과제) | 참고: #6 「게임만」 |
+|---|---|---|
+| GC Alloc | 0.89 KB/프레임 | 0.84 KB/프레임 |
+| CPU 시간 평균 · 최대 | 2.81 · 43.43 ms | — |
+| FPS 평균 · 최저 | 202 · 17 | 194 · 232 (1회 · 2회) |
+
+![Profiler — CPU Usage · Hierarchy · CG2 Hit FX (명중 프레임 3855: Calls 1 · GC Alloc 40 B · 0.35 ms)](assignment/screenshots/a-4-profiler-cg2-hit-fx.jpg)
+
+[원문](assignment/measurements/b-hitspark-profiler.txt)
+
+**읽는 법**
+- 불꽃 1번 = **40 B**. 측정 #6 Ⓐ에서 폭발 10개가 400 B였으니 Instantiate 한 번에 40 B로 같다 — 프리팹이 작아져도(3층 → 2층) GC Alloc은 Instantiate 횟수로 정해진다.
+- 총알은 1초에 약 1발이 맞아 불꽃은 동시에 1개 · 파티클 11개를 넘지 않았다. 게임 전체 GC Alloc은 #6 「게임만」과 0.05 KB/프레임 차이 — 피격마다 Instantiate를 써도 이 게임 속도에서는 부담이 작다.
+- 0.40초 뒤 모두 사라지고 남은 불꽃 0개 → Stop Action Destroy가 제대로 지운다. 명중이 많은 무기(연사 · 관통)로 바뀌면 측정 #6 ②의 핵심(PDF 32쪽 「자주 만드는 것은 풀(11주차)로 줄일 수 있다」)대로 불꽃도 풀로 돌려 쓰는 것이 다음 단계다.
+
+### 기록용 메뉴
+
+`CG2 Lab → 12주차 과제`([HitSparkLab.cs](../Assets/CG2Week12Assignment/Editor/HitSparkLab.cs)) — 이펙트를 만들거나 고치지 않는다. **A. 캡처**는 측정 #3처럼 Simulate로 시간별 그림을, **B. 측정**은 측정 #6처럼 Profiler 기록에서 `CG2 Hit FX`를 모은다. 이펙트 자체는 위 순서대로 Inspector · `Projectile.cs`에서 직접 만들었다.

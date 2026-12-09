@@ -276,6 +276,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b64fbe4c33dc4ba0939e1cfdde0a8541, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
+  hitFx: {fileID: 8612982993547385934, guid: c422323858a244d3fa55f621b7c7d9b9, type: 3}
 --- !u!96 &6198486063577426308
 TrailRenderer:
   serializedVersion: 4

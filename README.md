@@ -211,11 +211,14 @@ URP 권장대로 `.material` 복사본 + `OnDestroy`에서 `Destroy` — 적 20�
 
 텍스처 없이 Polar Coordinates · Sine · Time으로 마법진(`SG_MagicCircle`)을 그렸습니다 — 넓이 9.0% · 마디 8 · 텍스처 0장 · 45.0°/초 · 2.12초 맥동.  
 Particle System 실험대로 동시 파티클 = Rate × Lifetime(20 · 40)을 확인하고, 섬광 · 파편 · 연기 세 층의 `FX_Explosion`을 만들었습니다(31 · 39 · 38 · 22 · 8 · 1개).  
-총알 Trail Renderer의 긴 선 11발 → `Clear()`로 0발 · 꼬리 152 ms, 적은 타는 동안 불씨 최대 25 → 802 ms에 폭발. Profiler `CG2 Spawn FX` 폭발 10개 400 B · 1.83 ms, 흔한 실수 2640 B. 체크포인트 경고 0개.
+총알 Trail Renderer의 긴 선 11발 → `Clear()`로 0발 · 꼬리 152 ms, 적은 타는 동안 불씨 최대 25 → 802 ms에 폭발. Profiler `CG2 Spawn FX` 폭발 10개 400 B · 1.83 ms, 흔한 실수 2640 B. 체크포인트 경고 0개. Web 빌드 브라우저 실행 확인.  
+**과제(전투 이펙트 1종)**: 총알이 맞은 자리에서 날아온 쪽으로 튀는 피격 불꽃 `FX_HitSpark`(섬광 + 불똥 10개, 0.4초) — Profiler `CG2 Hit FX` 20초 명중 20번 · 1번 40 B · 0.394 ms · 남은 불꽃 0개.
 
-[측정 #1~#6 원문 및 제출 기록](week12/README.md) · [PDF 대조](week12/pdf-audit.md)
+[측정 #1~#6 원문 및 제출 기록](week12/README.md) · [과제 기록](week12/README.md#과제-기록--전투-이펙트-1종-피격-불꽃-fx_hitspark) · [PDF 대조](week12/pdf-audit.md)
 
 ![12주차 폭발 세 층](week12/screenshots/week12_explosion_layers.png)
+
+![12주차 과제 — 피격 불꽃 FX_HitSpark 시간별](week12/assignment/screenshots/a-1-hitspark-time.png)
 
 <details>
 <summary>12주차 마법진 · Profiler 펼치기</summary>

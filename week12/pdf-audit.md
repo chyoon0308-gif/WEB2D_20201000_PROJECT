@@ -32,8 +32,8 @@
 | 29–30 | Profiler 읽기 · GC Alloc · 흔한 실수 Ⓐ Ⓑ | README 해석 |
 | 31 | 5-1 측정 #6 ① | Ⓐ 400 B · 1.83 ms · Ⓑ 2640 B · [원문](measurements/measure6-profiler-run1.txt) · [Profiler](screenshots/5-1-profiler-cg2-spawn-fx-hierarchy.jpg) |
 | 32 | 측정 #6 ② 두 번 (Stop → Play → 5-1 다시) · Profiler 창 → CPU Usage → Hierarchy → CG2 Spawn FX | 2회 400 B · 2640 B 같음 · 시간 1.85 ms · [원문](measurements/measure6-profiler-run2.txt) · [Profiler 2회](screenshots/5-1-profiler-cg2-spawn-fx-run2.jpg) |
-| 33 | 5-2 체크포인트 · File → Build Profiles → Web → Build And Run | [원문](measurements/check5-2-checkpoint.txt) 경고 0개 · Web 프로필 이미 Active([화면](screenshots/5-2-build-profiles-web.jpg)) → Build And Run → `BuildWebWeek12` |
-| 34 | 오늘의 질문 · 과제(전투 이펙트 1종 · README에 설정값 · Profiler 측정) · 13주차 Bloom(패스) | README 「오늘의 질문에 답하기」 · 「과제 기록」 |
+| 33 | 5-2 체크포인트 · File → Build Profiles → Web → Build And Run | [원문](measurements/check5-2-checkpoint.txt) 경고 0개 · Web 프로필 이미 Active([화면](screenshots/5-2-build-profiles-web.jpg)) → Build And Run → `BuildWebWeek12` 성공(82초) · 브라우저 실행 · 콘솔 오류 0([화면](screenshots/5-2-web-build-browser.jpg)) |
+| 34 | 오늘의 질문 · 과제(전투 이펙트 1종 · README에 설정값 · Profiler 측정) · 13주차 Bloom(패스) | README 「오늘의 질문에 답하기」 · 과제 = 피격 불꽃 `FX_HitSpark`(Particle System 두 층) — README 「과제 기록」에 설정값 표 · Simulate 그림 · Profiler `CG2 Hit FX` 40 B · 0.394 ms([화면](assignment/screenshots/a-4-profiler-cg2-hit-fx.jpg)) |
 | 35–38 | 기말보고서 ① ② · 기말고사(12/11) · 깃허브 주소 제출(12/17) | 12주차 실습 단계가 아님 — 따로 준비 |
 
 ## PDF와 다르게 나온 부분 (실측 그대로 기록)
@@ -54,3 +54,5 @@
 - 측정 #6 Ⓐ GC Alloc 400 B(PDF ① 411 B, PDF ② 1회 400 B) · 시간 1.83 / 1.85 ms(PDF 2.97 ms) = 한 프레임의 11%(PDF 18%) — 시간은 PC마다 다르다. Ⓑ 2640 B는 같다. 게임만 0.84 KB(PDF 0.83) · FPS 194 / 232(PDF 166).
 - 5-1 메뉴가 Profiler 창을 직접 열고 폭발 프레임을 골라 두었다(`Window → Analysis → Profiler`와 같은 창). 창에서 CPU Usage → Hierarchy → 검색 `CG2 Spawn FX`는 손으로 했다.
 - HTML(`12주차_fx.html`)과 패키지의 `Answers` 파일은 실습에 쓰지 않았다. 코드는 PDF 25 · 27쪽대로 직접 고쳤다.
+- 과제 측정 메뉴(`CG2 Lab → 12주차 과제`)는 패키지에 없어서 기록용으로 직접 만들었다(`Assets/CG2Week12Assignment/Editor/HitSparkLab.cs`). 이펙트를 만들지 않고, 측정 #3(Simulate 그림)과 측정 #6(Profiler 이름표를 프레임마다 모으기)과 같은 방식으로 재기만 한다. 이펙트는 수업 3단계처럼 FX_Explosion을 Duplicate해 Inspector에서, 코드는 4단계처럼 `Projectile.cs`에 직접 넣었다.
+- 과제 측정 첫 시도에서 도구가 기록을 멈출 때 결과 출력까지 멈춰 결과가 나오지 않았다 → 도구를 고쳐 Stop → Play → 다시 20초 잰 값을 적었다(이펙트 · 게임 코드는 그대로).

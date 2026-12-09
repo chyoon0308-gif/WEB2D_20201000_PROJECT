@@ -47,7 +47,7 @@ PDF는 6000.6.x, 제공 README 예시는 6000.5.1f1을 안내합니다. 수정�
 | 9주차 | — | 실습 없음 |
 | [10주차](../week10/README.md) | Shader Graph 기초·피격 효과 | 완료 · 측정 #1~#6/SG_HitFlash · M_HitFlash · HitReceiver/체크포인트 경고 0 |
 | [11주차](../week11/README.md) | Shader Graph 응용·소멸 연출 | 완료 · 측정 #1~#6/SG_Dissolve · M_Dissolve · EnemyAI · Health/체크포인트 경고 0 |
-| [12주차](../week12/README.md) | 절차적 이펙트와 파티클 | 완료 · 측정 #1~#6/SG_MagicCircle · FX_Explosion · Trail · EnemyAI/체크포인트 경고 0 |
+| [12주차](../week12/README.md) | 절차적 이펙트와 파티클 | 완료 · 측정 #1~#6/SG_MagicCircle · FX_Explosion · Trail · EnemyAI/체크포인트 경고 0 · 과제 피격 불꽃 FX_HitSpark |
 | 13~14주차 | 통합 및 최적화 | 예정 |
 | 15주차 | Web 2D 게임 검증 | 예정 |
 
@@ -220,4 +220,6 @@ Linear/Gamma 실측, 1·2·1 팔레트, 버튼 5상태와 한글 UI, 조명 분�
 
 [12주차 전체 실습·측정표·캡처](../week12/README.md) · [PDF 대조](../week12/pdf-audit.md)
 
-Sprite Unlit 그래프 SG_MagicCircle — Rotate(Time × Speed) → Polar Coordinates → 링(|R − 0.8| → Smoothstep → One Minus) × 마디(G × 6.28 → Sine → Step Edge 0) × 맥동(Sine → Remap 0.4 ~ 1) → Alpha. 1-2 넓이 9.0% · 마디 8 · 텍스처 0장, #1 45.0°/초 · 2.12초. #2 Rate × Lifetime 20 · 40 · Max 1000에서 막힘(PDF와 같음). FX_Explosion 섬광 · 파편 · 연기 — #3 섬광 0.1초 · 파편 0.5초에 2.8유닛 · 연기 1초에 가장 넓다. Projectile Trail(0.12 → 0 · 0.15초) — #4 긴 선 11발 · 5.22 → Init Clear · Retire emitting false로 0발 · 152 ms. EnemyAI 불씨 · deathFx — #5 불씨 최대 25 · 802 ms 폭발 · 최대 39. #6 Profiler CG2 Spawn FX Ⓐ 400 B · 1.83 ms, Ⓑ 2640 B(두 번 같음). 체크포인트 경고 0개.
+Sprite Unlit 그래프 SG_MagicCircle — Rotate(Time × Speed) → Polar Coordinates → 링(|R − 0.8| → Smoothstep → One Minus) × 마디(G × 6.28 → Sine → Step Edge 0) × 맥동(Sine → Remap 0.4 ~ 1) → Alpha. 1-2 넓이 9.0% · 마디 8 · 텍스처 0장, #1 45.0°/초 · 2.12초. #2 Rate × Lifetime 20 · 40 · Max 1000에서 막힘(PDF와 같음). FX_Explosion 섬광 · 파편 · 연기 — #3 섬광 0.1초 · 파편 0.5초에 2.8유닛 · 연기 1초에 가장 넓다. Projectile Trail(0.12 → 0 · 0.15초) — #4 긴 선 11발 · 5.22 → Init Clear · Retire emitting false로 0발 · 152 ms. EnemyAI 불씨 · deathFx — #5 불씨 최대 25 · 802 ms 폭발 · 최대 39. #6 Profiler CG2 Spawn FX Ⓐ 400 B · 1.83 ms, Ⓑ 2640 B(두 번 같음). 체크포인트 경고 0개. Web 빌드 브라우저 실행 확인.
+
+과제(전투 이펙트 1종): FX_Explosion을 Duplicate한 피격 불꽃 FX_HitSpark — 섬광(0.08초 · 0.7) + 불똥(Burst 10 · 0.15 ~ 0.3초 · Arc 120°)을 Projectile.cs가 명중할 때 날아온 쪽으로 Instantiate. Profiler CG2 Hit FX 20초 명중 20번 · 1번 40 B · 0.394 ms · 0.40초 뒤 남은 불꽃 0개.
