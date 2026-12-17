@@ -1,0 +1,10 @@
+[기말] A-1 — 조건 Ⓐ 최종 · Web 플레이어(Development Build · Autoconnect Profiler) · 2026-12-17 20:23:16
+Profiler 대상: Autoconnected Player · 받은 프레임 2761개 · 구간 30.0초
+| 지표 | 값 |
+|---|---|
+| 평균 프레임 (CPU) | 8.42 ms · 119 FPS |
+| 화면 갱신 간격 평균 | 10.87 ms · 92.0 FPS |
+| 가장 느린 프레임 | 208.00 ms (95% 지점 9.30 ms) |
+| 그 프레임 GC Alloc | 0.37 KB |
+| GC Alloc 평균 · 최대 | 0.37 · 66.09 KB/프레임 |
+| 명중(CG2 Hit FX) | 15번 |

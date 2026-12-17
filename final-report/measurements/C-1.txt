@@ -1,0 +1,10 @@
+[기말] C-1 — 조건 Ⓒ 그림자 + 노멀 맵 끔 · Web 플레이어(Development Build · Autoconnect Profiler) · 2026-12-17 20:42:56
+Profiler 대상: Autoconnected Player · 로딩이 끝나고 3초 뒤부터 · 받은 프레임 3601개 · 구간 30.0초
+| 지표 | 값 |
+|---|---|
+| 평균 프레임 (CPU) | 8.33 ms · 120 FPS |
+| 화면 갱신 간격 평균 | 8.33 ms · 120.0 FPS |
+| 가장 느린 프레임 | 15.50 ms (95% 지점 9.30 ms) |
+| 그 프레임 GC Alloc | 61.97 KB |
+| GC Alloc 평균 · 최대 | 0.25 · 61.97 KB/프레임 |
+| 명중(CG2 Hit FX) | 25번 |

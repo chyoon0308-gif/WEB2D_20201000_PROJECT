@@ -1,8 +1,8 @@
 # 컴퓨터그래픽스(2) — 주차별 실습
 
 **20201000 윤치혁** · 2026학년도 2학기 · 담당교수 최도현
-**12주차까지 완료 (9주차는 실습 없음) · 다음 실습: 13주차**
-최종 정리: 2026-12-09
+**12주차 + 기말보고서 완료 (9주차는 실습 없음 · 13주차 Bloom은 12주차 PDF에서 「진도상 패스」)**
+최종 정리: 2026-12-17
 
 주차 폴더를 클릭하면 실습 내용, 측정표, 스크린샷, PDF 대조표를 볼 수 있습니다.
 
@@ -20,6 +20,7 @@
 | [week10](week10/) | Shader Graph 기초·피격 효과 | ✅ 완료 | [실측·화면](week10/README.md) · [PDF 대조](week10/pdf-audit.md) |
 | [week11](week11/) | Shader Graph 응용·소멸 연출(Dissolve) | ✅ 완료 | [실측·화면](week11/README.md) · [PDF 대조](week11/pdf-audit.md) |
 | [week12](week12/) | 절차적 이펙트와 파티클(마법진·폭발·Profiler) | ✅ 완료 | [실측·화면](week12/README.md) · [PDF 대조](week12/pdf-audit.md) |
+| [final-report](final-report/) | **기말보고서** — 7~12주차 변경점 · Web 빌드 3조건 × 2번 측정 · 분석 | ✅ 완료 | [보고서](final-report/README.md) · [측정 원문](final-report/measurements/) |
 
 ## 폴더 안내
 
@@ -36,6 +37,7 @@ WEB2D_20201000_PROJECT/
 ├── week10/           Shader Graph·피격 플래시 결과
 ├── week11/           Shader Graph 디졸브·소멸 연출 결과
 ├── week12/           절차적 마법진·파티클 폭발·Profiler 결과
+├── final-report/     기말보고서 (Web 빌드 3조건 측정 · 분석)
 ├── Assets/           최신 누적 Unity 프로젝트
 ├── Packages/         Unity 패키지
 ├── ProjectSettings/  Unity 프로젝트 설정

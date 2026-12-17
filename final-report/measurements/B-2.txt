@@ -1,0 +1,10 @@
+[기말] B-2 — 조건 Ⓑ 그림자 끔 · Web 플레이어(Development Build · Autoconnect Profiler) · 2026-12-17 20:41:11
+Profiler 대상: Autoconnected Player · 로딩이 끝나고 3초 뒤부터 · 받은 프레임 3597개 · 구간 30.0초
+| 지표 | 값 |
+|---|---|
+| 평균 프레임 (CPU) | 8.34 ms · 120 FPS |
+| 화면 갱신 간격 평균 | 8.34 ms · 119.9 FPS |
+| 가장 느린 프레임 | 24.50 ms (95% 지점 9.40 ms) |
+| 그 프레임 GC Alloc | 0.29 KB |
+| GC Alloc 평균 · 최대 | 0.24 · 64.80 KB/프레임 |
+| 명중(CG2 Hit FX) | 27번 |

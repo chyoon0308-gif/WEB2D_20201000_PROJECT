@@ -1,0 +1,6 @@
+[기말] Development Build 끈 빌드 (크기 · 첫 화면용)
+| 조건 | 결과 | 빌드 폴더 크기 |
+|---|---|---|
+| Ⓐ 최종 | Succeeded · 121초 · Development 끔 | 52.70 MB |
+| Ⓑ 그림자 끔 | Succeeded · 8초 · Development 끔 | 52.72 MB |
+| Ⓒ 그림자 + 노멀 맵 끔 | Succeeded · 6초 · Development 끔 | 52.72 MB |

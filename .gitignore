@@ -106,3 +106,6 @@ Desktop.ini
 
 # Web 빌드 과정의 Burst 임시 산출물
 /Data/Plugins/lib_burst_generated.*
+
+# 기말보고서 Profiler 원본(.data, 파일당 70~110 MB — GitHub 100 MB 제한) — 요약 · 프레임 CSV는 final-report/measurements에 있다
+/ProfilerCaptures/
